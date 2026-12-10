@@ -1,591 +1,853 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
-<title>Md Raihan | Computational Nanophotonics &amp; Metamaterials</title>
-<meta name="description" content="Md Raihan is an electrical engineer working on computational nanophotonics, metamaterial absorbers and integrated photonics, with 5 journal articles. Seeking a fully funded MS/PhD position.">
-<meta property="og:title" content="Md Raihan | Computational Nanophotonics & Metamaterials">
-<meta property="og:description" content="Metamaterial absorbers, plasmonics and silicon photonics. 5 journal articles. Seeking a fully funded MS/PhD position.">
-<meta property="og:image" content="https://static.wixstatic.com/media/d87eb2_612dd920a4db43e291155f201d239eff~mv2.jpg/v1/crop/x_0,y_33,w_858,h_917/fill/w_600,h_600,al_c,q_85/portrait.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
-<style>
-/* ---------- Tokens: Photonics Light (see DESIGN.md) ---------- */
-:root {
-  --bg:#ffffff; --tint:#f5f7fb; --surface:#ffffff; --ink:#0f1b2d; --muted:#4b5871; --line:#e1e6ef;
-  --accent:#1e40af; --accent-ink:#ffffff; --accent-soft:#eaf0ff;
-  --stripe: linear-gradient(90deg,#6a3df0,#2f6bff,#14b8d4,#2fd17c,#f4d03f,#f28c28,#e5484d);
-  --radius:10px;
-}
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:80px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-h1,h2,h3 { line-height:1.2; margin:0; }
-h2 { font-size:clamp(24px,3vw,30px); margin-bottom:8px; }
-p { margin:0; }
-a { color:var(--accent); }
-:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
-.wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
-section { padding:72px 0; }
-section.alt { background:var(--tint); }
-.lead { color:var(--muted); max-width:64ch; margin-bottom:28px; }
-.skip { position:absolute; left:-999px; top:8px; background:var(--accent); color:#fff; padding:8px 12px; z-index:100; }
-.skip:focus { left:8px; }
-.kicker { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Md Raihan | Computational Nanophotonics &amp; Metamaterials</title>
+<meta name="description" content="Md Raihan is an electrical engineer working on computational nanophotonics, metamaterial absorbers and integrated photonics, with 5 journal articles. Seeking a fully funded MS/PhD position.">
+<meta property="og:title" content="Md Raihan | Computational Nanophotonics & Metamaterials">
+<meta property="og:description" content="Metamaterial absorbers, plasmonics and silicon photonics. 5 journal articles. Seeking a fully funded MS/PhD position.">
+<meta property="og:image" content="https://static.wixstatic.com/media/d87eb2_612dd920a4db43e291155f201d239eff~mv2.jpg/v1/crop/x_0,y_33,w_858,h_917/fill/w_600,h_600,al_c,q_85/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
+<style>
+/* ---------- Tokens: Photonics Light (see DESIGN.md) ---------- */
+:root {
+  --bg:#ffffff; --tint:#f5f7fb; --surface:#ffffff; --ink:#0f1b2d; --muted:#4b5871; --line:#e1e6ef;
+  --accent:#1e40af; --accent-ink:#ffffff; --accent-soft:#eaf0ff;
+  --stripe: linear-gradient(90deg,#6a3df0,#2f6bff,#14b8d4,#2fd17c,#f4d03f,#f28c28,#e5484d);
+  --radius:10px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+h1,h2,h3 { line-height:1.2; margin:0; }
+h2 { font-size:clamp(24px,3vw,30px); margin-bottom:8px; }
+p { margin:0; }
+a { color:var(--accent); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+section { padding:72px 0; }
+section.alt { background:var(--tint); }
+.lead { color:var(--muted); max-width:64ch; margin-bottom:28px; }
+.skip { position:absolute; left:-999px; top:8px; background:var(--accent); color:#fff; padding:8px 12px; z-index:100; }
+.skip:focus { left:8px; }
+.kicker { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+
+/* ---------- Buttons & icon links ---------- */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:var(--radius); font-weight:600; font-size:15px;
+  text-decoration:none; border:1.5px solid var(--accent); color:var(--accent); background:#fff; transition:background .15s; }
+.btn:hover { background:var(--accent-soft); }
+.btn.primary { background:var(--accent); color:#fff; }
+.btn.primary:hover { background:#1a3796; }
+.btn svg { width:18px; height:18px; flex:none; }
+.btn.sm { padding:7px 14px; font-size:14px; }
+.icons { display:flex; gap:10px; flex-wrap:wrap; list-style:none; margin:0; padding:0; }
+.icons a { display:grid; place-items:center; width:46px; height:46px; border-radius:12px; background:#fff; border:1px solid var(--line);
+  transition:transform .15s, box-shadow .15s, border-color .15s; position:relative; }
+.icons a:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,27,45,.12); border-color:#c9d2e3; }
+.icons svg { width:26px; height:26px; }
+.icons a::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); white-space:nowrap;
+  background:var(--ink); color:#fff; font-size:12px; padding:4px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
+.icons a:hover::after, .icons a:focus-visible::after { opacity:1; }
+
+/* ---------- Header ---------- */
+header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+header .stripe { height:3px; background:var(--stripe); }
+.bar { display:flex; align-items:center; gap:24px; height:64px; }
+.brand { font-weight:700; font-size:19px; color:var(--ink); text-decoration:none; margin-right:auto; }
+nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:nowrap; }
+nav a:hover { color:var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero { padding:64px 0; }
+.hero .wrap { display:grid; grid-template-columns:1.55fr 1fr; gap:56px; align-items:center; }
+.badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--ink); border:1px solid #d3defa;
+  padding:6px 14px; border-radius:999px; font-size:14px; font-weight:600; margin-bottom:18px; }
+.badge .dot { width:8px; height:8px; border-radius:50%; background:#16a34a; }
+.hero h1 { font-size:clamp(38px,5.5vw,58px); letter-spacing:-.015em; }
+.hero .role { font-size:clamp(16px,2vw,19px); color:var(--muted); margin:10px 0 18px; }
+.hero .pitch { font-size:18px; max-width:58ch; margin-bottom:26px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
+.photo { position:relative; isolation:isolate; justify-self:center; width:min(100%,340px); }
+.photo::before { content:""; position:absolute; inset:-6px; border-radius:50%; background:var(--stripe); z-index:-1; }
+.photo img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; display:block; border:6px solid #fff; background:var(--tint); }
+
+/* ---------- Facts ---------- */
+.facts { padding:0 0 64px; }
+.facts ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:var(--radius); }
+.facts li { padding:20px 22px; }
+.facts li + li { border-left:1px solid var(--line); }
+.facts b { display:block; font-size:24px; color:var(--accent); font-variant-numeric:tabular-nums; }
+.facts span { color:var(--muted); font-size:14px; }
+
+/* ---------- Cards ---------- */
+.grid { display:grid; gap:20px; }
+.g4 { grid-template-columns:repeat(4,1fr); }
+.g3 { grid-template-columns:repeat(3,1fr); }
+.g2 { grid-template-columns:repeat(2,1fr); }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+.card h3 { font-size:18px; margin:12px 0 6px; }
+.card p { color:var(--muted); font-size:15px; }
+.icon { width:40px; height:40px; color:var(--accent); }
+.proj { display:flex; flex-direction:column; }
+.venue { font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+.venue .q1 { background:#16a34a; color:#fff; border-radius:4px; padding:0 5px; margin-left:4px; }
+.venue.ongoing { color:#b45309; }
+.proj h3 { margin-top:8px; }
+.nums { display:flex; gap:22px; margin:14px 0 18px; flex-wrap:wrap; }
+.nums b { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.nums span { font-size:12px; color:var(--muted); }
+.proj .btn { margin-top:auto; align-self:flex-start; }
+
+/* ---------- Research-interest animations ---------- */
+.grid.topics { grid-template-columns:repeat(2,1fr); gap:24px; }
+@media (max-width: 720px) { .grid.topics { grid-template-columns:1fr; } }
+.hint { color:var(--muted); font-size:14px; margin:-12px 0 24px; }
+.topic { background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;
+  transition:box-shadow .2s, transform .2s; }
+.topic:hover { box-shadow:0 10px 26px rgba(15,27,45,.12); transform:translateY(-2px); }
+.media { position:relative; aspect-ratio:16/11; background:#0b1224; }
+.media canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.media .cover { position:absolute; inset:0; z-index:1; }
+.media .cover:focus-visible { outline:3px solid #7cc4ff; outline-offset:-3px; }
+.pp { position:absolute; top:8px; right:8px; z-index:2; width:30px; height:30px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(255,255,255,.16) center/14px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 5h4v14H6zM14 5h4v14h-4z'/%3E%3C/svg%3E"); }
+.pp.paused { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E"); }
+.pp:hover { background-color:rgba(255,255,255,.3); }
+.pp:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
+.tbody { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+.tbody h3 { font-size:18px; margin:0 0 6px; }
+.tlink { color:var(--ink); text-decoration:none; }
+.tlink:hover { color:var(--accent); text-decoration:underline; }
+.tbody p { color:var(--muted); font-size:14.5px; }
+.ask { margin-top:auto; padding-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.ai { font-weight:600; font-size:14px; text-decoration:none; }
+.ai:hover { text-decoration:underline; }
+.gem { font:inherit; font-size:13px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+  padding:4px 11px 4px 26px; cursor:pointer; background:#fff no-repeat 9px center/12px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234285f4'/%3E%3Cstop offset='.5' stop-color='%239b72cb'/%3E%3Cstop offset='1' stop-color='%23d96570'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E"); }
+.gem:hover { border-color:#b9c4d8; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:10px 16px;
+  border-radius:10px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:200; max-width:calc(100% - 32px); }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
-/* ---------- Buttons & icon links ---------- */
-.btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:var(--radius); font-weight:600; font-size:15px;
-  text-decoration:none; border:1.5px solid var(--accent); color:var(--accent); background:#fff; transition:background .15s; }
-.btn:hover { background:var(--accent-soft); }
-.btn.primary { background:var(--accent); color:#fff; }
-.btn.primary:hover { background:#1a3796; }
-.btn svg { width:18px; height:18px; flex:none; }
-.btn.sm { padding:7px 14px; font-size:14px; }
-.icons { display:flex; gap:10px; flex-wrap:wrap; list-style:none; margin:0; padding:0; }
-.icons a { display:grid; place-items:center; width:46px; height:46px; border-radius:12px; background:#fff; border:1px solid var(--line);
-  transition:transform .15s, box-shadow .15s, border-color .15s; position:relative; }
-.icons a:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,27,45,.12); border-color:#c9d2e3; }
-.icons svg { width:26px; height:26px; }
-.icons a::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); white-space:nowrap;
-  background:var(--ink); color:#fff; font-size:12px; padding:4px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
-.icons a:hover::after, .icons a:focus-visible::after { opacity:1; }
-
-/* ---------- Header ---------- */
-header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
-header .stripe { height:3px; background:var(--stripe); }
-.bar { display:flex; align-items:center; gap:24px; height:64px; }
-.brand { font-weight:700; font-size:19px; color:var(--ink); text-decoration:none; margin-right:auto; }
-nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
-nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:nowrap; }
-nav a:hover { color:var(--ink); }
-
-/* ---------- Hero ---------- */
-.hero { padding:64px 0; }
-.hero .wrap { display:grid; grid-template-columns:1.55fr 1fr; gap:56px; align-items:center; }
-.badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--ink); border:1px solid #d3defa;
-  padding:6px 14px; border-radius:999px; font-size:14px; font-weight:600; margin-bottom:18px; }
-.badge .dot { width:8px; height:8px; border-radius:50%; background:#16a34a; }
-.hero h1 { font-size:clamp(38px,5.5vw,58px); letter-spacing:-.015em; }
-.hero .role { font-size:clamp(16px,2vw,19px); color:var(--muted); margin:10px 0 18px; }
-.hero .pitch { font-size:18px; max-width:58ch; margin-bottom:26px; }
-.actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
-.photo { position:relative; isolation:isolate; justify-self:center; width:min(100%,340px); }
-.photo::before { content:""; position:absolute; inset:-6px; border-radius:50%; background:var(--stripe); z-index:-1; }
-.photo img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; display:block; border:6px solid #fff; background:var(--tint); }
-
-/* ---------- Facts ---------- */
-.facts { padding:0 0 64px; }
-.facts ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:var(--radius); }
-.facts li { padding:20px 22px; }
-.facts li + li { border-left:1px solid var(--line); }
-.facts b { display:block; font-size:24px; color:var(--accent); font-variant-numeric:tabular-nums; }
-.facts span { color:var(--muted); font-size:14px; }
-
-/* ---------- Cards ---------- */
-.grid { display:grid; gap:20px; }
-.g4 { grid-template-columns:repeat(4,1fr); }
-.g3 { grid-template-columns:repeat(3,1fr); }
-.g2 { grid-template-columns:repeat(2,1fr); }
-.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
-.card h3 { font-size:18px; margin:12px 0 6px; }
-.card p { color:var(--muted); font-size:15px; }
-.icon { width:40px; height:40px; color:var(--accent); }
-.proj { display:flex; flex-direction:column; }
-.venue { font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
-.venue .q1 { background:#16a34a; color:#fff; border-radius:4px; padding:0 5px; margin-left:4px; }
-.venue.ongoing { color:#b45309; }
-.proj h3 { margin-top:8px; }
-.nums { display:flex; gap:22px; margin:14px 0 18px; flex-wrap:wrap; }
-.nums b { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
-.nums span { font-size:12px; color:var(--muted); }
-.proj .btn { margin-top:auto; align-self:flex-start; }
-
-/* ---------- Timeline ---------- */
-.tl { list-style:none; margin:0; padding:0; }
-.tl li { display:grid; grid-template-columns:170px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
-.tl .when { color:var(--muted); font-size:14px; font-weight:600; }
-.tl h3 { font-size:18px; }
-.tl .where { color:var(--muted); font-size:15px; margin:2px 0 8px; }
-.tl ul { margin:0; padding-left:18px; color:var(--ink); font-size:15px; }
-.tl ul li { display:list-item; padding:2px 0; border:0; }
-.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; }
-.chips li { background:var(--accent-soft); color:var(--ink); border-radius:999px; padding:4px 12px; font-size:14px; }
-
-/* ---------- Publications ---------- */
-.stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px; }
-.stat { border:1px solid var(--line); background:#fff; border-radius:var(--radius); padding:12px 18px; min-width:130px; }
-.stat b { display:block; font-size:26px; color:var(--accent); font-variant-numeric:tabular-nums; }
-.stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-.pubgroup { font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:28px 0 4px; }
-.pubs { list-style:none; margin:0; padding:0; }
-.pubs li { display:flex; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
-.pubs .main { flex:1; min-width:0; }
-.pubs .t { font-weight:600; color:var(--ink); text-decoration:none; font-size:16.5px; }
-.pubs a.t:hover { color:var(--accent); text-decoration:underline; }
-.pubs .m { font-size:14px; color:var(--muted); margin-top:3px; }
-.pubs .m b { color:var(--ink); }
-.pubs .m i { color:var(--ink); }
-.cites { flex:none; text-align:center; min-width:70px; align-self:flex-start; border:1px solid var(--line); border-radius:var(--radius); padding:5px; font-size:12px; color:var(--muted); background:#fff; }
-.cites b { display:block; font-size:20px; color:var(--accent); }
-.src { font-size:13px; color:var(--muted); margin-top:14px; }
-.plinks { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font-size:13.5px; }
-.plinks a { font-weight:600; text-decoration:none; }
-.plinks a:hover { text-decoration:underline; }
-.plinks .pending { color:var(--muted); font-style:italic; }
-a.cites { text-decoration:none; transition:border-color .15s; }
-a.cites:hover { border-color:var(--accent); }
-a.stat { text-decoration:none; }
-a.stat:hover { border-color:var(--accent); }
-.cardlink { color:var(--ink); text-decoration:none; }
-.cardlink:hover { color:var(--accent); text-decoration:underline; }
-
-/* ---------- Videos ---------- */
-.vid { margin:0; }
-.frame { position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:#000; }
-.frame iframe, .frame button { position:absolute; inset:0; width:100%; height:100%; border:0; }
-.frame button { cursor:pointer; background:#000 center/cover no-repeat; padding:0; }
-.frame button::after { content:""; position:absolute; left:50%; top:50%; width:56px; height:40px; margin:-20px 0 0 -28px; border-radius:10px;
-  background:rgba(0,0,0,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat; }
-.frame button:hover::after, .frame button:focus-visible::after { background-color:#e11d48; }
-.vid figcaption { margin-top:10px; font-size:15px; font-weight:600; }
-.vid figcaption span { display:block; font-weight:400; font-size:13px; color:var(--muted); }
-
-/* ---------- Gallery ---------- */
-.gallery { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:12px; }
-.gallery figure { margin:0; position:relative; overflow:hidden; border-radius:var(--radius); background:var(--tint); }
-.gallery figure.wide { grid-column:span 2; }
-.gallery a { display:block; height:100%; }
-.gallery img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
-.gallery img.contain { object-fit:contain; background:#fff; }
-.gallery a:hover img { transform:scale(1.04); }
-.gallery figcaption { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 10px; color:#fff; font-size:13.5px; font-weight:600;
-  background:linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events:none; }
-
-/* ---------- Contact / footer ---------- */
-.contact .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; }
-.contact .icons a { width:54px; height:54px; }
-.contact .icons svg { width:30px; height:30px; }
-footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:14px; }
-footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-footer .icons a { width:38px; height:38px; border-radius:10px; }
-footer .icons svg { width:20px; height:20px; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .g4 { grid-template-columns:repeat(2,1fr); }
-  .g3 { grid-template-columns:1fr 1fr; }
-  .facts ul { grid-template-columns:1fr 1fr; }
-  .facts li:nth-child(3) { border-left:0; }
-  .facts li:nth-child(n+3) { border-top:1px solid var(--line); }
-  .gallery { grid-template-columns:repeat(3,1fr); }
-}
-@media (max-width: 720px) {
-  .bar { height:auto; flex-wrap:wrap; gap:8px 16px; padding:12px 24px; }
-  nav { order:3; width:100%; overflow-x:auto; scrollbar-width:none; }
-  nav ul { gap:16px; }
-  nav a { font-size:14px; }
-  .hero { padding:36px 0 48px; }
-  .hero .wrap { grid-template-columns:1fr; gap:28px; }
-  .photo { order:-1; width:170px; justify-self:start; }
-  .facts ul { grid-template-columns:1fr; }
-  .facts li + li { border-left:0; border-top:1px solid var(--line); }
-  .g4, .g3, .g2 { grid-template-columns:1fr; }
-  section { padding:52px 0; }
-  .tl li { grid-template-columns:1fr; gap:4px; }
-  .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
-  .contact .wrap { grid-template-columns:1fr; }
-  .pubs li { gap:12px; }
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<!-- Reusable icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-mail" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e40af"/><path d="M7 10h18v12H7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M7.5 10.5 16 17l8.5-6.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
-    <symbol id="i-scholar" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4285f4"/><path d="M16 6 4 14h24z" fill="#fff"/><circle cx="16" cy="20" r="6" fill="#fff"/><circle cx="16" cy="20" r="3.3" fill="#4285f4"/></symbol>
-    <symbol id="i-orcid" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#a6ce39"/><circle cx="16" cy="16" r="11" fill="#fff"/><rect x="10.2" y="12.5" width="2" height="9" fill="#a6ce39"/><circle cx="11.2" cy="10.3" r="1.3" fill="#a6ce39"/><path d="M14.5 12.5h3.3c2.8 0 4.5 1.9 4.5 4.5s-1.7 4.5-4.5 4.5h-3.3zm2 1.8v5.4h1.2c1.6 0 2.6-1.1 2.6-2.7s-1-2.7-2.6-2.7z" fill="#a6ce39"/></symbol>
-    <symbol id="i-rg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#00a99d"/><text x="6" y="23" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff">R</text><text x="17" y="15" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#fff">G</text></symbol>
-    <symbol id="i-in" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a66c2"/><rect x="8" y="13" width="3.6" height="11" fill="#fff"/><circle cx="9.8" cy="9.4" r="2.1" fill="#fff"/><path d="M14.5 13h3.4v1.6c.6-1 1.9-1.9 3.8-1.9 3.2 0 4 2 4 4.8V24h-3.6v-5.8c0-1.4-.3-2.6-1.8-2.6s-2.2 1.1-2.2 2.6V24h-3.6z" fill="#fff"/></symbol>
-  </defs>
-</svg>
-
-<header>
-  <div class="stripe"></div>
-  <div class="wrap bar">
-    <a class="brand" href="#top">Md Raihan</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn primary sm" href="cv.pdf" target="_blank" rel="noopener">CV</a>
-  </div>
-</header>
-
-<main id="main">
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div>
-        <p class="badge"><span class="dot" aria-hidden="true"></span>Seeking a fully funded MS / PhD · Fall 2027</p>
-        <h1>Md Raihan</h1>
-        <p class="role">Computational Nanophotonics · Metamaterials &amp; Metasurfaces · Integrated Photonics</p>
-        <p class="pitch">I design and simulate nanophotonic devices, from broadband metamaterial absorbers for solar and thermophotovoltaic energy to silicon-photonic filters, using full-wave electromagnetic tools (CST, Lumerical FDTD, COMSOL).</p>
-        <div class="actions">
-          <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
-          <a class="btn" href="#publications">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Publications</a>
-        </div>
-        <ul class="icons" aria-label="Profiles">
-          <li><a href="mailto:mohammedraihan133@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
-          <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
-          <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" data-tip="ORCID" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
-          <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
-        </ul>
-      </div>
-      <div class="photo">
-        <img src="https://static.wixstatic.com/media/d87eb2_612dd920a4db43e291155f201d239eff~mv2.jpg/v1/crop/x_0,y_33,w_858,h_917/fill/w_480,h_480,al_c,q_85/portrait.jpg"
-             alt="Portrait of Md Raihan" width="480" height="480">
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FACTS ============ -->
-  <section class="facts" aria-label="Quick facts">
-    <div class="wrap">
-      <ul>
-        <li><b>5 journal articles</b><span>4 as first author, incl. one Q1 journal</span></li>
-        <li><b>3.76 / 4.00</b><span>B.Sc. EEE CGPA, top 11% · IIUC</span></li>
-        <li><b>4+ years</b><span>of research: NSTU, UKM (Malaysia)</span></li>
-        <li><b>IELTS 6.5</b><span>Academic · Listening 8.0</span></li>
-      </ul>
-    </div>
-  </section>
-
+/* ---------- Timeline ---------- */
+.tl { list-style:none; margin:0; padding:0; }
+.tl li { display:grid; grid-template-columns:170px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
+.tl .when { color:var(--muted); font-size:14px; font-weight:600; }
+.tl h3 { font-size:18px; }
+.tl .where { color:var(--muted); font-size:15px; margin:2px 0 8px; }
+.tl ul { margin:0; padding-left:18px; color:var(--ink); font-size:15px; }
+.tl ul li { display:list-item; padding:2px 0; border:0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; }
+.chips li { background:var(--accent-soft); color:var(--ink); border-radius:999px; padding:4px 12px; font-size:14px; }
+
+/* ---------- Publications ---------- */
+.stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px; }
+.stat { border:1px solid var(--line); background:#fff; border-radius:var(--radius); padding:12px 18px; min-width:130px; }
+.stat b { display:block; font-size:26px; color:var(--accent); font-variant-numeric:tabular-nums; }
+.stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.pubgroup { font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:28px 0 4px; }
+.pubs { list-style:none; margin:0; padding:0; }
+.pubs li { display:flex; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+.pubs .main { flex:1; min-width:0; }
+.pubs .t { font-weight:600; color:var(--ink); text-decoration:none; font-size:16.5px; }
+.pubs a.t:hover { color:var(--accent); text-decoration:underline; }
+.pubs .m { font-size:14px; color:var(--muted); margin-top:3px; }
+.pubs .m b { color:var(--ink); }
+.pubs .m i { color:var(--ink); }
+.cites { flex:none; text-align:center; min-width:70px; align-self:flex-start; border:1px solid var(--line); border-radius:var(--radius); padding:5px; font-size:12px; color:var(--muted); background:#fff; }
+.cites b { display:block; font-size:20px; color:var(--accent); }
+.src { font-size:13px; color:var(--muted); margin-top:14px; }
+.plinks { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font-size:13.5px; }
+.plinks a { font-weight:600; text-decoration:none; }
+.plinks a:hover { text-decoration:underline; }
+.plinks .pending { color:var(--muted); font-style:italic; }
+a.cites { text-decoration:none; transition:border-color .15s; }
+a.cites:hover { border-color:var(--accent); }
+a.stat { text-decoration:none; }
+a.stat:hover { border-color:var(--accent); }
+.cardlink { color:var(--ink); text-decoration:none; }
+.cardlink:hover { color:var(--accent); text-decoration:underline; }
+
+/* ---------- Videos ---------- */
+.vid { margin:0; }
+.frame { position:relative; aspect-ratio:16/9; border-radius:var(--radius); overflow:hidden; background:#000; }
+.frame iframe, .frame button { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.frame button { cursor:pointer; background:#000 center/cover no-repeat; padding:0; }
+.frame button::after { content:""; position:absolute; left:50%; top:50%; width:56px; height:40px; margin:-20px 0 0 -28px; border-radius:10px;
+  background:rgba(0,0,0,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/24px no-repeat; }
+.frame button:hover::after, .frame button:focus-visible::after { background-color:#e11d48; }
+.vid figcaption { margin-top:10px; font-size:15px; font-weight:600; }
+.vid figcaption span { display:block; font-weight:400; font-size:13px; color:var(--muted); }
+
+/* ---------- Gallery ---------- */
+.gallery { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:12px; }
+.gallery figure { margin:0; position:relative; overflow:hidden; border-radius:var(--radius); background:var(--tint); }
+.gallery figure.wide { grid-column:span 2; }
+.gallery a { display:block; height:100%; }
+.gallery img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
+.gallery img.contain { object-fit:contain; background:#fff; }
+.gallery a:hover img { transform:scale(1.04); }
+.gallery figcaption { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 10px; color:#fff; font-size:13.5px; font-weight:600;
+  background:linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events:none; }
+
+/* ---------- Contact / footer ---------- */
+.contact .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; }
+.contact .icons a { width:54px; height:54px; }
+.contact .icons svg { width:30px; height:30px; }
+footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+footer .icons a { width:38px; height:38px; border-radius:10px; }
+footer .icons svg { width:20px; height:20px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .g4 { grid-template-columns:repeat(2,1fr); }
+  .g3 { grid-template-columns:1fr 1fr; }
+  .facts ul { grid-template-columns:1fr 1fr; }
+  .facts li:nth-child(3) { border-left:0; }
+  .facts li:nth-child(n+3) { border-top:1px solid var(--line); }
+  .gallery { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width: 720px) {
+  .bar { height:auto; flex-wrap:wrap; gap:8px 16px; padding:12px 24px; }
+  nav { order:3; width:100%; overflow-x:auto; scrollbar-width:none; }
+  nav ul { gap:16px; }
+  nav a { font-size:14px; }
+  .hero { padding:36px 0 48px; }
+  .hero .wrap { grid-template-columns:1fr; gap:28px; }
+  .photo { order:-1; width:170px; justify-self:start; }
+  .facts ul { grid-template-columns:1fr; }
+  .facts li + li { border-left:0; border-top:1px solid var(--line); }
+  .g4, .g3, .g2 { grid-template-columns:1fr; }
+  section { padding:52px 0; }
+  .tl li { grid-template-columns:1fr; gap:4px; }
+  .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
+  .contact .wrap { grid-template-columns:1fr; }
+  .pubs li { gap:12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e40af"/><path d="M7 10h18v12H7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M7.5 10.5 16 17l8.5-6.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4285f4"/><path d="M16 6 4 14h24z" fill="#fff"/><circle cx="16" cy="20" r="6" fill="#fff"/><circle cx="16" cy="20" r="3.3" fill="#4285f4"/></symbol>
+    <symbol id="i-orcid" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#a6ce39"/><circle cx="16" cy="16" r="11" fill="#fff"/><rect x="10.2" y="12.5" width="2" height="9" fill="#a6ce39"/><circle cx="11.2" cy="10.3" r="1.3" fill="#a6ce39"/><path d="M14.5 12.5h3.3c2.8 0 4.5 1.9 4.5 4.5s-1.7 4.5-4.5 4.5h-3.3zm2 1.8v5.4h1.2c1.6 0 2.6-1.1 2.6-2.7s-1-2.7-2.6-2.7z" fill="#a6ce39"/></symbol>
+    <symbol id="i-rg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#00a99d"/><text x="6" y="23" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff">R</text><text x="17" y="15" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#fff">G</text></symbol>
+    <symbol id="i-in" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a66c2"/><rect x="8" y="13" width="3.6" height="11" fill="#fff"/><circle cx="9.8" cy="9.4" r="2.1" fill="#fff"/><path d="M14.5 13h3.4v1.6c.6-1 1.9-1.9 3.8-1.9 3.2 0 4 2 4 4.8V24h-3.6v-5.8c0-1.4-.3-2.6-1.8-2.6s-2.2 1.1-2.2 2.6V24h-3.6z" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="stripe"></div>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Md Raihan</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary sm" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="badge"><span class="dot" aria-hidden="true"></span>Seeking a fully funded MS / PhD · Fall 2027</p>
+        <h1>Md Raihan</h1>
+        <p class="role">Computational Nanophotonics · Metamaterials &amp; Metasurfaces · Integrated Photonics</p>
+        <p class="pitch">I design and simulate nanophotonic devices, from broadband metamaterial absorbers for solar and thermophotovoltaic energy to silicon-photonic filters, using full-wave electromagnetic tools (CST, Lumerical FDTD, COMSOL).</p>
+        <div class="actions">
+          <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+          <a class="btn" href="#publications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Publications</a>
+        </div>
+        <ul class="icons" aria-label="Profiles">
+          <li><a href="mailto:mohammedraihan133@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+          <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
+          <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" data-tip="ORCID" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
+          <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="photo">
+        <img src="https://static.wixstatic.com/media/d87eb2_612dd920a4db43e291155f201d239eff~mv2.jpg/v1/crop/x_0,y_33,w_858,h_917/fill/w_480,h_480,al_c,q_85/portrait.jpg"
+             alt="Portrait of Md Raihan" width="480" height="480">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACTS ============ -->
+  <section class="facts" aria-label="Quick facts">
+    <div class="wrap">
+      <ul>
+        <li><b>5 journal articles</b><span>4 as first author, incl. one Q1 journal</span></li>
+        <li><b>3.76 / 4.00</b><span>B.Sc. EEE CGPA, top 11% · IIUC</span></li>
+        <li><b>4+ years</b><span>of research: NSTU, UKM (Malaysia)</span></li>
+        <li><b>IELTS 6.5</b><span>Academic · Listening 8.0</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ============ INTERESTS ============ -->
   <section class="alt" id="interests">
     <div class="wrap">
       <p class="kicker">Research interests</p>
       <h2>Controlling light with nanostructures</h2>
-      <p class="lead">I am interested in computational electromagnetics, plasmonics and metamaterials, and I am now also working on integrated photonics.</p>
-      <div class="grid g4">
-        <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="12" height="12"/><rect x="23" y="5" width="12" height="12"/><rect x="5" y="23" width="12" height="12"/><rect x="23" y="23" width="12" height="12"/></svg>
-          <h3>Metamaterial absorbers</h3><p>Broadband, polarization- and angle-insensitive absorbers for solar harvesting and STPV.</p>
-        </div>
-        <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 20c4-8 8-8 12 0s8 8 12 0 8-8 12 0"/><circle cx="20" cy="20" r="3"/></svg>
-          <h3>Plasmonics</h3><p>LSPR, propagating surface plasmons and cavity resonances, traced through near-field maps.</p>
-        </div>
-        <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 14h34M3 26h34"/><path d="M9 14v12M15 14v12M21 14v12M27 14v12M33 14v12" stroke-dasharray="2 2"/></svg>
-          <h3>Integrated photonics</h3><p>Subwavelength-grating devices on silicon-on-insulator, designed in Lumerical FDTD.</p>
-        </div>
-        <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 30c6 0 6-20 14-20s8 20 14 20"/><path d="M4 34h32"/></svg>
-          <h3>THz biosensing</h3><p>High-Q terahertz absorbers with machine-learning surrogate models.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ RESEARCH ============ -->
-  <section id="research">
-    <div class="wrap">
-      <p class="kicker">Selected research</p>
-      <h2>Published work and current projects</h2>
-      <p class="lead">Each design is simulated with full-wave solvers and checked with field, surface-current and stability analysis.</p>
-      <div class="grid g3">
-        <article class="card proj">
-          <span class="venue">J. Sci.: Adv. Mater. Devices · 2025 <span class="q1">Q1</span></span>
-          <h3><a class="cardlink" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">W–SiO₂ "shield" wideband absorber</a></h3>
-          <p>Polarization- and angle-insensitive absorber, modelled in CST (FIT) with Floquet ports.</p>
-          <div class="nums"><div><b>96.27%</b><span>avg. absorption</span></div><div><b>360–1200</b><span>nm</span></div><div><b>99.996%</b><span>peak</span></div></div>
-          <a class="btn sm" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Read the paper</a>
+      <p class="lead">My research covers computational electromagnetics, plasmonics, metamaterials and photonics. I am now exploring integrated photonics, especially how subwavelength grating (SWG) meta-waveguides control mode confinement and propagation on a chip. Across all of this, I am most interested in light–matter interaction: understanding how engineered nanostructures shape the behaviour of light, and eventually designing them to do so.</p>
+      <p class="hint">Each animation shows the idea in a few seconds. Click one for a short, clear explanation from Google's Gemini-powered AI.</p>
+      <div class="grid g4 topics">
+        <article class="topic" data-scene="absorber"
+          data-q="Explain metamaterial perfect absorbers in short and clear words: what they are, how they absorb almost all light, and how they are used for solar energy harvesting and thermophotovoltaics.">
+          <div class="media"><canvas aria-hidden="true"></canvas><a class="cover" aria-label="Explain metamaterial absorbers with Google AI"></a>
+            <button class="pp" type="button" aria-label="Pause animation"></button></div>
+          <div class="tbody">
+            <h3><a class="tlink">Metamaterial absorbers</a></h3>
+            <p>Broadband, polarization- and angle-insensitive absorbers for solar harvesting and STPV.</p>
+            <div class="ask"><a class="ai">Explain with Google AI <span aria-hidden="true">→</span></a><button type="button" class="gem">Ask Gemini</button></div>
+          </div>
         </article>
-        <article class="card proj">
-          <span class="venue">Photonics and Nanostructures · 2025</span>
-          <h3><a class="cardlink" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Ni–SiO₂ star-symmetric metasurface</a></h3>
-          <p>UV to near-IR absorption, validated with interference theory and an ADS circuit model.</p>
-          <div class="nums"><div><b>97%</b><span>avg. absorption</span></div><div><b>360–3750</b><span>nm</span></div><div><b>1573 K</b><span>&gt;95% up to</span></div></div>
-          <a class="btn sm" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Read the paper</a>
+        <article class="topic" data-scene="plasmon"
+          data-q="Explain plasmonics and localized surface plasmon resonance in short and clear words: what a plasmon is, why metal nanoparticles create strong near-field hot spots, and where this is used.">
+          <div class="media"><canvas aria-hidden="true"></canvas><a class="cover" aria-label="Explain plasmonics with Google AI"></a>
+            <button class="pp" type="button" aria-label="Pause animation"></button></div>
+          <div class="tbody">
+            <h3><a class="tlink">Plasmonics</a></h3>
+            <p>LSPR, propagating surface plasmons and cavity resonances, traced through near-field maps.</p>
+            <div class="ask"><a class="ai">Explain with Google AI <span aria-hidden="true">→</span></a><button type="button" class="gem">Ask Gemini</button></div>
+          </div>
         </article>
-        <article class="card proj">
-          <span class="venue">Micro and Nanostructures · 2026</span>
-          <h3><a class="cardlink" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric-patch W absorber for STPV</a></h3>
-          <p>Three-layer design with a full solar thermophotovoltaic module model.</p>
-          <div class="nums"><div><b>97.15%</b><span>avg. absorption</span></div><div><b>70°</b><span>angle-stable</span></div><div><b>573–2073</b><span>K modelled</span></div></div>
-          <a class="btn sm" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Read the paper</a>
+        <article class="topic" data-scene="swg"
+          data-q="Explain subwavelength grating (SWG) waveguides in integrated silicon photonics in short and clear words: how periodic silicon segments smaller than the wavelength act as an engineered material, and how they control mode confinement and propagation on a chip.">
+          <div class="media"><canvas aria-hidden="true"></canvas><a class="cover" aria-label="Explain subwavelength grating waveguides with Google AI"></a>
+            <button class="pp" type="button" aria-label="Pause animation"></button></div>
+          <div class="tbody">
+            <h3><a class="tlink">Integrated photonics</a></h3>
+            <p>Subwavelength-grating (SWG) meta-waveguides on silicon-on-insulator, designed in Lumerical FDTD.</p>
+            <div class="ask"><a class="ai">Explain with Google AI <span aria-hidden="true">→</span></a><button type="button" class="gem">Ask Gemini</button></div>
+          </div>
         </article>
-        <article class="card proj">
-          <span class="venue">Applied Physics A · 2024 · B.Sc. thesis</span>
-          <h3><a class="cardlink" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped solar absorber</a></h3>
-          <p>Wideband, polarization-insensitive absorber designed and simulated in CST.</p>
-          <div class="nums"><div><b>97.8%</b><span>avg. absorption</span></div><div><b>380–700</b><span>nm</span></div></div>
-          <a class="btn sm" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Read the paper</a>
-        </article>
-        <article class="card proj">
-          <span class="venue ongoing">Ongoing · Silicon photonics</span>
-          <h3>Multi-band SWG higher-order-mode pass filter</h3>
-          <p>Contra-directional Bloch coupling rejects TE₀ while TE₁ passes, on SOI.</p>
-          <div class="nums"><div><b>&gt;10 dB</b><span>TE₀ extinction</span></div><div><b>&lt;0.5 dB</b><span>TE₁ loss</span></div><div><b>1360–1675</b><span>nm</span></div></div>
-          <span class="venue" style="margin-top:auto;color:var(--muted)">Preliminary · not yet published</span>
-        </article>
-        <article class="card proj">
-          <span class="venue ongoing">Ongoing · THz sensing</span>
-          <h3>THz cancer-cell biosensor with KNN surrogate</h3>
-          <p>Geometry optimization guided by a machine-learning surrogate model.</p>
-          <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
-          <span class="venue" style="margin-top:auto;color:var(--muted)">Manuscript in preparation</span>
+        <article class="topic" data-scene="thz"
+          data-q="Explain terahertz (THz) metamaterial biosensors in short and clear words: how a sharp absorption resonance shifts when cells or molecules touch the sensor, and how this can help identify cancer cells.">
+          <div class="media"><canvas aria-hidden="true"></canvas><a class="cover" aria-label="Explain THz biosensing with Google AI"></a>
+            <button class="pp" type="button" aria-label="Pause animation"></button></div>
+          <div class="tbody">
+            <h3><a class="tlink">THz biosensing</a></h3>
+            <p>High-Q terahertz absorbers with machine-learning surrogate models.</p>
+            <div class="ask"><a class="ai">Explain with Google AI <span aria-hidden="true">→</span></a><button type="button" class="gem">Ask Gemini</button></div>
+          </div>
         </article>
       </div>
+      <div class="toast" role="status" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="alt" id="experience">
-    <div class="wrap">
-      <p class="kicker">Experience &amp; education</p>
-      <h2>Where I have worked and studied</h2>
-      <ul class="tl" style="margin-top:20px">
-        <li><span class="when">Feb 2026 – Present</span><div>
-          <h3>Silicon-photonics filter design (collaborative project)</h3>
-          <p class="where">SOI platform · Role: device design and Lumerical FDTD simulation</p></div></li>
-        <li><span class="when">Jun 2024 – Present</span><div>
-          <h3>Research Collaborator: Photonic Metamaterials &amp; THz Sensors</h3>
-          <p class="where">Universiti Kebangsaan Malaysia (UKM), remote · Supervisor: Md Mohiuddin Soliman</p>
-          <ul><li>Star-symmetric and concentric-patch absorbers, published 2025–2026</li><li>THz biosensor with a KNN surrogate model (in preparation)</li></ul></div></li>
-        <li><span class="when">Jan 2023 – Jun 2023</span><div>
-          <h3>Teaching Assistant: Electrical Machines Laboratory</h3>
-          <p class="where">Dept. of EEE, IIUC · Supervisor: Dr. Yasir Arafat</p>
-          <ul><li>Ran nine lab experiments, prepared lecture material and assessed students</li></ul></div></li>
-        <li><span class="when">Jul 2022 – Dec 2024</span><div>
-          <h3>Research Assistant: Metamaterials for Sustainable Energy</h3>
-          <p class="where">Dept. of Physics, Noakhali Science &amp; Technology University (NSTU) · Supervisor: Dr. Saif Hannan</p>
-          <ul><li>W–SiO₂ wideband absorber (Q1 journal, 2025) and Au–SiO₂ infrared resonator (Springer, 2024)</li><li>Explained absorption mechanisms (LSPR, PSPR, cavity resonance) from near-field maps</li></ul></div></li>
-        <li><span class="when">Oct 2018 – Sep 2023</span><div>
-          <h3>B.Sc. in Electrical and Electronic Engineering</h3>
-          <p class="where">International Islamic University Chittagong (IIUC), Bangladesh · CGPA 3.76 / 4.00 (top 11%)</p>
-          <ul><li>Thesis: Octagonal flower-shaped wideband polarization-insensitive metamaterial absorber (published in Applied Physics A)</li></ul></div></li>
-      </ul>
-      <div class="grid g2" style="margin-top:32px">
-        <div class="card">
-          <h3 style="margin-top:0">Methods &amp; tools</h3>
-          <ul class="chips" style="margin-top:12px">
-            <li>CST Studio Suite</li><li>Ansys Lumerical FDTD</li><li>COMSOL Multiphysics</li><li>Keysight ADS</li>
-            <li>Python</li><li>MATLAB</li><li>OriginPro</li><li>LaTeX</li>
-            <li>Equivalent-circuit modelling</li><li>Field &amp; surface-current analysis</li><li>Bloch-mode analysis</li><li>AM1.5G / STPV efficiency</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0">Training &amp; certifications</h3>
-          <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px">
-            <li>Advanced research course in nanophotonics, Mahdy Research Academy (Dr. Mahdy Rahman Chowdhury, NSU), 2024–2025</li>
-            <li>Aspire Leaders Program 2024, Aspire Institute</li>
-            <li>COMSOL Multiphysics for Engineers workshop, IEEE PES &amp; ComSoc IIUC, 2024</li>
-            <li>Writing Research Articles for Journals, ETE Research Society, IIUC, 2024</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PUBLICATIONS ============ -->
-  <section id="publications">
-    <div class="wrap">
-      <p class="kicker">Publications</p>
-      <h2>Papers and citations</h2>
-      <p class="lead">Citation counts come from my <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a> and update daily. Click a paper title to open the paper, or a citation count to see who cited it.</p>
-      <div class="stats" id="stats" aria-live="polite"></div>
-
-      <h3 class="pubgroup">Journal articles</h3>
-      <ol class="pubs">
-        <li data-doi="10.1016/j.micrna.2025.208476"><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
-          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Islam, M. T., Zim, S. I., Alawad, M. A., Alkhrijah, Y., Alenezi, A. M.</div>
-          <div class="m"><i>Micro and Nanostructures</i>, 210, 208476 (2026)</div>
-          <div class="plinks"><a href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">DOI: 10.1016/j.micrna.2025.208476</a></div></div></li>
-        <li data-doi="10.1016/j.photonics.2025.101454"><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
-          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
-          <div class="m"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
-          <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
-        <li data-doi="10.1016/j.jsamd.2025.100878"><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
-          <div class="m"><b>Raihan, M.</b>, Hannan, S., Haque, M. I., Ouda, M., Alenezi, A. M., Soliman, M. S., Islam, M. T.</div>
-          <div class="m"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
-          <div class="plinks"><a href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">DOI: 10.1016/j.jsamd.2025.100878</a></div></div></li>
-        <li data-doi="10.1007/s00339-024-07513-8"><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
-          <div class="m"><b>Raihan, M.</b>, Islam, S. S., Shuvo, A. R.</div>
-          <div class="m"><i>Applied Physics A</i> (2024)</div>
-          <div class="plinks"><a href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">DOI: 10.1007/s00339-024-07513-8</a></div></div></li>
-        <li data-doi="10.1186/s44147-026-01066-8"><div class="main"><a class="t" href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">Nano-structured efficient meta-absorber for optical applications: solar thermophotovoltaic and solar sail</a>
-          <div class="m">Ahmed, H. S. E., Shikder, F. B., Uddin, M. J., <b>Raihan, M.</b></div>
-          <div class="m"><i>Journal of Engineering and Applied Science</i>, 73(1), 214 (2026)</div>
-          <div class="plinks"><a href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">DOI: 10.1186/s44147-026-01066-8</a></div></div></li>
-      </ol>
-
-      <h3 class="pubgroup">Conference papers</h3>
-      <ol class="pubs">
-        <li data-doi="10.1007/978-981-97-0142-1_17"><div class="main"><a class="t" href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">Octagonal enclosed octagonal-shaped metamaterial absorber based on SiO₂ for the infrared region</a>
-          <div class="m"><b>Raihan, M.</b>, Himu, S. E. A., Raihan, A. C., Hannan, S., Islam, S. S., Baharuddin, M. H., Misran, N., Islam, M. T.</div>
-          <div class="m">In <i>Proc. ICONSPACE</i>, Springer Nature Singapore (2024)</div>
-          <div class="plinks"><a href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">DOI: 10.1007/978-981-97-0142-1_17</a></div></div></li>
-        <li data-doi="10.1109/INCET54531.2022.9825066"><div class="main"><a class="t" href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">A novel dynamic logic circuit with low leakage power and propagation delay</a>
-          <div class="m">In <i>Proc. IEEE INCET</i>, pp. 1–5 (2022)</div>
-          <div class="plinks"><a href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">DOI: 10.1109/INCET54531.2022.9825066</a></div></div></li>
-      </ol>
-
-      <h3 class="pubgroup">Under review</h3>
-      <ol class="pubs">
-        <li><div class="main"><span class="t">Ultra-broadband thermal radiation management using a plasmonic metamaterial absorber for thermophotovoltaic applications and solar sails</span>
-          <div class="m">Ahmed, H. S. E., Shikder, F. B., <b>Raihan, M.</b>, Uddin, M. I., Akib, A. A., Haque, M. I.</div>
-          <div class="m"><i>Journal of Computational Electronics</i> (revised manuscript submitted, 2026)</div>
-          <div class="plinks"><span class="pending">Link available once published</span></div></div></li>
-      </ol>
-      <p class="src" id="src">Citation data from <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-    </div>
-  </section>
-
-  <!-- ============ VIDEOS ============ -->
-  <section class="alt" id="videos">
-    <div class="wrap">
-      <p class="kicker">Watch</p>
-      <h2>Lectures on my research area</h2>
-      <p class="lead">Short introductions to metamaterials, waveguides and perfect absorbers.</p>
-      <div class="grid g4" id="vids"></div>
-    </div>
-  </section>
-
-  <!-- ============ GALLERY ============ -->
-  <section id="gallery">
-    <div class="wrap">
-      <p class="kicker">Gallery</p>
-      <h2>Beyond the desk</h2>
-      <p class="lead">Training, field visits and moments with colleagues. Click any photo to see it full size.</p>
-      <div class="gallery">
-        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/hands-on-2.jpg" alt="Hands-on session at a workshop floor" loading="lazy"></a>
-          <figcaption>Hands-on industrial training</figcaption></figure>
-        <figure><a href="https://static.wixstatic.com/media/d87eb2_d10b1ad7886c4488a7f418e57a54efbe~mv2.jpg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_d10b1ad7886c4488a7f418e57a54efbe~mv2.jpg/v1/fill/w_500,h_450,al_c,q_80/hands-on-1.jpg" alt="Working on equipment during industrial training" loading="lazy"></a>
-          <figcaption>On the factory floor</figcaption></figure>
-        <figure><a href="https://static.wixstatic.com/media/d87eb2_d235e8fcfc18455db884eb5a6df00b1c~mv2.jpg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_d235e8fcfc18455db884eb5a6df00b1c~mv2.jpg/v1/fill/w_500,h_450,al_c,q_80/substation.jpg" alt="Group visit to an electrical power substation" loading="lazy"></a>
-          <figcaption>Power substation visit</figcaption></figure>
-        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_99b6b209cff641a2afbd7c85ec365c62~mv2.jpg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_99b6b209cff641a2afbd7c85ec365c62~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/award.jpg" alt="Receiving a crest at an award ceremony" loading="lazy"></a>
-          <figcaption>Award ceremony</figcaption></figure>
-        <figure><a href="https://static.wixstatic.com/media/d87eb2_b6b68b7121924a6caec0056e18f4269e~mv2.png" target="_blank" rel="noopener">
-          <img class="contain" src="https://static.wixstatic.com/media/d87eb2_b6b68b7121924a6caec0056e18f4269e~mv2.png/v1/fit/w_600,h_450,q_85/comsol-certificate.png" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></a>
-          <figcaption>COMSOL Multiphysics workshop, 2024</figcaption></figure>
-        <figure><a href="https://static.wixstatic.com/media/d87eb2_58864b4ae6ce4cf2b18b643b9ae75fc0~mv2.png" target="_blank" rel="noopener">
-          <img class="contain" src="https://static.wixstatic.com/media/d87eb2_58864b4ae6ce4cf2b18b643b9ae75fc0~mv2.png/v1/fit/w_500,h_450,q_85/aspire-badge.png" alt="Aspire Leaders Program Module 3 completion badge" loading="lazy"></a>
-          <figcaption>Aspire Leaders Program, 2024</figcaption></figure>
-        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_0ed869ee0627420e8de6569506823386~mv2.jpg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_0ed869ee0627420e8de6569506823386~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/study-tour.jpg" alt="Group photo during a study tour with a banner" loading="lazy"></a>
-          <figcaption>Study tour</figcaption></figure>
-        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_380fb27080234cefb0029d6601a12d5c~mv2.jpeg" target="_blank" rel="noopener">
-          <img src="https://static.wixstatic.com/media/d87eb2_380fb27080234cefb0029d6601a12d5c~mv2.jpeg/v1/fill/w_900,h_450,al_c,q_80/group.jpg" alt="Group photo with classmates outdoors" loading="lazy"></a>
-          <figcaption>With classmates and colleagues</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="contact alt" id="contact">
-    <div class="wrap">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2>Let's talk about graduate research</h2>
-        <p class="lead" style="margin-bottom:20px">If you lead a group in nanophotonics, metamaterials or integrated photonics with an opening for an MS or PhD student, I would be glad to hear from you. References are available on request.</p>
-        <div class="actions" style="margin-bottom:0">
-          <a class="btn primary" href="mailto:mohammedraihan133@gmail.com">Email me</a>
-          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
-        </div>
-      </div>
-      <ul class="icons" aria-label="Profiles">
-        <li><a href="mailto:mohammedraihan133@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
-        <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
-        <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" data-tip="ORCID" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
-        <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Md Raihan · Chittagong, Bangladesh</span>
-    <ul class="icons" aria-label="Profiles">
-      <li><a href="mailto:mohammedraihan133@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
-      <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
-      <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
-      <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
-    </ul>
-  </div>
-</footer>
-
-<script>
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
-/* ---------- Citations from Google Scholar (scholar.json, refreshed daily) ---------- */
-(async function () {
-  const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  try {
-    const r = await fetch("scholar.json", { cache: "no-cache" });
-    if (!r.ok) throw 0;
-    const g = await r.json();
-    document.getElementById("stats").innerHTML =
-      [[g.citations, "Citations"], [g.h_index, "h-index"], [g.i10_index, "i10-index"]]
-        .map(([n, l]) => `<a class="stat" href="${esc(g.profile)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${l}</span></a>`).join("");
-    document.querySelectorAll(".pubs li").forEach(li => {
-      const t = norm(li.querySelector(".t")?.textContent);
-      const p = (g.papers || []).find(x => { const n = norm(x.title); return n && (n.startsWith(t.slice(0, 60)) || t.startsWith(n.slice(0, 60))); });
-      if (!p) return;
-      if (p.cited_by_url) li.insertAdjacentHTML("beforeend",
-        `<a class="cites" href="${esc(p.cited_by_url)}" target="_blank" rel="noopener" aria-label="Cited by ${esc(p.citations)}, opens Google Scholar"><b>${esc(p.citations)}</b>cited</a>`);
-      else li.insertAdjacentHTML("beforeend", `<div class="cites"><b>${esc(p.citations || 0)}</b>cited</div>`);
-      const row = li.querySelector(".plinks");
-      if (row && p.url) row.insertAdjacentHTML("beforeend", `<a href="${esc(p.url)}" target="_blank" rel="noopener">Google Scholar</a>`);
-    });
-    if (g.updated) document.getElementById("src").insertAdjacentText("beforeend", ` Last updated ${g.updated}.`);
-  } catch (e) { /* the list still shows, without counts */ }
-})();
-
-/* ---------- Videos (load on click) ---------- */
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <div class="wrap">
+      <p class="kicker">Selected research</p>
+      <h2>Published work and current projects</h2>
+      <p class="lead">Each design is simulated with full-wave solvers and checked with field, surface-current and stability analysis.</p>
+      <div class="grid g3">
+        <article class="card proj">
+          <span class="venue">J. Sci.: Adv. Mater. Devices · 2025 <span class="q1">Q1</span></span>
+          <h3><a class="cardlink" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">W–SiO₂ "shield" wideband absorber</a></h3>
+          <p>Polarization- and angle-insensitive absorber, modelled in CST (FIT) with Floquet ports.</p>
+          <div class="nums"><div><b>96.27%</b><span>avg. absorption</span></div><div><b>360–1200</b><span>nm</span></div><div><b>99.996%</b><span>peak</span></div></div>
+          <a class="btn sm" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Read the paper</a>
+        </article>
+        <article class="card proj">
+          <span class="venue">Photonics and Nanostructures · 2025</span>
+          <h3><a class="cardlink" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Ni–SiO₂ star-symmetric metasurface</a></h3>
+          <p>UV to near-IR absorption, validated with interference theory and an ADS circuit model.</p>
+          <div class="nums"><div><b>97%</b><span>avg. absorption</span></div><div><b>360–3750</b><span>nm</span></div><div><b>1573 K</b><span>&gt;95% up to</span></div></div>
+          <a class="btn sm" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Read the paper</a>
+        </article>
+        <article class="card proj">
+          <span class="venue">Micro and Nanostructures · 2026</span>
+          <h3><a class="cardlink" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric-patch W absorber for STPV</a></h3>
+          <p>Three-layer design with a full solar thermophotovoltaic module model.</p>
+          <div class="nums"><div><b>97.15%</b><span>avg. absorption</span></div><div><b>70°</b><span>angle-stable</span></div><div><b>573–2073</b><span>K modelled</span></div></div>
+          <a class="btn sm" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Read the paper</a>
+        </article>
+        <article class="card proj">
+          <span class="venue">Applied Physics A · 2024 · B.Sc. thesis</span>
+          <h3><a class="cardlink" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped solar absorber</a></h3>
+          <p>Wideband, polarization-insensitive absorber designed and simulated in CST.</p>
+          <div class="nums"><div><b>97.8%</b><span>avg. absorption</span></div><div><b>380–700</b><span>nm</span></div></div>
+          <a class="btn sm" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Read the paper</a>
+        </article>
+        <article class="card proj">
+          <span class="venue ongoing">Ongoing · Silicon photonics</span>
+          <h3>Multi-band SWG higher-order-mode pass filter</h3>
+          <p>Contra-directional Bloch coupling rejects TE₀ while TE₁ passes, on SOI.</p>
+          <div class="nums"><div><b>&gt;10 dB</b><span>TE₀ extinction</span></div><div><b>&lt;0.5 dB</b><span>TE₁ loss</span></div><div><b>1360–1675</b><span>nm</span></div></div>
+          <span class="venue" style="margin-top:auto;color:var(--muted)">Preliminary · not yet published</span>
+        </article>
+        <article class="card proj">
+          <span class="venue ongoing">Ongoing · THz sensing</span>
+          <h3>THz cancer-cell biosensor with KNN surrogate</h3>
+          <p>Geometry optimization guided by a machine-learning surrogate model.</p>
+          <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
+          <span class="venue" style="margin-top:auto;color:var(--muted)">Manuscript in preparation</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="alt" id="experience">
+    <div class="wrap">
+      <p class="kicker">Experience &amp; education</p>
+      <h2>Where I have worked and studied</h2>
+      <ul class="tl" style="margin-top:20px">
+        <li><span class="when">Feb 2026 – Present</span><div>
+          <h3>Silicon-photonics filter design (collaborative project)</h3>
+          <p class="where">SOI platform · Role: device design and Lumerical FDTD simulation</p></div></li>
+        <li><span class="when">Jun 2024 – Present</span><div>
+          <h3>Research Collaborator: Photonic Metamaterials &amp; THz Sensors</h3>
+          <p class="where">Universiti Kebangsaan Malaysia (UKM), remote · Supervisor: Md Mohiuddin Soliman</p>
+          <ul><li>Star-symmetric and concentric-patch absorbers, published 2025–2026</li><li>THz biosensor with a KNN surrogate model (in preparation)</li></ul></div></li>
+        <li><span class="when">Jan 2023 – Jun 2023</span><div>
+          <h3>Teaching Assistant: Electrical Machines Laboratory</h3>
+          <p class="where">Dept. of EEE, IIUC · Supervisor: Dr. Yasir Arafat</p>
+          <ul><li>Ran nine lab experiments, prepared lecture material and assessed students</li></ul></div></li>
+        <li><span class="when">Jul 2022 – Dec 2024</span><div>
+          <h3>Research Assistant: Metamaterials for Sustainable Energy</h3>
+          <p class="where">Dept. of Physics, Noakhali Science &amp; Technology University (NSTU) · Supervisor: Dr. Saif Hannan</p>
+          <ul><li>W–SiO₂ wideband absorber (Q1 journal, 2025) and Au–SiO₂ infrared resonator (Springer, 2024)</li><li>Explained absorption mechanisms (LSPR, PSPR, cavity resonance) from near-field maps</li></ul></div></li>
+        <li><span class="when">Oct 2018 – Sep 2023</span><div>
+          <h3>B.Sc. in Electrical and Electronic Engineering</h3>
+          <p class="where">International Islamic University Chittagong (IIUC), Bangladesh · CGPA 3.76 / 4.00 (top 11%)</p>
+          <ul><li>Thesis: Octagonal flower-shaped wideband polarization-insensitive metamaterial absorber (published in Applied Physics A)</li></ul></div></li>
+      </ul>
+      <div class="grid g2" style="margin-top:32px">
+        <div class="card">
+          <h3 style="margin-top:0">Methods &amp; tools</h3>
+          <ul class="chips" style="margin-top:12px">
+            <li>CST Studio Suite</li><li>Ansys Lumerical FDTD</li><li>COMSOL Multiphysics</li><li>Keysight ADS</li>
+            <li>Python</li><li>MATLAB</li><li>OriginPro</li><li>LaTeX</li>
+            <li>Equivalent-circuit modelling</li><li>Field &amp; surface-current analysis</li><li>Bloch-mode analysis</li><li>AM1.5G / STPV efficiency</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Training &amp; certifications</h3>
+          <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px">
+            <li>Advanced research course in nanophotonics, Mahdy Research Academy (Dr. Mahdy Rahman Chowdhury, NSU), 2024–2025</li>
+            <li>Aspire Leaders Program 2024, Aspire Institute</li>
+            <li>COMSOL Multiphysics for Engineers workshop, IEEE PES &amp; ComSoc IIUC, 2024</li>
+            <li>Writing Research Articles for Journals, ETE Research Society, IIUC, 2024</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <div class="wrap">
+      <p class="kicker">Publications</p>
+      <h2>Papers and citations</h2>
+      <p class="lead">Citation counts come from my <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a> and update daily. Click a paper title to open the paper, or a citation count to see who cited it.</p>
+      <div class="stats" id="stats" aria-live="polite"></div>
+
+      <h3 class="pubgroup">Journal articles</h3>
+      <ol class="pubs">
+        <li data-doi="10.1016/j.micrna.2025.208476"><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
+          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Islam, M. T., Zim, S. I., Alawad, M. A., Alkhrijah, Y., Alenezi, A. M.</div>
+          <div class="m"><i>Micro and Nanostructures</i>, 210, 208476 (2026)</div>
+          <div class="plinks"><a href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">DOI: 10.1016/j.micrna.2025.208476</a></div></div></li>
+        <li data-doi="10.1016/j.photonics.2025.101454"><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
+          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
+          <div class="m"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
+          <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
+        <li data-doi="10.1016/j.jsamd.2025.100878"><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
+          <div class="m"><b>Raihan, M.</b>, Hannan, S., Haque, M. I., Ouda, M., Alenezi, A. M., Soliman, M. S., Islam, M. T.</div>
+          <div class="m"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
+          <div class="plinks"><a href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">DOI: 10.1016/j.jsamd.2025.100878</a></div></div></li>
+        <li data-doi="10.1007/s00339-024-07513-8"><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
+          <div class="m"><b>Raihan, M.</b>, Islam, S. S., Shuvo, A. R.</div>
+          <div class="m"><i>Applied Physics A</i> (2024)</div>
+          <div class="plinks"><a href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">DOI: 10.1007/s00339-024-07513-8</a></div></div></li>
+        <li data-doi="10.1186/s44147-026-01066-8"><div class="main"><a class="t" href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">Nano-structured efficient meta-absorber for optical applications: solar thermophotovoltaic and solar sail</a>
+          <div class="m">Ahmed, H. S. E., Shikder, F. B., Uddin, M. J., <b>Raihan, M.</b></div>
+          <div class="m"><i>Journal of Engineering and Applied Science</i>, 73(1), 214 (2026)</div>
+          <div class="plinks"><a href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">DOI: 10.1186/s44147-026-01066-8</a></div></div></li>
+      </ol>
+
+      <h3 class="pubgroup">Conference papers</h3>
+      <ol class="pubs">
+        <li data-doi="10.1007/978-981-97-0142-1_17"><div class="main"><a class="t" href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">Octagonal enclosed octagonal-shaped metamaterial absorber based on SiO₂ for the infrared region</a>
+          <div class="m"><b>Raihan, M.</b>, Himu, S. E. A., Raihan, A. C., Hannan, S., Islam, S. S., Baharuddin, M. H., Misran, N., Islam, M. T.</div>
+          <div class="m">In <i>Proc. ICONSPACE</i>, Springer Nature Singapore (2024)</div>
+          <div class="plinks"><a href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">DOI: 10.1007/978-981-97-0142-1_17</a></div></div></li>
+        <li data-doi="10.1109/INCET54531.2022.9825066"><div class="main"><a class="t" href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">A novel dynamic logic circuit with low leakage power and propagation delay</a>
+          <div class="m">In <i>Proc. IEEE INCET</i>, pp. 1–5 (2022)</div>
+          <div class="plinks"><a href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">DOI: 10.1109/INCET54531.2022.9825066</a></div></div></li>
+      </ol>
+
+      <h3 class="pubgroup">Under review</h3>
+      <ol class="pubs">
+        <li><div class="main"><span class="t">Ultra-broadband thermal radiation management using a plasmonic metamaterial absorber for thermophotovoltaic applications and solar sails</span>
+          <div class="m">Ahmed, H. S. E., Shikder, F. B., <b>Raihan, M.</b>, Uddin, M. I., Akib, A. A., Haque, M. I.</div>
+          <div class="m"><i>Journal of Computational Electronics</i> (revised manuscript submitted, 2026)</div>
+          <div class="plinks"><span class="pending">Link available once published</span></div></div></li>
+      </ol>
+      <p class="src" id="src">Citation data from <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ VIDEOS ============ -->
+  <section class="alt" id="videos">
+    <div class="wrap">
+      <p class="kicker">Watch</p>
+      <h2>Lectures on my research area</h2>
+      <p class="lead">Short introductions to metamaterials, waveguides and perfect absorbers.</p>
+      <div class="grid g4" id="vids"></div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery">
+    <div class="wrap">
+      <p class="kicker">Gallery</p>
+      <h2>Beyond the desk</h2>
+      <p class="lead">Training, field visits and moments with colleagues. Click any photo to see it full size.</p>
+      <div class="gallery">
+        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/hands-on-2.jpg" alt="Hands-on session at a workshop floor" loading="lazy"></a>
+          <figcaption>Hands-on industrial training</figcaption></figure>
+        <figure><a href="https://static.wixstatic.com/media/d87eb2_d10b1ad7886c4488a7f418e57a54efbe~mv2.jpg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_d10b1ad7886c4488a7f418e57a54efbe~mv2.jpg/v1/fill/w_500,h_450,al_c,q_80/hands-on-1.jpg" alt="Working on equipment during industrial training" loading="lazy"></a>
+          <figcaption>On the factory floor</figcaption></figure>
+        <figure><a href="https://static.wixstatic.com/media/d87eb2_d235e8fcfc18455db884eb5a6df00b1c~mv2.jpg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_d235e8fcfc18455db884eb5a6df00b1c~mv2.jpg/v1/fill/w_500,h_450,al_c,q_80/substation.jpg" alt="Group visit to an electrical power substation" loading="lazy"></a>
+          <figcaption>Power substation visit</figcaption></figure>
+        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_99b6b209cff641a2afbd7c85ec365c62~mv2.jpg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_99b6b209cff641a2afbd7c85ec365c62~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/award.jpg" alt="Receiving a crest at an award ceremony" loading="lazy"></a>
+          <figcaption>Award ceremony</figcaption></figure>
+        <figure><a href="https://static.wixstatic.com/media/d87eb2_b6b68b7121924a6caec0056e18f4269e~mv2.png" target="_blank" rel="noopener">
+          <img class="contain" src="https://static.wixstatic.com/media/d87eb2_b6b68b7121924a6caec0056e18f4269e~mv2.png/v1/fit/w_600,h_450,q_85/comsol-certificate.png" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></a>
+          <figcaption>COMSOL Multiphysics workshop, 2024</figcaption></figure>
+        <figure><a href="https://static.wixstatic.com/media/d87eb2_58864b4ae6ce4cf2b18b643b9ae75fc0~mv2.png" target="_blank" rel="noopener">
+          <img class="contain" src="https://static.wixstatic.com/media/d87eb2_58864b4ae6ce4cf2b18b643b9ae75fc0~mv2.png/v1/fit/w_500,h_450,q_85/aspire-badge.png" alt="Aspire Leaders Program Module 3 completion badge" loading="lazy"></a>
+          <figcaption>Aspire Leaders Program, 2024</figcaption></figure>
+        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_0ed869ee0627420e8de6569506823386~mv2.jpg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_0ed869ee0627420e8de6569506823386~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/study-tour.jpg" alt="Group photo during a study tour with a banner" loading="lazy"></a>
+          <figcaption>Study tour</figcaption></figure>
+        <figure class="wide"><a href="https://static.wixstatic.com/media/d87eb2_380fb27080234cefb0029d6601a12d5c~mv2.jpeg" target="_blank" rel="noopener">
+          <img src="https://static.wixstatic.com/media/d87eb2_380fb27080234cefb0029d6601a12d5c~mv2.jpeg/v1/fill/w_900,h_450,al_c,q_80/group.jpg" alt="Group photo with classmates outdoors" loading="lazy"></a>
+          <figcaption>With classmates and colleagues</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact alt" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Let's talk about graduate research</h2>
+        <p class="lead" style="margin-bottom:20px">If you lead a group in nanophotonics, metamaterials or integrated photonics with an opening for an MS or PhD student, I would be glad to hear from you. References are available on request.</p>
+        <div class="actions" style="margin-bottom:0">
+          <a class="btn primary" href="mailto:mohammedraihan133@gmail.com">Email me</a>
+          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+      <ul class="icons" aria-label="Profiles">
+        <li><a href="mailto:mohammedraihan133@gmail.com" data-tip="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+        <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
+        <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" data-tip="ORCID" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
+        <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Md Raihan · Chittagong, Bangladesh</span>
+    <ul class="icons" aria-label="Profiles">
+      <li><a href="mailto:mohammedraihan133@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
+      <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
+      <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
+      <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+/* ---------- Citations from Google Scholar (scholar.json, refreshed daily) ---------- */
+(async function () {
+  const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  try {
+    const r = await fetch("scholar.json", { cache: "no-cache" });
+    if (!r.ok) throw 0;
+    const g = await r.json();
+    document.getElementById("stats").innerHTML =
+      [[g.citations, "Citations"], [g.h_index, "h-index"], [g.i10_index, "i10-index"]]
+        .map(([n, l]) => `<a class="stat" href="${esc(g.profile)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${l}</span></a>`).join("");
+    document.querySelectorAll(".pubs li").forEach(li => {
+      const t = norm(li.querySelector(".t")?.textContent);
+      const p = (g.papers || []).find(x => { const n = norm(x.title); return n && (n.startsWith(t.slice(0, 60)) || t.startsWith(n.slice(0, 60))); });
+      if (!p) return;
+      if (p.cited_by_url) li.insertAdjacentHTML("beforeend",
+        `<a class="cites" href="${esc(p.cited_by_url)}" target="_blank" rel="noopener" aria-label="Cited by ${esc(p.citations)}, opens Google Scholar"><b>${esc(p.citations)}</b>cited</a>`);
+      else li.insertAdjacentHTML("beforeend", `<div class="cites"><b>${esc(p.citations || 0)}</b>cited</div>`);
+      const row = li.querySelector(".plinks");
+      if (row && p.url) row.insertAdjacentHTML("beforeend", `<a href="${esc(p.url)}" target="_blank" rel="noopener">Google Scholar</a>`);
+    });
+    if (g.updated) document.getElementById("src").insertAdjacentText("beforeend", ` Last updated ${g.updated}.`);
+  } catch (e) { /* the list still shows, without counts */ }
+})();
+
+/* ---------- Research-interest animations (canvas "micro-videos", 8 s loops) ---------- */
 (function () {
-  const VIDEOS = [
-    { id: "JH3YbgzUL-U", title: "Metamaterials Explained Simply and Visually", source: "Duke University" },
-    { id: "AM4yO0mjR4g", title: "Nanophotonics & Metamaterials: Metasurfaces", source: "nanoHUB" },
-    { id: "gVSXasBfbUI", title: "Photonic Integrated Circuits and the Role of Waveguides", source: "Ansys Learning" },
-    { id: "GSkezZtV8J0", title: "Metamaterial Perfect Absorbers", source: "NPTEL lecture" }
-  ];
-  const box = document.getElementById("vids");
-  box.innerHTML = VIDEOS.map(v => `<figure class="vid"><div class="frame">
-      <button type="button" data-id="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}"
-        style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg')"></button></div>
-      <figcaption>${esc(v.title)}<span>${esc(v.source)}</span></figcaption></figure>`).join("");
-  box.addEventListener("click", e => {
-    const b = e.target.closest("button[data-id]"); if (!b) return;
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.id) + "?autoplay=1&rel=0";
-    f.title = b.getAttribute("aria-label").replace("Play video: ", "");
-    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
-    b.replaceWith(f); f.focus();
+  const LOOP = 8000;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AI = q => "https://www.google.com/search?udm=50&hl=en&q=" + encodeURIComponent(q);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const spec = x => `hsl(${lerp(275, 0, x)},90%,60%)`;   // violet -> red
+
+  function caption(c, w, h, steps, t) {
+    const i = Math.min(steps.length - 1, Math.floor(t * steps.length));
+    const fade = Math.min(smooth((t * steps.length) % 1, 0, 0.12), 1 - smooth((t * steps.length) % 1, 0.9, 1));
+    const fs = Math.max(11, Math.round(w / 24));
+    c.font = `600 ${fs}px "Segoe UI", Arial, sans-serif`;
+    c.fillStyle = "rgba(5,10,24,.72)"; c.fillRect(0, h - fs * 2.4, w, fs * 2.4);
+    c.globalAlpha = fade; c.fillStyle = "#fff"; c.textBaseline = "middle";
+    c.fillText(steps[i], fs * 0.8, h - fs * 1.2, w - fs * 1.6); c.globalAlpha = 1;
+    for (let k = 0; k < steps.length; k++) {                    // step dots, top-left
+      c.fillStyle = k === i ? "#7cc4ff" : "rgba(255,255,255,.3)";
+      c.beginPath(); c.arc(12 + k * 12, 14, 3.5, 0, 7); c.fill();
+    }
+    c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(0, h - 3, w, 3);  // progress bar
+    c.fillStyle = "#7cc4ff"; c.fillRect(0, h - 3, w * t, 3);
+  }
+  function label(c, text, x, y, size, color = "rgba(255,255,255,.8)", align = "left") {
+    c.font = `600 ${size}px "Segoe UI", Arial, sans-serif`; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle";
+    c.fillText(text, x, y); c.textAlign = "left";
+  }
+
+  const SCENES = {
+    /* Light hits a resonator array on a spacer and metal mirror; almost nothing reflects; the layer heats up. */
+    absorber(c, w, h, t) {
+      const top = h * 0.5, sp = h * 0.62, gr = h * 0.72, base = h * 0.8;
+      const heat = smooth(t, 0.38, 0.6) * (1 - smooth(t, 0.94, 1));
+      c.fillStyle = "#7d8798"; c.fillRect(0, gr, w, base - gr);                 // metal mirror
+      c.fillStyle = "rgba(160,200,255,.35)"; c.fillRect(0, sp, w, gr - sp);    // dielectric spacer
+      const n = 6, cw = w / n;
+      for (let k = 0; k < n; k++) {                                            // resonators
+        const x = k * cw + cw * 0.22, bw = cw * 0.56;
+        const g = c.createRadialGradient(x + bw / 2, sp, 2, x + bw / 2, sp, cw * 0.9);
+        g.addColorStop(0, `rgba(255,120,40,${0.75 * heat})`); g.addColorStop(1, "rgba(255,80,20,0)");
+        c.fillStyle = g; c.fillRect(x - cw * 0.5, sp - cw * 0.9, bw + cw, cw * 1.8);
+        c.fillStyle = "#e0b040"; c.fillRect(x, top + (sp - top) * 0.55, bw, sp - (top + (sp - top) * 0.55));
+      }
+      const L = h * 0.45, P = clamp(t / 0.62) * (sp + L);                    // incoming wave packets
+      for (let r = 0; r < 4; r++) {
+        const x0 = w * (0.14 + r * 0.24), headY = Math.min(P - h * 0.05, sp), tailY = P - L;
+        if (tailY >= sp) continue;
+        c.lineWidth = 2.2; c.beginPath();
+        for (let y = Math.max(0, tailY); y <= headY; y += 2) {
+          const x = x0 + Math.sin(y / (h * 0.035) - t * 60 + r) * w * 0.025;
+          y === Math.max(0, tailY) ? c.moveTo(x, y) : c.lineTo(x, y);
+        }
+        c.strokeStyle = spec(r / 3); c.stroke();
+      }
+      if (t > 0.4 && t < 0.85) {                                               // weak reflection
+        c.globalAlpha = 0.25 * (1 - smooth(t, 0.7, 0.85)); c.setLineDash([3, 4]);
+        c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(w * 0.5, sp - 4); c.lineTo(w * 0.5, sp - h * 0.25 * smooth(t, 0.4, 0.6)); c.stroke();
+        c.setLineDash([]); c.globalAlpha = 1;
+      }
+      const mw = w * 0.28, mx = w - mw - 48, my = 10;                           // absorption meter
+      c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(mx, my + 14, mw, 7);
+      c.fillStyle = "#ff8a3d"; c.fillRect(mx, my + 14, mw * 0.97 * smooth(t, 0.35, 0.62), 7);
+      label(c, `Absorbed ${Math.round(97 * smooth(t, 0.35, 0.62))}%`, mx + mw, my + 5, Math.max(10, w / 30), "rgba(255,255,255,.85)", "right");
+      label(c, "resonators", 8, top + (sp - top) * 0.3, Math.max(9, w / 36), "rgba(224,176,64,.9)");
+      label(c, "metal mirror", 8, (gr + base) / 2, Math.max(9, w / 36), "rgba(255,255,255,.75)");
+      caption(c, w, h, ["Sunlight of many colours arrives", "Nanoresonators trap ~97% of it", "Trapped light becomes useful heat"], t);
+    },
+
+    /* A gold nanoparticle: light's field drives the free-electron cloud; charges build up; hot spots glow. */
+    plasmon(c, w, h, t) {
+      const cx = w * 0.56, cy = h * 0.42, R = Math.min(w, h) * 0.17;
+      const drive = smooth(t, 0.05, 0.35), osc = Math.sin(t * Math.PI * 2 * 7);
+      for (let k = 0; k < 7; k++) {                                            // incoming E-field arrows
+        const x = w * 0.06 + k * w * 0.045, a = Math.sin(t * Math.PI * 2 * 7 - k * 0.9) * h * 0.12 * (0.4 + drive);
+        c.strokeStyle = `rgba(124,196,255,${0.35 + 0.5 * Math.abs(Math.sin(t * 44 - k))})`; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(x, cy); c.lineTo(x, cy - a); c.stroke();
+        c.beginPath(); c.moveTo(x - 3, cy - a + Math.sign(a) * 4); c.lineTo(x, cy - a); c.lineTo(x + 3, cy - a + Math.sign(a) * 4); c.stroke();
+      }
+      label(c, "E-field of light", w * 0.06, cy + h * 0.2, Math.max(9, w / 34), "rgba(124,196,255,.9)");
+      const hot = smooth(t, 0.55, 0.75) * Math.abs(osc);
+      [[cx, cy - R], [cx, cy + R]].forEach(([x, y]) => {                     // near-field hot spots
+        const g = c.createRadialGradient(x, y, 1, x, y, R * 1.3);
+        g.addColorStop(0, `rgba(255,90,60,${0.9 * hot})`); g.addColorStop(1, "rgba(255,90,60,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, R * 1.3, 0, 7); c.fill();
+      });
+      const gp = c.createRadialGradient(cx - R * 0.3, cy - R * 0.3, 2, cx, cy, R);
+      gp.addColorStop(0, "#ffe08a"); gp.addColorStop(1, "#b8860b");
+      c.fillStyle = gp; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();       // gold particle
+      const dy = osc * R * 0.32 * drive;
+      c.fillStyle = "rgba(90,160,255,.45)"; c.beginPath(); c.arc(cx, cy + dy, R * 0.98, 0, 7); c.fill();   // electron cloud
+      const fs = Math.max(12, R * 0.5);
+      if (drive > 0.2) {
+        label(c, dy > 0 ? "+" : "−", cx, cy - R * 0.62, fs, "#fff", "center");
+        label(c, dy > 0 ? "−" : "+", cx, cy + R * 0.62, fs, "#fff", "center");
+      }
+      label(c, "gold nanoparticle", cx, cy + R + h * 0.08, Math.max(9, w / 34), "rgba(255,224,138,.9)", "center");
+      caption(c, w, h, ["Light's electric field pushes electrons", "Electrons slosh together: a plasmon", "Light is squeezed into nanoscale hot spots"], t);
+    },
+
+    /* Top view of a silicon SWG waveguide: a light pulse travels while staying confined; inset shows the mode. */
+    swg(c, w, h, t) {
+      const cy = h * 0.44, hh = h * 0.16, period = w / 18;
+      c.fillStyle = "rgba(120,150,200,.12)"; c.fillRect(0, cy - hh * 1.8, w, hh * 3.6);     // cladding
+      const show = smooth(t, 0, 0.15);
+      for (let x = 0; x < w; x += period) {                                                // silicon segments
+        c.fillStyle = `rgba(143,179,255,${0.35 + 0.55 * show})`; c.fillRect(x, cy - hh / 2, period * 0.55, hh);
+      }
+      const xc = lerp(-0.15 * w, 1.15 * w, smooth(t, 0.33, 0.97)), sx = w * 0.12;          // light pulse
+      if (t > 0.3) {
+        for (let x = Math.max(0, xc - sx * 2.5); x < Math.min(w, xc + sx * 2.5); x += 2) {
+          const ax = Math.exp(-((x - xc) ** 2) / (2 * (sx / 2) ** 2));
+          const g = c.createLinearGradient(0, cy - hh * 1.6, 0, cy + hh * 1.6);
+          g.addColorStop(0, "rgba(255,60,60,0)"); g.addColorStop(0.5, `rgba(255,70,60,${0.85 * ax})`); g.addColorStop(1, "rgba(255,60,60,0)");
+          c.fillStyle = g; c.fillRect(x, cy - hh * 1.6, 2, hh * 3.2);
+        }
+      }
+      label(c, "Si segments smaller than the wavelength", 52, cy - hh * 2.3, Math.max(9, w / 36), "rgba(143,179,255,.95)");
+      if (t > 0.17 && t < 0.4) {                                                           // period annotation
+        c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 1;
+        const x0 = period * 4, y0 = cy + hh * 0.9;
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + period, y0); c.stroke();
+        label(c, "Λ < λ/2n", x0 + period / 2, y0 + 10, Math.max(9, w / 36), "#fff", "center");
+      }
+      const bx = w * 0.72, bw = w * 0.24, by = h * 0.62, bh = h * 0.2;                     // mode-profile inset
+      c.fillStyle = "rgba(255,255,255,.06)"; c.fillRect(bx, by, bw, bh);
+      c.strokeStyle = `rgba(255,110,90,${0.4 + 0.6 * smooth(t, 0.6, 0.8)})`; c.lineWidth = 2; c.beginPath();
+      for (let i = 0; i <= 40; i++) { const u = i / 40, v = Math.exp(-((u - 0.5) ** 2) / 0.02);
+        const X = bx + u * bw, Y = by + bh - 4 - v * (bh - 10); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+      c.stroke(); label(c, "confined mode", bx + bw / 2, by - 8, Math.max(9, w / 38), "rgba(255,255,255,.8)", "center");
+      caption(c, w, h, ["Tiny silicon blocks form a meta-waveguide", "Light sees them as one engineered material", "The mode stays confined as it travels on chip"], t);
+    },
+
+    /* THz absorber spectrum: cells land on the sensor and the sharp resonance shifts (Δf). */
+    thz(c, w, h, t) {
+      const px = w * 0.1, pw = w * 0.82, py = h * 0.12, ph = h * 0.4;
+      c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(px, py); c.lineTo(px, py + ph); c.lineTo(px + pw, py + ph); c.stroke();
+      label(c, "absorption", px + 4, py + 2, Math.max(9, w / 38), "rgba(255,255,255,.7)");
+      label(c, "frequency (THz) →", px + pw, py + ph + 10, Math.max(9, w / 38), "rgba(255,255,255,.7)", "right");
+      const shift = smooth(t, 0.5, 0.72), f0 = 0.62, f1 = lerp(f0, 0.44, shift);
+      const curve = (f, col, dash) => { c.setLineDash(dash || []); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath();
+        for (let i = 0; i <= 120; i++) { const u = i / 120, a = 1 / (1 + ((u - f) / 0.025) ** 2);
+          const X = px + u * pw, Y = py + ph - a * ph * 0.92; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+        c.stroke(); c.setLineDash([]); };
+      if (shift > 0.02) curve(f0, "rgba(124,196,255,.45)", [4, 4]);
+      curve(f1, shift > 0.02 ? "#ff7a59" : "#7cc4ff");
+      if (shift > 0.6) {                                                                    // Δf arrow
+        const y = py + ph * 0.02, xa = px + f0 * pw, xb = px + f1 * pw;
+        c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(xa, y); c.lineTo(xb, y);
+        c.moveTo(xb + 5, y - 4); c.lineTo(xb, y); c.lineTo(xb + 5, y + 4); c.stroke();
+        label(c, "Δf", (xa + xb) / 2, y - 9, Math.max(10, w / 30), "#fff", "center");
+      }
+      const sy = h * 0.68, sx0 = w * 0.18, sw = w * 0.64;                                   // sensor surface
+      c.fillStyle = "#e0b040"; for (let k = 0; k < 8; k++) c.fillRect(sx0 + k * sw / 8 + 3, sy, sw / 8 - 6, 5);
+      c.fillStyle = "rgba(160,200,255,.4)"; c.fillRect(sx0, sy + 5, sw, 6);
+      label(c, "THz sensor", sx0 - 6, sy + 5, Math.max(9, w / 38), "rgba(255,255,255,.75)", "right");
+      const drop = smooth(t, 0.25, 0.48);                                                   // cells landing
+      for (let k = 0; k < 5; k++) {
+        const x = sx0 + sw * (0.12 + k * 0.19), y = lerp(h * 0.56, sy - 6, drop) - (k % 2) * 3 * (1 - drop);
+        if (t < 0.22) continue;
+        c.fillStyle = "rgba(255,140,190,.85)"; c.beginPath(); c.arc(x, y, Math.max(4, w / 60), 0, 7); c.fill();
+        c.fillStyle = "rgba(120,20,70,.9)"; c.beginPath(); c.arc(x, y, Math.max(1.5, w / 160), 0, 7); c.fill();
+      }
+      caption(c, w, h, ["Sensor absorbs THz at one sharp resonance", "Cells land on the sensor surface", "The resonance shifts: the sample is identified"], t);
+    },
+  };
+
+  const toast = document.querySelector(".toast");
+  let toastTimer;
+  function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 4500); }
+
+  document.querySelectorAll(".topic").forEach(card => {
+    const q = card.dataset.q, url = AI(q), draw = SCENES[card.dataset.scene];
+    card.querySelectorAll("a.cover, a.tlink, a.ai").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+    card.querySelector(".gem").addEventListener("click", () => {
+      const copied = navigator.clipboard ? navigator.clipboard.writeText(q) : Promise.reject();
+      window.open("https://gemini.google.com/app", "_blank", "noopener");
+      copied.then(() => say("Question copied. Paste it into Gemini with Ctrl+V (or long-press on a phone)."),
+                  () => say("Opening Gemini. Ask it: " + q.split(":")[0] + "."));
+    });
+
+    const cv = card.querySelector("canvas"), c = cv.getContext("2d"), btn = card.querySelector(".pp");
+    let W = 0, H = 0, start = performance.now(), pausedAt = null, visible = false, raf = 0;
+    const resize = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); frame(); };
+    const tNow = () => (((pausedAt ?? performance.now()) - start) % LOOP) / LOOP;
+    function frame() { if (!W) return; c.clearRect(0, 0, W, H); c.fillStyle = "#0b1224"; c.fillRect(0, 0, W, H); draw(c, W, H, reduce ? 0.8 : tNow()); }
+    function loop() { frame(); if (visible && pausedAt === null && !reduce) raf = requestAnimationFrame(loop); }
+    function setPaused(p) {
+      if (p && pausedAt === null) pausedAt = performance.now();
+      if (!p && pausedAt !== null) { start += performance.now() - pausedAt; pausedAt = null; }
+      btn.classList.toggle("paused", p); btn.setAttribute("aria-label", p ? "Play animation" : "Pause animation");
+      cancelAnimationFrame(raf); loop();
+    }
+    if (reduce) setPaused(true);
+    btn.addEventListener("click", () => setPaused(pausedAt === null));
+    new ResizeObserver(resize).observe(cv);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; cancelAnimationFrame(raf); loop(); }, { threshold: 0.15 }).observe(cv);
   });
 })();
-</script>
-</body>
-</html>
+
+/* ---------- Videos (load on click) ---------- */
+(function () {
+  const VIDEOS = [
+    { id: "JH3YbgzUL-U", title: "Metamaterials Explained Simply and Visually", source: "Duke University" },
+    { id: "AM4yO0mjR4g", title: "Nanophotonics & Metamaterials: Metasurfaces", source: "nanoHUB" },
+    { id: "gVSXasBfbUI", title: "Photonic Integrated Circuits and the Role of Waveguides", source: "Ansys Learning" },
+    { id: "GSkezZtV8J0", title: "Metamaterial Perfect Absorbers", source: "NPTEL lecture" }
+  ];
+  const box = document.getElementById("vids");
+  box.innerHTML = VIDEOS.map(v => `<figure class="vid"><div class="frame">
+      <button type="button" data-id="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}"
+        style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg')"></button></div>
+      <figcaption>${esc(v.title)}<span>${esc(v.source)}</span></figcaption></figure>`).join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]"); if (!b) return;
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.id) + "?autoplay=1&rel=0";
+    f.title = b.getAttribute("aria-label").replace("Play video: ", "");
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    b.replaceWith(f); f.focus();
+  });
+})();
+</script>
+</body>
+</html>
