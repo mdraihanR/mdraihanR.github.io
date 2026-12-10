@@ -478,7 +478,6 @@ footer .icons svg { width:20px; height:20px; }
     <div class="wrap">
       <p class="kicker">Publications</p>
       <h2>Publications</h2>
-      <p class="lead">Newest first. Citation counts come from my <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a> and update daily.</p>
 
       <h3 class="pubgroup">Journal articles</h3>
       <ol class="pubs">
@@ -523,7 +522,6 @@ footer .icons svg { width:20px; height:20px; }
           <div class="m"><i>Journal of Computational Electronics</i> (revised manuscript submitted, 2026)</div>
           <div class="plinks"><span class="pending">Link available once published</span></div></div></li>
       </ol>
-      <p class="src" id="src">Citation data from <a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
     </div>
   </section>
 
@@ -594,7 +592,7 @@ footer .icons svg { width:20px; height:20px; }
     <div class="wrap">
       <p class="kicker">Training &amp; activities</p>
       <h2>Beyond simulation</h2>
-      <p class="lead">Hands-on training, a research award and workshops. Click a photo to see it full size.</p>
+      <p class="lead">Hands-on training, a research award and workshops.</p>
       <div class="gallery">
         <figure><a href="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg" target="_blank" rel="noopener">
           <img src="https://static.wixstatic.com/media/d87eb2_dc0e4ce4a1eb46b3aa5cc57fba7b2dd3~mv2.jpg/v1/fill/w_900,h_450,al_c,q_80/hands-on-2.jpg" alt="Hands-on session at a workshop floor" loading="lazy"></a>
@@ -632,8 +630,8 @@ footer .icons svg { width:20px; height:20px; }
     <div class="wrap">
       <div>
         <p class="kicker">Contact</p>
-        <h2>Let's talk about graduate research</h2>
-        <p class="lead" style="margin-bottom:20px">If you lead a group in nanophotonics, metamaterials or integrated photonics with an opening for an MS or PhD student, I would be glad to hear from you. References are available on request.</p>
+        <h2>Let's talk research</h2>
+        <p class="lead" style="margin-bottom:20px">If you work in a similar area, or are simply curious about my research, feel free to reach out. I'm always happy to learn, share ideas and explore a collaboration.</p>
         <div class="actions" style="margin-bottom:0">
           <a class="btn primary" href="mailto:mohammedraihan133@gmail.com">Email me</a>
           <a class="btn" href="Md-Raihan-CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -684,7 +682,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
       const row = li.querySelector(".plinks");
       if (row && p.url) row.insertAdjacentHTML("beforeend", `<a href="${esc(p.url)}" target="_blank" rel="noopener">Google Scholar</a>`);
     });
-    if (g.updated) document.getElementById("src").insertAdjacentText("beforeend", ` Last updated ${g.updated}.`);
   } catch (e) { /* the list still shows, without counts */ }
 })();
 
