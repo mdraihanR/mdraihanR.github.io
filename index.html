@@ -118,19 +118,12 @@ nav a:hover { color:var(--ink); }
 .media canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .media .cover { position:absolute; inset:0; z-index:1; }
 .media .cover:focus-visible { outline:3px solid #7cc4ff; outline-offset:-3px; }
-.pp { position:absolute; top:8px; right:8px; z-index:2; width:30px; height:30px; border-radius:50%; border:0; cursor:pointer;
-  background:rgba(255,255,255,.16) center/14px no-repeat;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 5h4v14H6zM14 5h4v14h-4z'/%3E%3C/svg%3E"); }
-.pp.paused { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E"); }
-.pp:hover { background-color:rgba(255,255,255,.3); }
-.pp:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
-.tbody { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
-.tbody h3 { font-size:18px; margin:0 0 6px; }
-.tlink { color:var(--ink); text-decoration:none; }
-.tlink:hover { color:var(--accent); text-decoration:underline; }
-.tbody p { color:var(--muted); font-size:15.5px; }
-.more { margin-top:auto; padding-top:12px; font-weight:600; font-size:14.5px; text-decoration:none; }
-.more:hover { text-decoration:underline; }
+.media .cover { display:block; cursor:pointer; }
+.peek { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.96); background:rgba(255,255,255,.92); color:#0f1b2d;
+  font:600 14px "Segoe UI", Arial, sans-serif; padding:7px 14px; border-radius:999px; opacity:0; transition:opacity .15s, transform .15s; pointer-events:none; }
+.media .cover:hover .peek, .media .cover:focus-visible .peek { opacity:1; transform:translate(-50%,-50%) scale(1); }
+@media (hover: none) { .peek { opacity:.9; top:auto; bottom:44px; left:auto; right:10px; transform:none; font-size:13px; padding:5px 11px; } }
+
 
 /* ---------- Research layout + impact panel ---------- */
 .lead.wide { max-width:none; }
@@ -378,6 +371,7 @@ footer .icons svg { width:20px; height:20px; }
             <div class="grid g4 topics">
         <article class="topic" data-scene="absorber">
           <div class="media"><canvas aria-hidden="true"></canvas>
+            <a class="cover" href="https://www.google.com/search?udm=50&amp;hl=en&amp;q=Explain%20metamaterial%20perfect%20absorbers%2C%20including%20their%20use%20in%20solar%20energy%20harvesting%20and%20solar%20thermophotovoltaics%20in%20short%20and%20clear%20words%20for%20someone%20outside%20the%20field%3A%20what%20it%20is%20and%20how%20it%20works%2C%20one%20simple%20everyday%20example%20or%20analogy%2C%20and%20its%20main%20real-world%20applications." target="_blank" rel="noopener" aria-label="Explain metamaterial absorbers with Google AI (Gemini), opens in a new tab"><span class="peek">Explain with Google AI ↗</span></a>
             <button class="pp" type="button" aria-label="Pause animation"></button></div>
           <div class="tbody">
             <h3>Metamaterial absorbers</h3>
@@ -387,6 +381,7 @@ footer .icons svg { width:20px; height:20px; }
         </article>
         <article class="topic" data-scene="plasmon">
           <div class="media"><canvas aria-hidden="true"></canvas>
+            <a class="cover" href="https://www.google.com/search?udm=50&amp;hl=en&amp;q=Explain%20plasmonics%20and%20localized%20surface%20plasmon%20resonance%20%28LSPR%29%20in%20metal%20nanostructures%20in%20short%20and%20clear%20words%20for%20someone%20outside%20the%20field%3A%20what%20it%20is%20and%20how%20it%20works%2C%20one%20simple%20everyday%20example%20or%20analogy%2C%20and%20its%20main%20real-world%20applications." target="_blank" rel="noopener" aria-label="Explain plasmonics with Google AI (Gemini), opens in a new tab"><span class="peek">Explain with Google AI ↗</span></a>
             <button class="pp" type="button" aria-label="Pause animation"></button></div>
           <div class="tbody">
             <h3>Plasmonics</h3>
@@ -396,6 +391,7 @@ footer .icons svg { width:20px; height:20px; }
         </article>
         <article class="topic" data-scene="swg">
           <div class="media"><canvas aria-hidden="true"></canvas>
+            <a class="cover" href="https://www.google.com/search?udm=50&amp;hl=en&amp;q=Explain%20subwavelength%20grating%20%28SWG%29%20waveguides%20in%20integrated%20silicon%20photonics%20in%20short%20and%20clear%20words%20for%20someone%20outside%20the%20field%3A%20what%20it%20is%20and%20how%20it%20works%2C%20one%20simple%20everyday%20example%20or%20analogy%2C%20and%20its%20main%20real-world%20applications." target="_blank" rel="noopener" aria-label="Explain integrated photonics with Google AI (Gemini), opens in a new tab"><span class="peek">Explain with Google AI ↗</span></a>
             <button class="pp" type="button" aria-label="Pause animation"></button></div>
           <div class="tbody">
             <h3>Integrated photonics</h3>
@@ -405,6 +401,7 @@ footer .icons svg { width:20px; height:20px; }
         </article>
         <article class="topic" data-scene="thz">
           <div class="media"><canvas aria-hidden="true"></canvas>
+            <a class="cover" href="https://www.google.com/search?udm=50&amp;hl=en&amp;q=Explain%20terahertz%20%28THz%29%20metamaterial%20biosensors%2C%20including%20label-free%20detection%20of%20cancer%20cells%20in%20short%20and%20clear%20words%20for%20someone%20outside%20the%20field%3A%20what%20it%20is%20and%20how%20it%20works%2C%20one%20simple%20everyday%20example%20or%20analogy%2C%20and%20its%20main%20real-world%20applications." target="_blank" rel="noopener" aria-label="Explain THz biosensing with Google AI (Gemini), opens in a new tab"><span class="peek">Explain with Google AI ↗</span></a>
             <button class="pp" type="button" aria-label="Pause animation"></button></div>
           <div class="tbody">
             <h3>THz biosensing</h3>
@@ -413,7 +410,8 @@ footer .icons svg { width:20px; height:20px; }
           </div>
         </article>
       </div>
-          </div>
+
+    </div>
   </section>
 
   <!-- ============ RESEARCH ============ -->
@@ -874,6 +872,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     new ResizeObserver(resize).observe(cv);
     new IntersectionObserver(es => { visible = es[0].isIntersecting; cancelAnimationFrame(raf); loop(); }, { threshold: 0.15 }).observe(cv);
   });
+
 })();
 
 /* ---------- Hero background: a plane light wave scattering off a nanoparticle (follows the pointer) ---------- */
