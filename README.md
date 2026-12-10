@@ -1,4 +1,4 @@
-# Md. Rezaur Raihan: academic homepage
+# Md Raihan: academic homepage
 
 The source of my personal research website, published with GitHub Pages.
 
