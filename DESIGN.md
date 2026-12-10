@@ -18,7 +18,7 @@
 | line | #e1e6ef | borders, dividers |
 | accent | #1e40af | buttons, links, numbers |
 | accent-soft | #eaf0ff | badges, chips, hover |
-| stripe | violet → blue → cyan → green → yellow → orange → red gradient | header line and photo ring (the visible spectrum) |
+| stripe | deep blue → blue → cyan gradient | header line, photo ring and impact panel |
 
 Font: Segoe UI / Helvetica Neue / Arial. Corner radius: 10px.
 Profile links are brand-coloured icon tiles (Email, Google Scholar, ORCID, ResearchGate, LinkedIn), each with a tooltip and an accessible label.
