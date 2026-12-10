@@ -1,0 +1,63 @@
+{
+  "profile": "https://scholar.google.com/citations?user=hHDdT_QAAAAJ&hl=en",
+  "citations": 45,
+  "h_index": 4,
+  "i10_index": 2,
+  "updated": "2026-12-10",
+  "papers": [
+    {
+      "title": "Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:zYLM7Y9cAGgC",
+      "citations": 6,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14699905077698374382",
+      "authors": "M Raihan, MM Soliman, MT Islam, SI Zim, MA Alawad, Y Alkhrijah, ...",
+      "venue": "Micro and Nanostructures, 208476, 2025",
+      "year": "2025"
+    },
+    {
+      "title": "Nanostructured star symmetric metasurface absorber for solar and optical applications: Attaining close-complete absorption from ultraviolet to near-infrared a numerical approach",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:IjCSPb-OGe4C",
+      "citations": 7,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5059181459395296844",
+      "authors": "M Soliman, M Rahman, AK Zilani, AM Alenezi, MA Alawad, MT Islam",
+      "venue": "Photonics and Nanostructures-Fundamentals and Applications, 101454, 2025",
+      "year": "2025"
+    },
+    {
+      "title": "Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on Tungsten-SiO2 composites",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:u5HHmVD_uO8C",
+      "citations": 18,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10249472335061644414",
+      "authors": "M Raihan, S Hannan, MI Haque, M Ouda, AM Alenezi, MS Soliman, ...",
+      "venue": "Journal of Science: Advanced Materials and Devices 10 (2), 100878, 2025",
+      "year": "2025"
+    },
+    {
+      "title": "Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:u-x6o8ySG0sC",
+      "citations": 10,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15872450182440590582",
+      "authors": "M Raihan, SS Islam, AR Shuvo",
+      "venue": "Applied Physics A 130 (5), 351, 2024",
+      "year": "2024"
+    },
+    {
+      "title": "Octagonal Enclosed Octagonal-Shaped Metamaterial Absorber Based on SiO2 for the Infrared Region",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:d1gkVwhDpl0C",
+      "citations": 3,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17351423913425528451",
+      "authors": "M Raihan, SEA Himu, AC Raihan, S Hannan, SS Islam, MH Baharuddin, ...",
+      "venue": "International Conference on Space Science and Communication, 165-174, 2023",
+      "year": "2023"
+    },
+    {
+      "title": "A novel dynamic logic circuit with low leakage power and propagation delay",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hHDdT_QAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=hHDdT_QAAAAJ:9yKSN-GCB0IC",
+      "citations": 1,
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12699321005736649633",
+      "authors": "F Abrar, MM Kabir, A Asad, SEA Himu, TA Nayim, M Raihan, S Hossain, ...",
+      "venue": "2022 3rd International Conference for Emerging Technology (INCET), 1-5, 2022",
+      "year": "2022"
+    }
+  ]
+}
