@@ -992,7 +992,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
   }
   const at = e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
   hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; at(e); show(S.find(hit) || null); });
-  hero.addEventListener("pointerleave", () => show(null));
+  hero.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") show(null); });   // touch fires pointerleave right after a tap; the 4 s timer hides tap tooltips
   hero.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; at(e); const h = S.find(hit) || null;
     show(h); clearTimeout(tapTimer); if (h) tapTimer = setTimeout(() => show(null), 4000); });
   function loop(now) { if (!run) return; draw(now / 1000); requestAnimationFrame(loop); }
