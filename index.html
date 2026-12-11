@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>Md Raihan | Computational Nanophotonics &amp; Metamaterials</title>
-<meta name="description" content="Md Raihan: EEE graduate in computational nanophotonics and metamaterial absorbers, with 5 journal articles. Seeking a fully funded MS/PhD for Fall 2027.">
+<meta name="description" content="Md Raihan: EEE graduate in computational nanophotonics and metamaterial absorbers, with 5 journal articles..">
 <meta property="og:title" content="Md Raihan | Computational Nanophotonics & Metamaterials">
-<meta property="og:description" content="Metamaterial absorbers, plasmonics and silicon photonics. 5 journal articles. Seeking a fully funded MS/PhD position.">
+<meta property="og:description" content="Metamaterial absorbers, plasmonics and silicon photonics. 5 journal articles..">
 <meta property="og:image" content="https://static.wixstatic.com/media/d87eb2_612dd920a4db43e291155f201d239eff~mv2.jpg/v1/crop/x_0,y_33,w_858,h_917/fill/w_600,h_600,al_c,q_85/portrait.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
 <style>
@@ -178,6 +178,10 @@ nav a:hover { color:var(--ink); }
 .herobg { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 55%, #000 100%);
           mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 55%, #000 100%); }
+.herotip { position:absolute; z-index:3; max-width:240px; background:var(--ink); color:#fff; font-size:12.5px; line-height:1.45; padding:8px 10px;
+  border-radius:8px; pointer-events:none; opacity:0; transition:opacity .15s; }
+.herotip.on { opacity:1; }
+.herotip strong { display:block; color:#ffd27a; margin-bottom:2px; }
 @media (max-width: 720px) { .herobg { -webkit-mask-image:linear-gradient(180deg,#000 0%, rgba(0,0,0,.2) 45%, transparent 70%); mask-image:linear-gradient(180deg,#000 0%, rgba(0,0,0,.2) 45%, transparent 70%); } }
 
 /* ---------- Supervisors in timeline ---------- */
@@ -325,7 +329,6 @@ footer .icons svg { width:20px; height:20px; }
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <p class="badge"><span class="dot" aria-hidden="true"></span>Seeking a fully funded MS / PhD · Fall 2027</p>
         <h1>Md Raihan</h1>
         <p class="role">Computational Nanophotonics · Metamaterials &amp; Metasurfaces · Integrated Photonics</p>
         <p class="pitch">I design and simulate nanophotonic devices, from broadband metamaterial absorbers for solar and thermophotovoltaic energy to silicon-photonic filters, using full-wave electromagnetic tools (CST, Lumerical FDTD, COMSOL).</p>
@@ -875,50 +878,126 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
 
 })();
 
-/* ---------- Hero background: a plane light wave scattering off a nanoparticle (follows the pointer) ---------- */
+/* ---------- Hero background: light pulses excite plasmons in gold nanostructures (hover or tap one for a short explanation) ---------- */
 (function () {
-  const hero = document.querySelector(".hero"), cv = document.createElement("canvas");
-  cv.className = "herobg"; cv.setAttribute("aria-hidden", "true"); hero.prepend(cv);
+  const hero = document.querySelector(".hero"), photo = document.querySelector(".photo");
+  const cv = document.createElement("canvas"); cv.className = "herobg"; cv.setAttribute("aria-hidden", "true"); hero.prepend(cv);
+  const tip = document.createElement("div"); tip.className = "herotip"; tip.setAttribute("role", "status"); hero.appendChild(tip);
   const c = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W = 0, H = 0, d = 1, run = true, last = 0;
-  const photo = document.querySelector(".photo");
-  let px = null, py = null, tx = null, ty = null;                                      // scatterer position
+  const TAU = Math.PI * 2, DIR = [-0.33, 0.944], PERP = [-0.944, -0.33], COLS = ["#2f7bff", "#22b04a", "#ff4d3a"];
+  let W = 0, H = 0, d = 1, run = true, mx = -1, my = -1, hov = null, tapTimer = 0, P = [];
+  const S = [
+    { type: "sphere", r: 13, off: 0, t: "Gold nanoparticle · LSPR", d: "Light's electric field pushes the free electrons. They slosh back and forth together (a localized surface plasmon) and squeeze light into hot spots at the poles." },
+    { type: "rod", r: 7, L: 22, off: 2, t: "Gold nanorod", d: "Electrons oscillate along the rod. Its length-to-width ratio sets which colour resonates, so rods can be tuned from visible to infrared." },
+    { type: "dimer", r: 10, off: 4, t: "Nanogap hot spot", d: "Two particles a few nanometres apart couple their plasmons. The field in the gap can be 100× stronger, which is used for SERS sensing." },
+    { type: "film", off: 5.5, t: "Surface plasmon polariton", d: "The grating gives light the extra momentum to couple into an electron wave that travels along the metal surface. Its field fades within ~100 nm of the surface." }];
+  S.forEach(s => { s.e = 0; s.hit = -99; s.cyc = -1; s.spp = -99; s.x = 0; s.y = 0; s.on = true; });
   const resize = () => { const r = hero.getBoundingClientRect(); d = Math.min(2, devicePixelRatio || 1);
     W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
-  const home = () => { const hr = hero.getBoundingClientRect(), pr = photo.getBoundingClientRect();
-    return W > 720 ? [pr.left - hr.left - 70, pr.top - hr.top + pr.height * 0.5] : [W * 0.7, pr.top - hr.top + pr.height * 0.5]; };
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; });
-  hero.addEventListener("pointerleave", () => { tx = ty = null; });
-  const hue = x => 275 - 275 * x;
-  function draw(t) {
-    c.clearRect(0, 0, W, H);
-    const [hx, hy] = home(); const gx = tx ?? hx, gy = ty ?? hy;
-    px = px === null ? gx : px + (gx - px) * 0.06; py = py === null ? gy : py + (gy - py) * 0.06;
-    const lam = 46, k = (2 * Math.PI) / lam, speed = 38, ph = (t / 1000) * speed;
-    for (let i = -2; i < W / lam + 2; i++) {                                            // incoming plane-wave crests
-      const x0 = i * lam + (ph % lam);
-      const a = 0.16 + 0.1 * Math.sin(i * 0.7);
-      c.strokeStyle = `hsla(${hue(Math.min(1, Math.max(0, x0 / W)))},85%,55%,${a})`; c.lineWidth = 1.6; c.beginPath();
-      for (let y = 0; y <= H; y += 8) { const bend = 9 * Math.exp(-(((y - py) / 90) ** 2)) * Math.exp(-(((x0 - px) / 120) ** 2));
-        const x = x0 + Math.sin(y * 0.02 + t / 900) * 2 + bend; y ? c.lineTo(x, y) : c.moveTo(x, y); }
-      c.stroke();
+  function place() {                                                                     // structures sit around the photo
+    const hr = hero.getBoundingClientRect(), pr = photo.getBoundingClientRect();
+    const L = pr.left - hr.left, T = pr.top - hr.top, R = L + pr.width, B = T + pr.height, [sp, rd, dm, fm] = S;
+    if (W > 720) {
+      sp.x = L - 62; sp.y = T + pr.height * 0.12;
+      rd.x = L - 58; rd.y = B - pr.height * 0.12;
+      dm.x = Math.min(W - 34, R + 26); dm.y = Math.max(30, T - 4);
+      const fx = document.querySelector(".facts"), ft = fx ? fx.getBoundingClientRect().top - hr.top : H;
+      fm.on = true; fm.y = Math.min(H - 30, Math.max(B + 20, ft - 26)); fm.x = L - 120; fm.x0 = L - 230;
+    } else {
+      sp.x = W * 0.66; sp.y = T + 22; rd.x = W * 0.84; rd.y = T + 88; dm.x = W * 0.62; dm.y = T + 132; fm.on = false;
     }
-    const n = 7, period = lam;                                                         // scattered spherical waves
-    for (let j = 0; j < n; j++) {
-      const r = ((ph + j * period) % (n * period));
-      const alpha = 0.35 * (1 - r / (n * period));
-      c.strokeStyle = `hsla(${(200 + r) % 360},85%,55%,${alpha})`; c.lineWidth = 1.4;
-      c.beginPath(); c.arc(px, py, Math.max(1, r), 0, Math.PI * 2); c.stroke();
-    }
-    const glow = c.createRadialGradient(px, py, 0, px, py, 34);                         // nanoparticle + near-field glow
-    glow.addColorStop(0, `rgba(255,190,70,${0.55 + 0.25 * Math.sin(t / 180)})`); glow.addColorStop(1, "rgba(255,190,70,0)");
-    c.fillStyle = glow; c.beginPath(); c.arc(px, py, 34, 0, 7); c.fill();
-    const gp = c.createRadialGradient(px - 3, py - 3, 1, px, py, 9);
-    gp.addColorStop(0, "#fff1c2"); gp.addColorStop(1, "#c8901a"); c.fillStyle = gp; c.beginPath(); c.arc(px, py, 9, 0, 7); c.fill();
   }
-  function loop(now) { if (!run) return; if (now - last > 30) { draw(now); last = now; } requestAnimationFrame(loop); }
-  new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(hero);
-  if (reduce) { resize(); draw(4000); return; }
+  function launch(s, t) { const dist = (s.y + 40) / DIR[1]; P.push({ s, t0: t, dur: 1.6, sx: s.x - DIR[0] * dist, sy: s.y - DIR[1] * dist, dist, col: COLS[Math.floor(Math.random() * 3)] }); }
+  function glow(x, y, r, a, rgb) { if (a < 0.01) return; const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  function gold(x, y, r) { const g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, 1, x, y, r);
+    g.addColorStop(0, "#fff1c2"); g.addColorStop(1, "#c08a1c"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  function sign(x, y, s, a) { c.fillStyle = `rgba(15,27,45,${a})`; c.font = "600 12px 'Segoe UI', Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, x, y); }
+  function rings(x, y, r0, e, t) { for (let j = 0; j < 4; j++) { const rr = r0 + ((t * 40 + j * 18) % 72), a = e * 0.35 * (1 - (rr - r0) / 72);
+    if (a < 0.01) continue; c.strokeStyle = `rgba(232,150,30,${a})`; c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, rr, 0, TAU); c.stroke(); } }
+  function sphere(x, y, r, e, osc, t, ring = true) {                                    // electron cloud sloshes; hot spots at the poles
+    const sh = e * r * 0.38 * osc, sg = Math.sign(osc) || 1;
+    if (ring) rings(x, y, r, e, t);
+    [-1, 1].forEach(sd => glow(x + sd * (r + 2), y, r * 1.7, e * Math.abs(osc) * 0.75, "255,170,40"));
+    gold(x, y, r);
+    c.fillStyle = `rgba(70,130,255,${0.14 + e * 0.26})`; c.beginPath(); c.arc(x + sh, y, r * 0.92, 0, TAU); c.fill();
+    if (e > 0.06) { sign(x + sg * (r + 9), y, "−", e); sign(x - sg * (r + 9), y, "+", e); }
+  }
+  function rod(x, y, r, L, e, osc, t) {
+    rings(x, y, L * 0.7, e, t);
+    [-1, 1].forEach(sd => glow(x + sd * (L + r * 0.6), y, r * 2.6, e * Math.abs(osc) * 0.8, "255,170,40"));
+    const g = c.createLinearGradient(x, y - r, x, y + r); g.addColorStop(0, "#fff1c2"); g.addColorStop(1, "#c08a1c"); c.fillStyle = g;
+    c.beginPath(); c.roundRect(x - L - r, y - r, 2 * (L + r), 2 * r, r); c.fill();
+    const sh = e * L * 0.25 * osc; c.fillStyle = `rgba(70,130,255,${0.14 + e * 0.26})`;
+    c.beginPath(); c.roundRect(x - L - r * 0.8 + sh, y - r * 0.8, 2 * (L + r * 0.8), 1.6 * r, r * 0.8); c.fill();
+    const sg = Math.sign(osc) || 1; if (e > 0.06) { sign(x + sg * (L + r + 9), y, "−", e); sign(x - sg * (L + r + 9), y, "+", e); }
+  }
+  function dimer(x, y, r, e, osc, t) {
+    const g = r + 2.5; rings(x, y, r * 2, e, t);
+    sphere(x - g, y, r, e * 0.6, osc, t, false); sphere(x + g, y, r, e * 0.6, osc, t, false);
+    glow(x, y, r * 1.6, e * Math.abs(osc), "255,220,120"); glow(x, y, r * 0.7, e * Math.abs(osc), "255,255,235");
+  }
+  function film(s, t) {                                                                  // gold film + grating launching a surface plasmon
+    const fy = s.y, x0 = s.x0, gx = s.x, lam = 36, v = 55;
+    c.fillStyle = "#e6b24a"; c.fillRect(x0, fy, W - x0, 8); c.fillStyle = "#f6d58a"; c.fillRect(x0, fy, W - x0, 2);
+    for (let i = -2; i <= 2; i++) { const rx = gx + i * 14 - 3; c.fillStyle = "#d49a2c"; c.fillRect(rx, fy - 6, 6, 6); c.fillStyle = "#f6d58a"; c.fillRect(rx, fy - 6, 6, 1.5); }
+    glow(gx, fy - 4, 30, s.e * 0.6, "255,170,40");
+    const age = t - s.spp; if (age < 0 || age > 9) return;
+    const front = Math.min(gx + age * v, W), A = Math.exp(-age / 3.6), off = (v * t) % lam;
+    for (let m = -2; m < 200; m++) {
+      const xn = gx + off + m * lam / 2; if (xn > front) break; if (xn < gx) continue;
+      const I = A * Math.exp(-(xn - gx) / 320); if (I < 0.02) continue;
+      sign(xn, fy + 15, m % 2 === 0 ? "+" : "−", Math.min(1, I * 1.2));
+      const xm = xn + lam / 4; if (xm >= front) continue;
+      c.strokeStyle = `rgba(70,130,255,${I * 0.75})`; c.lineWidth = 1.4; c.beginPath(); c.arc(xm, fy, lam / 4, Math.PI, TAU); c.stroke();
+      c.strokeStyle = `rgba(70,130,255,${I * 0.35})`; c.beginPath(); c.arc(xm, fy, lam / 4 * 1.7, Math.PI, TAU); c.stroke();
+      const gr = c.createLinearGradient(0, fy, 0, fy - 30); gr.addColorStop(0, `rgba(255,170,40,${I * 0.28})`); gr.addColorStop(1, "rgba(255,170,40,0)");
+      c.fillStyle = gr; c.fillRect(xn, fy - 30, lam / 2, 30);
+    }
+  }
+  function packet(p, t) { const q = (t - p.t0) / p.dur, px = p.sx + DIR[0] * p.dist * q, py = p.sy + DIR[1] * p.dist * q;
+    c.strokeStyle = p.col; c.globalAlpha = 0.85; c.lineWidth = 2; c.beginPath();
+    for (let u = -34; u <= 34; u += 2) { const env = Math.exp(-((u / 18) ** 2)), o = 6 * env * Math.sin(0.55 * u - t * 14);
+      const x = px + DIR[0] * u + PERP[0] * o, y = py + DIR[1] * u + PERP[1] * o; u === -34 ? c.moveTo(x, y) : c.lineTo(x, y); }
+    c.stroke(); c.globalAlpha = 1; }
+  function hit(s) { if (!s.on) return false;
+    if (s.type === "sphere") return Math.hypot(mx - s.x, my - s.y) < s.r + 12;
+    if (s.type === "rod") return Math.abs(mx - s.x) < s.L + s.r + 10 && Math.abs(my - s.y) < s.r + 12;
+    if (s.type === "dimer") return Math.hypot(mx - s.x, my - s.y) < 32;
+    return mx > s.x0 && Math.abs(my - s.y) < 22; }
+  function draw(t) {
+    c.clearRect(0, 0, W, H); place();
+    if (!reduce) {
+      S.forEach(s => { if (!s.on) return; const cy = Math.floor((t - s.off) / 8); if (cy > s.cyc) { s.cyc = cy; launch(s, t); } });
+      P = P.filter(p => { if (t - p.t0 >= p.dur) { p.s.hit = t; if (p.s.type === "film") p.s.spp = t; return false; } return true; });
+      S.forEach(s => { s.e = Math.exp(-(t - s.hit) / 1.7); });
+    }
+    const osc = reduce ? 0.8 : Math.sin(t * TAU * 1.6);
+    S.forEach(s => { if (!s.on) return;
+      if (s.type === "film") film(s, t); else if (s.type === "sphere") sphere(s.x, s.y, s.r, s.e, osc, t);
+      else if (s.type === "rod") rod(s.x, s.y, s.r, s.L, s.e, osc, t); else dimer(s.x, s.y, s.r, s.e, osc, t);
+      if (s === hov && s.type !== "film") { c.strokeStyle = "rgba(30,64,175,.55)"; c.setLineDash([4, 4]); c.lineWidth = 1.2; c.beginPath();
+        c.arc(s.x, s.y, s.type === "rod" ? s.L + 16 : s.type === "dimer" ? 30 : s.r + 12, 0, TAU); c.stroke(); c.setLineDash([]); } });
+    P.forEach(p => packet(p, t));
+  }
+  function show(h) {
+    if (h && h !== hov && !reduce && performance.now() / 1000 - h.hit > 1.2 && !P.some(p => p.s === h)) launch(h, performance.now() / 1000);
+    hov = h;
+    if (!h) { tip.classList.remove("on"); hero.style.cursor = ""; return; }
+    tip.innerHTML = "<strong>" + h.t + "</strong>" + h.d; tip.classList.add("on"); hero.style.cursor = "help";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(W - tw - 8, mx + 14)) + "px";
+    tip.style.top = Math.max(8, Math.min(H - th - 8, my - th - 12)) + "px";
+    if (reduce) draw(4);
+  }
+  const at = e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; at(e); show(S.find(hit) || null); });
+  hero.addEventListener("pointerleave", () => show(null));
+  hero.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; at(e); const h = S.find(hit) || null;
+    show(h); clearTimeout(tapTimer); if (h) tapTimer = setTimeout(() => show(null), 4000); });
+  function loop(now) { if (!run) return; draw(now / 1000); requestAnimationFrame(loop); }
+  new ResizeObserver(() => { resize(); draw(performance.now() / 1000); }).observe(hero);
+  if (reduce) { resize(); S.forEach(s => { s.e = 0.8; }); draw(4); return; }
   new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(loop); } else if (!v) run = false; }).observe(hero);
   requestAnimationFrame(loop);
 })();
