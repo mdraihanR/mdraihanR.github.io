@@ -325,10 +325,9 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pm { margin:10px 0 0; border:1px solid var(--line); border-radius:10px; background:#f6f8fc; overflow:hidden; }
 .pm-stage { position:relative; aspect-ratio:16/10; }
 .pm-stage svg, .pm-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.pm svg { font-family:inherit; }
-.pm canvas { visibility:hidden; }
-.pm.playing canvas { visibility:visible; }
-.pm.playing svg { visibility:hidden; }
+.pm-fig { width:66%; margin:10px auto 0; aspect-ratio:16/10; }
+@media (max-width: 720px) { .pm-fig { width:92%; } }
+.pm-fig svg { width:100%; height:100%; display:block; font-family:inherit; }
 .pm-bar { display:flex; align-items:center; gap:10px; padding:7px 10px; border-top:1px solid var(--line); background:#fff; }
 .pm-note { font-size:12px; color:var(--muted); }
 .pm-btn { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:5px 12px;
@@ -341,6 +340,21 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pubs .kr { font-size:14.5px; color:var(--ink); margin:4px 0 2px; padding-left:10px; border-left:3px solid var(--accent-soft); line-height:1.5; }
 .pubs .kr b { color:var(--accent); font-weight:600; }
 .pubs li:target { background:var(--accent-soft); border-radius:8px; transition:background 1.5s; }
+.tools .tlogo { height:22px; width:auto; max-width:40px; object-fit:contain; display:block; }
+.tools li { padding-left:9px !important; }
+/* ---------- Beyond simulation: full-view rows ---------- */
+.gsub { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:26px 0 12px; }
+.cbadge { background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; letter-spacing:.05em; }
+.jrow { display:flex; gap:14px; align-items:stretch; }
+.jrow figure { flex:var(--r) 1 0; min-width:0; margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  transition:box-shadow .2s, transform .2s; }
+.jrow figure:hover { box-shadow:0 10px 26px rgba(15,27,45,.12); transform:translateY(-2px); }
+.jrow a { display:block; background:#fff; }
+.jrow img { display:block; width:100%; height:auto; }
+.jrow figcaption { padding:10px 12px 12px; font-size:13.5px; color:var(--muted); line-height:1.45; border-top:1px solid var(--line); }
+.jrow figcaption b { display:block; font-size:14.5px; color:var(--ink); }
+.jrow.certs figure { border-top:3px solid var(--accent); }
+@media (max-width: 720px) { .jrow { flex-direction:column; } .jrow figure { flex:none; width:100%; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Raihan","url":"https://mdraihanr.github.io/",
@@ -417,7 +431,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
     <div class="wrap">
       <div class="tools" aria-label="Software skills">
         <span class="tlabel">Software</span>
-        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><span class="tmark" style="background:#c8102e;color:#fff" aria-hidden="true">CST</span>CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><span class="tmark" style="background:#ffb71b;color:#1f2937" aria-hidden="true">FDTD</span>Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><span class="tmark" style="background:#0a5fa8;color:#fff" aria-hidden="true">COM</span>COMSOL Multiphysics</li><li tabindex="0" data-tip="Equivalent-circuit models"><span class="tmark" style="background:#e90029;color:#fff" aria-hidden="true">ADS</span>Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><span class="tmark" style="background:#314cb0;color:#fff" aria-hidden="true">Ki</span>KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><span class="tmark" style="background:#2a6fb7;color:#fff" aria-hidden="true">Org</span>Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><span class="tmark" style="background:#e16737;color:#fff" aria-hidden="true">ML</span>MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><span class="tmark" style="background:#3776ab;color:#ffd43b" aria-hidden="true">Py</span>Python</li></ul>
+        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><img class="tlogo" src="img/logos/cst.png" alt="" width="22" height="22" loading="lazy">CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><img class="tlogo" src="img/logos/ansys.png" alt="" width="22" height="22" loading="lazy">Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><img class="tlogo" src="img/logos/comsol.png" alt="" width="22" height="22" loading="lazy">COMSOL Multiphysics</li><li tabindex="0" data-tip="Advanced Design System: equivalent-circuit models"><img class="tlogo" src="img/logos/keysight.png" alt="" width="22" height="22" loading="lazy">Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><img class="tlogo" src="img/logos/kicad.png" alt="" width="22" height="22" loading="lazy">KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><img class="tlogo" src="img/logos/origin.png" alt="" width="22" height="22" loading="lazy">Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><img class="tlogo" src="img/logos/matlab.png" alt="" width="22" height="22" loading="lazy">MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><img class="tlogo" src="img/logos/python.png" alt="" width="22" height="22" loading="lazy">Python</li></ul>
       </div>
       <ul>
         <li><b>5 journal articles</b><span>4 as first author</span></li>
@@ -493,17 +507,17 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
             <h3>Multi-band SWG higher-order-mode pass filter</h3>
             <p class="authors">Collaborative project · Role: device design and Lumerical FDTD simulation</p>
             <p>Blocks the fundamental mode (TE₀) and passes the first higher-order mode (TE₁) on a silicon chip, using contra-directional Bloch coupling.</p>
-          <figure class="pm" data-anim="swg">
-            <div class="pm-stage"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the filter works across the E, S, C, L and U telecom bands, 1360 to 1675 nm; the O band below 1360 nm is outside its range.">
+          <div class="pm-fig"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the filter works across the E, S, C, L and U telecom bands, 1360 to 1675 nm; the O band below 1360 nm is outside its range.">
               <defs><linearGradient id="swgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6fd0"/><stop offset="1" stop-color="#3a52bd"/></linearGradient></defs>
               <path d="M111.9 54v-8H370.0v8" fill="none" stroke="#3a52bd" stroke-width="1.6"/>
               <text x="241.0" y="34" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">1360 to 1675 nm · TE₁ passes</text>
               <rect x="31.5" y="72" width="78.9" height="78" rx="6" fill="#e3e7ef"/><text x="71.0" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#4b5871">O</text><rect x="113.4" y="72" width="78.9" height="78" rx="6" fill="url(#swgBlue)"/><text x="152.9" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">E</text><rect x="195.4" y="72" width="54.3" height="78" rx="6" fill="url(#swgBlue)"/><text x="222.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">S</text><rect x="252.7" y="72" width="25.7" height="78" rx="6" fill="url(#swgBlue)"/><text x="265.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">C</text><rect x="281.4" y="72" width="46.2" height="78" rx="6" fill="url(#swgBlue)"/><text x="304.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">L</text><rect x="330.5" y="72" width="38.0" height="78" rx="6" fill="url(#swgBlue)"/><text x="349.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">U</text>
               <line x1="22" y1="168" x2="378" y2="168" stroke="#8a94a8"/><line x1="30.0" y1="168" x2="30.0" y2="175" stroke="#8a94a8"/><text x="30.0" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1260</text><line x1="111.9" y1="168" x2="111.9" y2="175" stroke="#8a94a8"/><text x="111.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1360</text><line x1="193.9" y1="168" x2="193.9" y2="175" stroke="#8a94a8"/><text x="193.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1460</text><line x1="279.9" y1="168" x2="279.9" y2="175" stroke="#8a94a8"/><text x="279.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1565</text><line x1="370.0" y1="168" x2="370.0" y2="175" stroke="#8a94a8"/><text x="370.0" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1675</text>
               <text x="200" y="230" text-anchor="middle" font-size="13.5" fill="#4b5871">Wavelength (nm) · telecom bands</text>
-            </svg>
-            <canvas role="img" aria-label="Animation: a TE0 light pulse enters the silicon waveguide, reaches the subwavelength grating and is reflected back; then a TE1 pulse passes straight through the grating."></canvas></div>
-            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">▶</span><span class="pm-tx">Watch (9 s)</span></button><span class="pm-note">Schematic animation</span></div>
+            </svg></div>
+          <figure class="pm" data-anim="swg">
+            <div class="pm-stage"><canvas role="img" aria-label="Animation: a TE0 light pulse enters the silicon waveguide, reaches the subwavelength grating and is reflected back; then a TE1 pulse passes straight through the grating."></canvas></div>
+            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">❚❚</span><span class="pm-tx">Pause</span></button><span class="pm-note">Schematic animation</span></div>
           </figure>
             <div class="nums"><div><b>&gt;10 dB</b><span>TE₀ extinction</span></div><div><b>&lt;0.5 dB</b><span>TE₁ loss</span></div><div><b>1360–1675</b><span>nm</span></div></div>
             <div class="cfoot"><span class="status">Preliminary · not yet published</span></div>
@@ -513,15 +527,15 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
             <h3>THz cancer-cell biosensor with KNN surrogate</h3>
             <p class="authors">Research collaboration with Universiti Kebangsaan Malaysia (UKM)</p>
             <p>A K-nearest-neighbours (KNN) model predicts the sensor response, so the geometry can be optimized without running every simulation.</p>
-          <figure class="pm" data-anim="thz">
-            <div class="pm-stage"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the sensor geometry goes into a KNN model, which predicts absorption (99.99%), Q-factor (312) and the resonance shift for six cancer cell types.">
+          <div class="pm-fig"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the sensor geometry goes into a KNN model, which predicts absorption (99.99%), Q-factor (312) and the resonance shift for six cancer cell types.">
               <line x1="98" y1="125" x2="136" y2="125" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 46 258 46" fill="none" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 126 258 126" fill="none" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 206 258 206" fill="none" stroke="#3a52bd" stroke-width="1.6"/>
               <rect x="6" y="98" width="92" height="54" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="52.0" y="121" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Sensor</text><text x="52.0" y="139" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">geometry</text>
               <rect x="136" y="98" width="88" height="54" rx="8" fill="#374151" stroke="#374151"/><text x="180.0" y="121" text-anchor="middle" font-size="14.5" font-weight="600" fill="#fff">KNN</text><text x="180.0" y="139" text-anchor="middle" font-size="14.5" font-weight="600" fill="#fff">model</text>
               <rect x="258" y="20" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="43" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Absorption</text><text x="326.0" y="61" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">99.99%</text><rect x="258" y="100" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="123" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Q-factor</text><text x="326.0" y="141" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">312</text><rect x="258" y="180" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="203" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Resonance shift</text><text x="326.0" y="221" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">6 cell types</text>
-            </svg>
-            <canvas role="img" aria-label="Animation: a cell lands on the terahertz sensor and the absorption peak shifts to a lower frequency; then the KNN model predicts the spectrum at once while the full simulation is still running."></canvas></div>
-            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">▶</span><span class="pm-tx">Watch (10 s)</span></button><span class="pm-note">Schematic animation</span></div>
+            </svg></div>
+          <figure class="pm" data-anim="thz">
+            <div class="pm-stage"><canvas role="img" aria-label="Animation: a cell lands on the terahertz sensor and the absorption peak shifts to a lower frequency; then the KNN model predicts the spectrum at once while the full simulation is still running."></canvas></div>
+            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">❚❚</span><span class="pm-tx">Pause</span></button><span class="pm-note">Schematic animation</span></div>
           </figure>
             <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
             <div class="cfoot"><span class="status">Manuscript in preparation</span></div>
@@ -657,20 +671,30 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
     <div class="wrap">
       <p class="kicker">Training &amp; activities</p>
       <h2>Beyond simulation</h2>
-      <p class="lead">Hands-on training, a research award and workshops.</p>
-      <div class="gallery">
-        <figure><a href="img/hands-on-full.jpg" target="_blank" rel="noopener">
-          <img src="img/hands-on.jpg" alt="Hands-on session at a workshop floor" loading="lazy"></a>
-          <figcaption>Hands-on industrial training</figcaption></figure>
-        <figure><a href="img/substation-full.jpg" target="_blank" rel="noopener">
-          <img src="img/substation.jpg" alt="Group visit to an electrical power substation" loading="lazy"></a>
-          <figcaption>Power substation visit</figcaption></figure>
-        <figure><a href="img/award-full.jpg" target="_blank" rel="noopener">
-          <img src="img/award.jpg" alt="Receiving a crest at an award ceremony" loading="lazy"></a>
-          <figcaption>Award ceremony</figcaption></figure>
-        <figure><a href="img/comsol-certificate-full.jpg" target="_blank" rel="noopener">
-          <img class="contain" src="img/comsol-certificate.jpg" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></a>
-          <figcaption>COMSOL Multiphysics workshop, 2024</figcaption></figure>
+      <p class="lead">Research certificates, hands-on training and a research award. Select any image to see it full size.</p>
+      <h3 class="gsub"><span class="cbadge">Research</span>Certificates</h3>
+      <div class="jrow certs">
+        <figure style="--r:1.411"><a href="img/conference-certificate-full.jpg" target="_blank" rel="noopener">
+          <img src="img/conference-certificate.jpg" width="900" height="638" alt="Certificate for presenting a paper at the 3rd International Conference of Emerging Technology (INCET 2022)" loading="lazy"></a>
+          <figcaption><b>Paper presented at IEEE INCET 2022</b>Jain College of Engineering and IEEE Bangalore Section, India · May 2022</figcaption></figure>
+        <figure style="--r:1.393"><a href="img/research-writing-certificate-full.jpg" target="_blank" rel="noopener">
+          <img src="img/research-writing-certificate.jpg" width="900" height="646" alt="Certificate of achievement for the workshop on writing a research article for a journal, ETE Research Society" loading="lazy"></a>
+          <figcaption><b>Workshop: writing a journal research article</b>ETE Research Society · instructor Dr. Saif Hannan</figcaption></figure>
+        <figure style="--r:1.415"><a href="img/comsol-certificate-full.jpg" target="_blank" rel="noopener">
+          <img src="img/comsol-certificate.jpg" width="900" height="636" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></a>
+          <figcaption><b>COMSOL Multiphysics workshop</b>Certificate of appreciation · 2024</figcaption></figure>
+      </div>
+      <h3 class="gsub">Training and events</h3>
+      <div class="jrow">
+        <figure style="--r:1.779"><a href="img/hands-on-full.jpg" target="_blank" rel="noopener">
+          <img src="img/hands-on.jpg" width="900" height="506" alt="Hands-on session at a workshop floor" loading="lazy"></a>
+          <figcaption><b>Hands-on industrial training</b></figcaption></figure>
+        <figure style="--r:1.331"><a href="img/substation-full.jpg" target="_blank" rel="noopener">
+          <img src="img/substation.jpg" width="900" height="676" alt="Group visit to an electrical power substation" loading="lazy"></a>
+          <figcaption><b>Power substation visit</b></figcaption></figure>
+        <figure style="--r:1.485"><a href="img/award-full.jpg" target="_blank" rel="noopener">
+          <img src="img/award.jpg" width="900" height="606" alt="Receiving a crest at an award ceremony" loading="lazy"></a>
+          <figcaption><b>Award ceremony</b></figcaption></figure>
       </div>
     </div>
   </section>
@@ -1194,30 +1218,33 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
   }
 
   const draw = { swg, thz };
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".pm[data-anim]").forEach(fig => {
     const cv = fig.querySelector("canvas"), btn = fig.querySelector(".pm-btn"), g = cv.getContext("2d");
-    const fn = draw[fig.dataset.anim], secs = btn.querySelector(".pm-tx").textContent;
-    let playing = false, raf = 0, t0 = 0, visible = true;
+    const fn = draw[fig.dataset.anim];
+    let userPaused = reduceMotion, visible = false, raf = 0, last = 0, t = 0;
     function size() {
       const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
       g.setTransform(cv.width / 400, 0, 0, cv.height / 250, 0, 0);
+      fn(g, t);
     }
     function frame(now) {
-      if (!playing || !visible) { raf = 0; return; }
-      fn(g, (now - t0) / 1000); raf = requestAnimationFrame(frame);
+      if (userPaused || !visible) { raf = 0; return; }
+      if (last) { const dt = (now - last) / 1000; if (dt < 1) t += dt; }
+      last = now; fn(g, t); raf = requestAnimationFrame(frame);
     }
-    function set(p) {
-      playing = p; fig.classList.toggle("playing", p); btn.setAttribute("aria-pressed", p);
-      btn.querySelector(".pm-ic").textContent = p ? "■" : "▶";
-      btn.querySelector(".pm-tx").textContent = p ? "Stop" : secs;
-      if (p) { size(); t0 = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }
+    function run() { if (!raf && !userPaused && visible) { last = 0; raf = requestAnimationFrame(frame); } }
+    function label() {
+      btn.setAttribute("aria-pressed", String(userPaused));
+      btn.querySelector(".pm-ic").textContent = userPaused ? "▶" : "❚❚";
+      btn.querySelector(".pm-tx").textContent = userPaused ? "Play" : "Pause";
     }
-    btn.addEventListener("click", () => set(!playing));
-    addEventListener("resize", () => { if (playing) size(); });
-    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => {
-      visible = e.isIntersecting; if (visible && playing && !raf) raf = requestAnimationFrame(frame);
-    })).observe(fig);
+    btn.addEventListener("click", () => { userPaused = !userPaused; label(); run(); });
+    addEventListener("resize", size);
+    size(); label();
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; run(); }), { threshold: 0.2 }).observe(fig);
+    else { visible = true; run(); }
   });
 })();
 </script>
