@@ -106,12 +106,14 @@ nav a:hover { color:var(--ink); }
 .proj .btn { margin-top:auto; align-self:flex-start; }
 
 /* ---------- Research-interest animations ---------- */
-.grid.topics { grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.grid.topics { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
 @media (max-width: 1024px) { .grid.topics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width: 600px) { .grid.topics { grid-template-columns:1fr; } }
-.topics .tbody { padding:14px 16px 16px; }
-.topics .tbody h3 { font-size:16.5px; }
-.topics .tbody p { font-size:15px; }
+.topics .tbody { padding:10px 12px 12px; }
+.topics .media { aspect-ratio:2/1; }
+.topics .tbody .more { font-size:13.5px; }
+.topics .tbody h3 { font-size:15px; margin:2px 0 4px; }
+.topics .tbody p { font-size:13.5px; line-height:1.5; margin-bottom:6px; }
 .topic { background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column;
   transition:box-shadow .2s, transform .2s; }
 .topic:hover { box-shadow:0 10px 26px rgba(15,27,45,.12); transform:translateY(-2px); }
@@ -323,11 +325,14 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pubsum { color:var(--muted); font-size:15.5px; margin:0 0 4px; }
 /* ---------- Ongoing-project pictures + short animations ---------- */
 .pm { margin:10px 0 0; border:1px solid var(--line); border-radius:10px; background:#f6f8fc; overflow:hidden; }
-.pm-stage { position:relative; aspect-ratio:16/10; }
+.pm-stage { position:relative; aspect-ratio:400/220; }
 .pm-stage svg, .pm-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .pm-fig { width:50%; margin:8px auto 0; aspect-ratio:16/10; }
-.rlayout .pm { width:72%; margin:8px auto 0; }
-@media (max-width: 720px) { .pm-fig { width:80%; } .rlayout .pm { width:100%; } }
+.rlayout .pm { width:56%; margin:8px auto 0; }
+.rlayout .pm-bar { padding:5px 8px; gap:8px; }
+.rlayout .pm-btn { padding:4px 10px; font-size:12px; }
+.rlayout .pm-note { font-size:11.5px; }
+@media (max-width: 720px) { .pm-fig { width:80%; } .rlayout .pm { width:88%; } }
 .pm-fig svg { width:100%; height:100%; display:block; font-family:inherit; }
 .pm-bar { display:flex; align-items:center; gap:10px; padding:7px 10px; border-top:1px solid var(--line); background:#fff; }
 .pm-note { font-size:12px; color:var(--muted); }
@@ -356,6 +361,9 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .jrow figcaption b { display:block; font-size:14.5px; color:var(--ink); }
 .jrow.certs figure { border-top:3px solid var(--accent); }
 @media (max-width: 720px) { .jrow { flex-direction:column; } .jrow figure { flex:none; width:100%; } }
+.pubs .py { flex:none; width:48px; padding-top:2px; font-size:15px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }
+@media (max-width: 720px) { .pubs .py { width:40px; font-size:14px; } }
+.tools .tlogo-wide { height:16px; max-width:44px; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Raihan","url":"https://mdraihanr.github.io/",
@@ -430,9 +438,9 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
   <!-- ============ FACTS ============ -->
   <section class="facts" aria-label="Quick facts">
     <div class="wrap">
-      <div class="tools" aria-label="Software skills">
-        <span class="tlabel">Software</span>
-        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><img class="tlogo" src="img/logos/cst.png" alt="" width="22" height="22" loading="lazy">CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><img class="tlogo" src="img/logos/ansys.png" alt="" width="22" height="22" loading="lazy">Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><img class="tlogo" src="img/logos/comsol.png" alt="" width="22" height="22" loading="lazy">COMSOL Multiphysics</li><li tabindex="0" data-tip="Advanced Design System: equivalent-circuit models"><img class="tlogo" src="img/logos/keysight.png" alt="" width="22" height="22" loading="lazy">Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><img class="tlogo" src="img/logos/kicad.png" alt="" width="22" height="22" loading="lazy">KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><img class="tlogo" src="img/logos/origin.png" alt="" width="22" height="22" loading="lazy">Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><img class="tlogo" src="img/logos/matlab.png" alt="" width="22" height="22" loading="lazy">MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><img class="tlogo" src="img/logos/python.png" alt="" width="22" height="22" loading="lazy">Python</li></ul>
+      <div class="tools" aria-label="Skilled in">
+        <span class="tlabel">Skilled in</span>
+        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><img class="tlogo" src="img/logos/cst.png" alt="" width="22" height="22" loading="lazy">CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><img class="tlogo" src="img/logos/ansys.png" alt="" width="22" height="22" loading="lazy">Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><img class="tlogo" src="img/logos/comsol.png" alt="" width="22" height="22" loading="lazy">COMSOL Multiphysics</li><li tabindex="0" data-tip="Advanced Design System: equivalent-circuit models"><img class="tlogo" src="img/logos/keysight.png" alt="" width="22" height="22" loading="lazy">Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><img class="tlogo" src="img/logos/kicad.png" alt="" width="22" height="22" loading="lazy">KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><img class="tlogo" src="img/logos/origin.png" alt="" width="22" height="22" loading="lazy">Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><img class="tlogo" src="img/logos/matlab.png" alt="" width="22" height="22" loading="lazy">MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><img class="tlogo" src="img/logos/python.png" alt="" width="22" height="22" loading="lazy">Python</li><li tabindex="0" data-tip="Writing papers, reports and the CV"><img class="tlogo tlogo-wide" src="img/logos/latex.png" alt="" width="40" height="17" loading="lazy">LaTeX</li></ul>
       </div>
       <ul>
         <li><b>5 journal articles</b><span>4 as first author</span></li>
@@ -555,7 +563,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 
       <h3 class="pubgroup">Under review (not yet accepted)</h3>
       <ol class="pubs">
-        <li><div class="main"><span class="t">Ultra-broadband thermal radiation management using a plasmonic metamaterial absorber for thermophotovoltaic applications and solar sails</span>
+        <li><span class="py">2026</span><div class="main"><span class="t">Ultra-broadband thermal radiation management using a plasmonic metamaterial absorber for thermophotovoltaic applications and solar sails</span>
           <div class="m">Ahmed, H. S. E., Shikder, F. B., <b>Raihan, M.</b>, Uddin, M. I., Akib, A. A., Haque, M. I.</div>
           <div class="m">Under review (revised manuscript submitted, 2026)</div>
           <div class="plinks"><span class="pending">Link available once published</span></div></div></li>
@@ -563,26 +571,26 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 
       <h3 class="pubgroup">Journal articles</h3>
       <ol class="pubs">
-        <li data-doi="10.1186/s44147-026-01066-8"><div class="main"><a class="t" href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">Nano-structured efficient meta-absorber for optical applications: solar thermophotovoltaic and solar sail</a>
+        <li data-doi="10.1186/s44147-026-01066-8"><span class="py">2026</span><div class="main"><a class="t" href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">Nano-structured efficient meta-absorber for optical applications: solar thermophotovoltaic and solar sail</a>
           <div class="m">Ahmed, H. S. E., Shikder, F. B., Uddin, M. J., <b>Raihan, M.</b></div>
           <div class="m"><i>Journal of Engineering and Applied Science</i>, 73(1), 214 (2026)</div>
           <div class="plinks"><a href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">DOI: 10.1186/s44147-026-01066-8</a><span class="oa">Open access · free to read (CC BY 4.0)</span></div></div></li>
-        <li id="pub-concentric" data-doi="10.1016/j.micrna.2025.208476"><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
+        <li id="pub-concentric" data-doi="10.1016/j.micrna.2025.208476"><span class="py">2026</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
           <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Islam, M. T., Zim, S. I., Alawad, M. A., Alkhrijah, Y., Alenezi, A. M.</div>
           <div class="m"><i>Micro and Nanostructures</i>, 210, 208476 (2026)</div>
           <div class="kr"><b>Key result:</b> 97.15% average absorption, stable up to 70° incidence; tested inside a full solar thermophotovoltaic (STPV) system model from 573 to 2073 K.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">DOI: 10.1016/j.micrna.2025.208476</a></div></div></li>
-        <li id="pub-star" data-doi="10.1016/j.photonics.2025.101454"><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
+        <li id="pub-star" data-doi="10.1016/j.photonics.2025.101454"><span class="py">2025</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
           <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
           <div class="m"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
           <div class="kr"><b>Key result:</b> 97% average absorption from 360 to 3750 nm, staying above 95% up to 1573 K; checked with interference theory and an ADS circuit model.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
-        <li id="pub-wsio2" data-doi="10.1016/j.jsamd.2025.100878"><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
+        <li id="pub-wsio2" data-doi="10.1016/j.jsamd.2025.100878"><span class="py">2025</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
           <div class="m"><b>Raihan, M.</b>, Hannan, S., Haque, M. I., Ouda, M., Alenezi, A. M., Soliman, M. S., Islam, M. T.</div>
           <div class="m"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
           <div class="kr"><b>Key result:</b> 96.27% average absorption from 360 to 1200 nm (99.996% peak), for any polarization and over wide angles; modelled in CST Studio Suite.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">DOI: 10.1016/j.jsamd.2025.100878</a><span class="oa">Open access · free to read (CC BY-NC-ND 4.0)</span></div></div></li>
-        <li id="pub-octagonal" data-doi="10.1007/s00339-024-07513-8"><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
+        <li id="pub-octagonal" data-doi="10.1007/s00339-024-07513-8"><span class="py">2024</span><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
           <div class="m"><b>Raihan, M.</b>, Islam, S. S., Shuvo, A. R.</div>
           <div class="m"><i>Applied Physics A</i>, 130, 351 (2024)</div>
           <div class="kr"><b>Key result:</b> 97.8% average absorption from 380 to 700 nm, independent of polarization (B.Sc. thesis).</div>
@@ -591,11 +599,11 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 
       <h3 class="pubgroup">Conference papers</h3>
       <ol class="pubs">
-        <li data-doi="10.1007/978-981-97-0142-1_17"><div class="main"><a class="t" href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">Octagonal enclosed octagonal-shaped metamaterial absorber based on SiO₂ for the infrared region</a>
+        <li data-doi="10.1007/978-981-97-0142-1_17"><span class="py">2024</span><div class="main"><a class="t" href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">Octagonal enclosed octagonal-shaped metamaterial absorber based on SiO₂ for the infrared region</a>
           <div class="m"><b>Raihan, M.</b>, Himu, S. E. A., Raihan, A. C., Hannan, S., Islam, S. S., Baharuddin, M. H., Misran, N., Islam, M. T.</div>
           <div class="m">In <i>Proc. ICONSPACE</i>, Springer Nature Singapore, pp. 165–174 (2024)</div>
           <div class="plinks"><a href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">DOI: 10.1007/978-981-97-0142-1_17</a></div></div></li>
-        <li data-doi="10.1109/INCET54531.2022.9825066"><div class="main"><a class="t" href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">A novel dynamic logic circuit with low leakage power and propagation delay</a>
+        <li data-doi="10.1109/INCET54531.2022.9825066"><span class="py">2022</span><div class="main"><a class="t" href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">A novel dynamic logic circuit with low leakage power and propagation delay</a>
           <div class="m">Abrar, F., Kabir, M. M., Asad, A., Ahmed Himu, S. E., Ahamed Nayim, T., <b>Raihan, M.</b>, Hossain, S., Rahman, Z.</div>
           <div class="m">In <i>Proc. IEEE INCET</i>, pp. 1–5 (2022)</div>
           <div class="plinks"><a href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">DOI: 10.1109/INCET54531.2022.9825066</a></div></div></li>
@@ -741,13 +749,6 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 <footer>
   <div class="wrap">
     <span>© 2026 Md Raihan · Chittagong, Bangladesh · Last updated December 2026</span>
-    <ul class="icons" aria-label="Profiles">
-      <li><a href="mailto:mohammedraihan133@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></li>
-      <li><a href="https://scholar.google.com/citations?user=hHDdT_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li>
-      <li><a href="https://orcid.org/0009-0001-6009-1077" target="_blank" rel="noopener" aria-label="ORCID"><svg><use href="#i-orcid"/></svg></a></li>
-      <li><a href="https://www.researchgate.net/profile/Md-Raihan-28" target="_blank" rel="noopener" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/m-raihan-eee" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li>
-    </ul>
   </div>
 </footer>
 
@@ -1121,14 +1122,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
   /* --- SWG mode filter: TE0 reflected, TE1 transmitted --- */
   function swg(g, t) {
     const T = 9, k = t % T;
-    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 250);
-    const yc = 140, hw = 26, gx0 = 160, gx1 = 270;
+    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 220);
+    const yc = 130, hw = 28, gx0 = 160, gx1 = 270;
     // waveguide + grating
     g.fillStyle = "#dfe5f2"; g.fillRect(0, yc - hw, gx0, 2 * hw); g.fillRect(gx1, yc - hw, 400 - gx1, 2 * hw);
     g.fillStyle = "#c9d2e6"; for (let x = gx0; x < gx1; x += 8) g.fillRect(x, yc - hw - 6, 5, 2 * hw + 12);
-    label(g, "subwavelength grating", (gx0 + gx1) / 2, yc - hw - 14, 13, "#4b5871", "center", 500);
-    label(g, "in", 10, yc + hw + 20, 13, "#4b5871", "left", 500);
-    label(g, "out", 390, yc + hw + 20, 13, "#4b5871", "right", 500);
+    label(g, "grating", (gx0 + gx1) / 2, yc - hw - 13, 16, "#4b5871", "center", 600);
+    label(g, "in", 10, yc + hw + 24, 16, "#4b5871", "left", 600);
+    label(g, "out", 390, yc + hw + 24, 16, "#4b5871", "right", 600);
     const te1 = k >= 4.5, tt = te1 ? k - 4.5 : k, ph = t * 9;
     function packet(xc, amp, dir, mode) {
       if (amp < 0.01) return;
@@ -1147,30 +1148,29 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     }
     const v = 130; // px per second
     if (!te1) {
-      const turn = (gx0 + 40 + 50) / v; // time to reach reflection point
+      const turn = (gx0 + 40 + 50) / v;
       if (tt < turn) packet(-50 + tt * v, 1, 1, 0);
       else { const d = (tt - turn) * v; packet(gx0 + 40 - d, 0.9, -1, 0); packet(gx0 + 40 + d, 0.1, 1, 0); }
-      label(g, "TE₀ (fundamental mode)", 12, 30, 15.5, "#0f1b2d");
-      label(g, tt > turn ? "reflected by the grating → blocked" : "travels toward the grating", 12, 52, 14, tt > turn ? "#b45309" : "#4b5871", "left", 500);
+      label(g, "TE₀ mode", 12, 30, 19, "#0f1b2d", "left", 700);
+      label(g, tt > turn ? "reflected → blocked" : "enters the filter", 12, 56, 17, tt > turn ? "#b45309" : "#4b5871", "left", 600);
     } else {
       packet(-50 + tt * v, 1, 1, 1);
-      label(g, "TE₁ (first higher-order mode)", 12, 30, 15.5, "#0f1b2d");
-      label(g, tt * v > gx1 + 50 ? "passes through → transmitted" : "travels toward the grating", 12, 52, 14, tt * v > gx1 + 50 ? "#15803d" : "#4b5871", "left", 500);
+      label(g, "TE₁ mode", 12, 30, 19, "#0f1b2d", "left", 700);
+      label(g, tt * v > gx1 + 50 ? "passes → transmitted" : "enters the filter", 12, 56, 17, tt * v > gx1 + 50 ? "#15803d" : "#4b5871", "left", 600);
     }
   }
 
   /* --- THz sensor: resonance shift, then KNN vs full simulation --- */
   function thz(g, t) {
     const T = 10, k = t % T;
-    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 250);
+    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 220);
     // spectrum axes (right)
-    const ax = 196, ay = 196, aw = 190, ah = 120;
-    g.strokeStyle = "#8a94a8"; g.lineWidth = 1;
+    const ax = 196, ay = 184, aw = 192, ah = 112;
+    g.strokeStyle = "#8a94a8"; g.lineWidth = 1.2;
     g.beginPath(); g.moveTo(ax, ay - ah - 6); g.lineTo(ax, ay); g.lineTo(ax + aw, ay); g.stroke();
-    label(g, "Frequency →", ax + aw, ay + 17, 12.5, "#4b5871", "right", 500);
-    label(g, "Absorption", ax + 4, ay - ah - 10, 12.5, "#4b5871", "left", 500);
+    label(g, "frequency →", ax + aw, ay + 22, 15, "#4b5871", "right", 600);
     function curve(f0, color, dash, upto) {
-      g.strokeStyle = color; g.lineWidth = 2; g.setLineDash(dash || []);
+      g.strokeStyle = color; g.lineWidth = 2.6; g.setLineDash(dash || []);
       g.beginPath();
       const end = upto == null ? 1 : upto;
       for (let i = 0; i <= aw * end; i += 1) {
@@ -1180,41 +1180,37 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
       }
       g.stroke(); g.setLineDash([]);
     }
-    const f0 = ax + 128, f1 = ax + 92;
+    const f0 = ax + 130, f1 = ax + 88;
     if (k < 5) {
-      label(g, "1 · A cell on the sensor shifts the resonance", 12, 30, 15, "#0f1b2d");
-      // unit cell
-      const cx = 92, cy = 136, s = 104;
+      label(g, "1 · A cell shifts the peak", 12, 30, 19, "#0f1b2d", "left", 700);
+      const cx = 90, cy = 132, s = 92;
       g.fillStyle = "#e3e8f2"; g.fillRect(cx - s / 2, cy - s / 2, s, s);
-      g.strokeStyle = "#c59b27"; g.lineWidth = 9; g.strokeRect(cx - 32, cy - 32, 64, 64);
-      label(g, "sensor unit cell", cx, cy + s / 2 + 18, 12.5, "#4b5871", "center", 500);
-      const land = ease((k - 0.5) / 1.0), cyc = 66 + land * (cy - 66);
-      if (k > 0.4) { g.fillStyle = "rgba(219,39,119,.55)"; g.beginPath(); g.arc(cx, cyc, 17, 0, 7); g.fill(); g.fillStyle = "rgba(157,23,77,.8)"; g.beginPath(); g.arc(cx + 3, cyc - 2, 6, 0, 7); g.fill(); }
+      g.strokeStyle = "#c59b27"; g.lineWidth = 9; g.strokeRect(cx - 28, cy - 28, 56, 56);
+      const land = ease((k - 0.5) / 1.0), cyc = 62 + land * (cy - 62);
+      if (k > 0.4) { g.fillStyle = "rgba(219,39,119,.55)"; g.beginPath(); g.arc(cx, cyc, 16, 0, 7); g.fill(); g.fillStyle = "rgba(157,23,77,.8)"; g.beginPath(); g.arc(cx + 3, cyc - 2, 6, 0, 7); g.fill(); }
+      label(g, "sensor + cell", cx, cy + s / 2 + 20, 15, "#4b5871", "center", 600);
       const sh = ease((k - 1.6) / 1.0), fc = f0 + (f1 - f0) * sh;
       if (sh > 0) curve(f0, "#aab3c5", [4, 4]);
       curve(fc, "#3a52bd");
       if (sh > 0.6) {
-        g.strokeStyle = "#b45309"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(f0, ay - ah - 2); g.lineTo(f1 + 4, ay - ah - 2); g.stroke();
-        g.beginPath(); g.moveTo(f1 + 4, ay - ah - 6); g.lineTo(f1, ay - ah - 2); g.lineTo(f1 + 4, ay - ah + 2); g.fill();
-        label(g, "shift", (f0 + f1) / 2, ay - ah - 8, 12.5, "#b45309", "center");
+        g.strokeStyle = "#b45309"; g.fillStyle = "#b45309"; g.lineWidth = 2; g.beginPath(); g.moveTo(f0, ay - ah - 2); g.lineTo(f1 + 5, ay - ah - 2); g.stroke();
+        g.beginPath(); g.moveTo(f1 + 6, ay - ah - 7); g.lineTo(f1, ay - ah - 2); g.lineTo(f1 + 6, ay - ah + 3); g.fill();
+        label(g, "shift", (f0 + f1) / 2, ay - ah - 9, 15, "#b45309", "center", 700);
       }
-      if (k > 3) { g.globalAlpha = ease((k - 3) / 0.6); label(g, "Each of the 6 cell types shifts it differently", 12, 50, 13.5, "#4b5871", "left", 500); g.globalAlpha = 1; }
     } else {
       const q = k - 5;
-      label(g, "2 · KNN predicts the response without a full run", 12, 30, 15, "#0f1b2d");
+      label(g, "2 · KNN predicts it instantly", 12, 30, 19, "#0f1b2d", "left", 700);
       const sim = clamp(q / 4.2, 0, 1), knn = ease(q / 0.35);
-      function bar(y, name, frac, color, note) {
-        label(g, name, 12, y - 7, 13.5, "#0f1b2d");
-        g.fillStyle = "#e3e8f2"; g.fillRect(12, y, 160, 9);
-        g.fillStyle = color; g.fillRect(12, y, 160 * frac, 9);
-        label(g, note, 12, y + 26, 12.5, "#4b5871", "left", 500);
+      function bar(y, name, frac, color) {
+        label(g, name, 12, y - 8, 16, "#0f1b2d", "left", 600);
+        g.fillStyle = "#e3e8f2"; g.fillRect(12, y, 160, 12);
+        g.fillStyle = color; g.fillRect(12, y, 160 * frac, 12);
       }
-      bar(92, "Full simulation", sim, "#8a94a8", sim < 1 ? "running…" : "done");
-      bar(160, "KNN model", knn, "#3a52bd", knn >= 1 ? "predicted" : "");
-      if (knn > 0.5) curve(f0, "#3a52bd", [5, 4]);
+      bar(92, "Full simulation", sim, "#8a94a8");
+      bar(150, "KNN model", knn, "#3a52bd");
+      label(g, sim < 1 ? "simulation still running…" : "same curve, far faster", 12, 196, 15, sim < 1 ? "#4b5871" : "#15803d", "left", 600);
+      if (knn > 0.5) curve(f0, "#3a52bd", [6, 4]);
       if (sim > 0) curve(f0, "#0f1b2d", null, sim);
-      g.fillStyle = "#3a52bd"; g.fillRect(12, 214, 14, 2); label(g, "KNN (dashed)", 30, 218, 12, "#4b5871", "left", 500);
-      g.fillStyle = "#0f1b2d"; g.fillRect(112, 214, 14, 2); label(g, "simulation", 130, 218, 12, "#4b5871", "left", 500);
     }
   }
 
@@ -1227,7 +1223,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     function size() {
       const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-      g.setTransform(cv.width / 400, 0, 0, cv.height / 250, 0, 0);
+      g.setTransform(cv.width / 400, 0, 0, cv.height / 220, 0, 0);
       fn(g, t);
     }
     function frame(now) {
