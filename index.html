@@ -61,7 +61,7 @@ header .stripe { height:3px; background:var(--stripe); }
 .brand { font-weight:700; font-size:19px; color:var(--ink); text-decoration:none; margin-right:auto; }
 nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
 nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:nowrap; }
-nav a:hover { color:var(--ink); }
+
 
 /* ---------- Hero ---------- */
 .hero { padding:64px 0; }
@@ -156,7 +156,7 @@ nav a:hover { color:var(--ink); }
 .impact .mini { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:18px; }
 .impact .mini div { background:var(--tint); border-radius:8px; padding:8px; text-align:center; }
 .impact .mini b { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
-.impact .mini span { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.impact .mini span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
 .impact .sub { font-size:13px; font-weight:700; margin-bottom:8px; }
 .impact .sub span { font-weight:400; color:var(--muted); }
 .bars { list-style:none; margin:0 0 16px; padding:0; display:grid; gap:7px; }
@@ -191,7 +191,7 @@ nav a:hover { color:var(--ink); }
 .tl > li.hs { grid-template-columns:170px minmax(0,1fr) 290px; }
 .sup { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px; align-self:start; }
 .sup img { width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:center 20%; flex:none; border:2px solid var(--accent-soft); }
-.sup .slab { display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+.sup .slab { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
 .sup b { display:block; font-size:15px; color:var(--ink); line-height:1.3; }
 .sup .srole { display:block; font-size:12.5px; color:var(--muted); line-height:1.4; margin:2px 0 8px; }
 .tl .sup ul.icons { padding:0; gap:6px; }
@@ -278,10 +278,14 @@ footer .icons svg { width:20px; height:20px; }
   .gallery { grid-template-columns:repeat(2,1fr); }
 }
 @media (max-width: 720px) {
-  .bar { height:auto; flex-wrap:wrap; gap:8px 16px; padding:12px 24px; }
-  nav { order:3; width:100%; }
-  nav ul { flex-wrap:wrap; gap:4px 18px; }
-  nav a { font-size:15px; display:inline-block; padding:6px 0; }
+  .bar { height:auto; flex-wrap:wrap; gap:0 16px; padding:8px 16px 0; }
+  .brand { font-size:18px; }
+  .bar > .btn, .bar > a.btn { padding:6px 14px; min-height:34px; }
+  nav { order:3; width:calc(100% + 32px); margin:0 -16px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  nav::-webkit-scrollbar { display:none; }
+  nav ul { flex-wrap:nowrap; gap:20px; padding:0 16px; }
+  nav a { font-size:15px; display:inline-block; padding:10px 0 11px; }
+  nav a::after { bottom:4px; }
   .news li { grid-template-columns:1fr; gap:2px; }
   .hero { padding:36px 0 48px; }
   .hero .wrap { grid-template-columns:1fr; gap:28px; }
@@ -301,7 +305,7 @@ footer .icons svg { width:20px; height:20px; }
 .tools li { position:relative; display:flex; align-items:center; gap:8px; padding:6px 12px 6px 6px !important; border:1px solid var(--line) !important; border-radius:999px; background:#fff;
   font-size:14px; font-weight:600; color:var(--ink); cursor:default; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .tools li + li { border-left:1px solid var(--line); }
-.tools .tmark { display:grid; place-items:center; min-width:26px; height:26px; padding:0 5px; border-radius:7px; font-size:11px; font-weight:800; letter-spacing:.02em; }
+.tools .tmark { display:grid; place-items:center; min-width:26px; height:26px; padding:0 5px; border-radius:7px; font-size:12px; font-weight:800; letter-spacing:.02em; }
 .tools li:hover, .tools li:focus-visible { transform:translateY(-2px); border-color:var(--accent) !important; box-shadow:0 6px 16px rgba(30,64,175,.15); outline:none; }
 .tools li::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); white-space:nowrap; z-index:5;
   background:var(--ink); color:#fff; font-size:12px; font-weight:500; padding:5px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
@@ -311,9 +315,9 @@ footer .icons svg { width:20px; height:20px; }
 nav a { position:relative; transition:color .2s ease, transform .2s ease; }
 nav a::after { content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; border-radius:2px; background:var(--accent);
   transform:scaleX(0); transform-origin:center; transition:transform .25s ease; }
-nav a:hover, nav a:focus-visible, nav a.active { color:var(--accent); }
-nav a:hover { transform:translateY(-1px); }
-nav a:hover::after, nav a:focus-visible::after, nav a.active::after { transform:scaleX(1); }
+nav a:focus-visible, nav a.active { color:var(--accent); }
+@media (hover: hover) { nav a:hover { color:var(--accent); transform:translateY(-1px); } nav a:hover::after { transform:scaleX(1); } }
+nav a:focus-visible::after, nav a.active::after { transform:scaleX(1); }
 main section h2 { display:inline-block; position:relative; transition:color .2s ease; }
 main section h2::after { content:""; display:block; height:3px; width:0; margin-top:6px; border-radius:2px; background:var(--accent); transition:width .3s ease; }
 main section h2:hover { color:var(--accent); }
@@ -331,7 +335,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .rlayout .pm { width:56%; margin:8px auto 0; }
 .rlayout .pm-bar { padding:5px 8px; gap:8px; }
 .rlayout .pm-btn { padding:4px 10px; font-size:12px; }
-.rlayout .pm-note { font-size:11.5px; }
+.rlayout .pm-note { font-size:12px; }
 @media (max-width: 720px) { .pm-fig { width:80%; } .rlayout .pm { width:88%; } }
 .pm-fig svg { width:100%; height:100%; display:block; font-family:inherit; }
 .pm-bar { display:flex; align-items:center; gap:10px; padding:7px 10px; border-top:1px solid var(--line); background:#fff; }
@@ -340,7 +344,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
   background:var(--ink); color:#fff; font:600 12.5px/1.2 inherit; font-family:inherit; cursor:pointer; transition:background .2s, transform .2s; }
 .pm-btn:hover { background:var(--accent); transform:translateY(-1px); }
 .pm-btn:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
-.pm-ic { font-size:10px; }
+.pm-ic { font-size:12px; line-height:1; }
 .rlayout > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media (max-width: 720px) { .rlayout > .grid { grid-template-columns:1fr; } }
 .pubs .kr { font-size:14.5px; color:var(--ink); margin:4px 0 2px; padding-left:10px; border-left:3px solid var(--accent-soft); line-height:1.5; }
@@ -350,7 +354,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .tools li { padding-left:9px !important; }
 /* ---------- Beyond simulation: full-view rows ---------- */
 .gsub { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:26px 0 12px; }
-.cbadge { background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; letter-spacing:.05em; }
+.cbadge { background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:12px; letter-spacing:.05em; }
 .jrow { display:flex; gap:14px; align-items:stretch; }
 .jrow figure { flex:var(--r) 1 0; min-width:0; margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
   transition:box-shadow .2s, transform .2s; }
@@ -368,6 +372,19 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pm-pair .pm-fig { flex:1 1 0; width:auto; margin:0; min-width:0; }
 .pm-pair .pm { flex:1.15 1 0; width:auto !important; margin:0 !important; min-width:0; }
 @media (max-width: 560px) { .pm-pair { flex-direction:column; } .pm-pair .pm-fig { width:86%; flex:none; } .pm-pair .pm { width:100% !important; flex:none; } }
+/* ---------- Pause buttons on the Research-interest animations ---------- */
+.media .pp { position:absolute; right:8px; bottom:8px; z-index:2; width:32px; height:32px; padding:0; border:1px solid rgba(255,255,255,.35); border-radius:50%;
+  background:rgba(11,18,36,.72); cursor:pointer; display:grid; place-items:center; transition:background .2s, transform .2s; }
+.media .pp::before { content:""; width:10px; height:12px; border-left:3.5px solid #fff; border-right:3.5px solid #fff; box-sizing:border-box; }
+.media .pp.paused::before { width:0; height:0; border-style:solid; border-width:7px 0 7px 11px; border-color:transparent transparent transparent #fff; margin-left:3px; }
+.media .pp:hover { background:var(--accent); transform:scale(1.06); }
+.media .pp:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
+@media (hover: none) { .peek { right:48px; } }
+/* ---------- Comfortable tap targets for small links ---------- */
+.more { display:inline-block; padding:6px 0; min-height:24px; }
+.plinks a { display:inline-block; padding:4px 0; min-height:24px; }
+.pm-btn { min-height:28px; }
+picture { display:contents; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Raihan","url":"https://mdraihanr.github.io/",
@@ -433,8 +450,8 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
         </ul>
       </div>
       <div class="photo">
-        <img src="img/portrait.jpg"
-             alt="Portrait of Md Raihan" width="480" height="480">
+        <picture><source type="image/webp" srcset="img/portrait.webp 480w, img/portrait-600.webp 600w" sizes="(max-width: 720px) 170px, 340px"><img src="img/portrait.jpg" srcset="img/portrait.jpg 480w, img/portrait-600.jpg 600w" sizes="(max-width: 720px) 170px, 340px"
+             alt="Portrait of Md Raihan" width="480" height="480" fetchpriority="high"></picture>
       </div>
     </div>
   </section>
@@ -630,7 +647,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <p class="where">Universiti Kebangsaan Malaysia (UKM), remote</p>
           <ul><li>Star-symmetric and concentric-patch absorbers, published 2025–2026</li><li>THz biosensor with a KNN surrogate model (in preparation)</li></ul></div>
           <aside class="sup" aria-label="Supervisor">
-            <img src="img/sup-soliman.jpg" alt="Md Mohiuddin Soliman" width="64" height="64" loading="lazy">
+            <picture><source type="image/webp" srcset="img/sup-soliman.webp"><img src="img/sup-soliman.jpg" alt="Md Mohiuddin Soliman" width="64" height="64" loading="lazy"></picture>
             <div><span class="slab">Supervisor</span><b>Md Mohiuddin Soliman</b><span class="srole">PhD Scholar, Universiti Kebangsaan Malaysia</span>
             <ul class="icons sm"><li><a href="mailto:p108446@siswa.ukm.edu.my" data-tip="Email Md Mohiuddin Soliman" aria-label="Email Md Mohiuddin Soliman"><svg><use href="#i-mail"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=mK0w0rIAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li><li><a href="https://www.researchgate.net/profile/Md-Mohiuddin-Soliman" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li></ul></div>
           </aside></li>
@@ -639,7 +656,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <p class="where">Dept. of EEE, IIUC</p>
           <ul><li>Ran nine lab experiments, prepared lecture material and assessed students</li></ul></div>
           <aside class="sup" aria-label="Supervisor">
-            <img src="img/sup-arafat.jpg" alt="Dr. Yasir Arafat" width="64" height="64" loading="lazy">
+            <picture><source type="image/webp" srcset="img/sup-arafat.webp"><img src="img/sup-arafat.jpg" alt="Dr. Yasir Arafat" width="64" height="64" loading="lazy"></picture>
             <div><span class="slab">Supervisor</span><b>Dr. Yasir Arafat</b><span class="srole">Associate Professor, Dept. of EEE, IIUC</span>
             <ul class="icons sm"><li><a href="mailto:ya_eee@iiuc.ac.bd" data-tip="Email Dr. Yasir Arafat" aria-label="Email Dr. Yasir Arafat"><svg><use href="#i-mail"/></svg></a></li><li><a href="https://www.iiuc.ac.bd/web/fse/eee/faculty-and-staff/teacher/2201" target="_blank" rel="noopener" data-tip="Faculty profile" aria-label="Dr. Yasir Arafat: faculty profile"><svg><use href="#i-uni"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=g--22B4AAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li><li><a href="https://www.researchgate.net/profile/Yasir-Arafat" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li></ul></div>
           </aside></li>
@@ -648,7 +665,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <p class="where">Dept. of Physics, Noakhali Science &amp; Technology University (NSTU)</p>
           <ul><li>W–SiO₂ wideband absorber (2025) and Au–SiO₂ infrared resonator (Springer, 2024)</li><li>Explained absorption mechanisms (LSPR, PSPR, cavity resonance) from near-field maps</li></ul></div>
           <aside class="sup" aria-label="Supervisor">
-            <img src="img/sup-hannan.jpg" alt="Dr. Saif Hannan" width="64" height="64" loading="lazy">
+            <picture><source type="image/webp" srcset="img/sup-hannan.webp"><img src="img/sup-hannan.jpg" alt="Dr. Saif Hannan" width="64" height="64" loading="lazy"></picture>
             <div><span class="slab">Supervisor</span><b>Dr. Saif Hannan</b><span class="srole">Associate Professor, Dept. of Physics, NSTU</span>
             <ul class="icons sm"><li><a href="mailto:saifhannan.phy@nstu.edu.bd" data-tip="Email Dr. Saif Hannan" aria-label="Email Dr. Saif Hannan"><svg><use href="#i-mail"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=LJ1QMyYAAAAJ&amp;hl=en" target="_blank" rel="noopener" data-tip="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a></li><li><a href="https://www.researchgate.net/profile/Saif-Hannan" target="_blank" rel="noopener" data-tip="ResearchGate" aria-label="ResearchGate"><svg><use href="#i-rg"/></svg></a></li></ul></div>
           </aside></li>
@@ -688,25 +705,25 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
       <h3 class="gsub"><span class="cbadge">Research</span>Certificates</h3>
       <div class="jrow certs">
         <figure style="--r:1.411"><a href="img/conference-certificate-full.jpg" target="_blank" rel="noopener">
-          <img src="img/conference-certificate.jpg" width="900" height="638" alt="Certificate for presenting a paper at the 3rd International Conference of Emerging Technology (INCET 2022)" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/conference-certificate.webp"><img src="img/conference-certificate.jpg" width="900" height="638" alt="Certificate for presenting a paper at the 3rd International Conference of Emerging Technology (INCET 2022)" loading="lazy"></picture></a>
           <figcaption><b>Paper presented at IEEE INCET 2022</b>Jain College of Engineering and IEEE Bangalore Section, India · May 2022</figcaption></figure>
         <figure style="--r:1.393"><a href="img/research-writing-certificate-full.jpg" target="_blank" rel="noopener">
-          <img src="img/research-writing-certificate.jpg" width="900" height="646" alt="Certificate of achievement for the workshop on writing a research article for a journal, ETE Research Society" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/research-writing-certificate.webp"><img src="img/research-writing-certificate.jpg" width="900" height="646" alt="Certificate of achievement for the workshop on writing a research article for a journal, ETE Research Society" loading="lazy"></picture></a>
           <figcaption><b>Workshop: writing a journal research article</b>ETE Research Society · instructor Dr. Saif Hannan</figcaption></figure>
         <figure style="--r:1.415"><a href="img/comsol-certificate-full.jpg" target="_blank" rel="noopener">
-          <img src="img/comsol-certificate.jpg" width="900" height="636" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/comsol-certificate.webp"><img src="img/comsol-certificate.jpg" width="900" height="636" alt="Certificate of appreciation for the COMSOL Multiphysics workshop" loading="lazy"></picture></a>
           <figcaption><b>COMSOL Multiphysics workshop</b>Certificate of appreciation · 2024</figcaption></figure>
       </div>
       <h3 class="gsub">Training and events</h3>
       <div class="jrow">
         <figure style="--r:1.779"><a href="img/hands-on-full.jpg" target="_blank" rel="noopener">
-          <img src="img/hands-on.jpg" width="900" height="506" alt="Hands-on session at a workshop floor" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/hands-on.webp"><img src="img/hands-on.jpg" width="900" height="506" alt="Hands-on session at a workshop floor" loading="lazy"></picture></a>
           <figcaption><b>Hands-on industrial training</b></figcaption></figure>
         <figure style="--r:1.331"><a href="img/substation-full.jpg" target="_blank" rel="noopener">
-          <img src="img/substation.jpg" width="900" height="676" alt="Group visit to an electrical power substation" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/substation.webp"><img src="img/substation.jpg" width="900" height="676" alt="Group visit to an electrical power substation" loading="lazy"></picture></a>
           <figcaption><b>Power substation visit</b></figcaption></figure>
         <figure style="--r:1.485"><a href="img/award-full.jpg" target="_blank" rel="noopener">
-          <img src="img/award.jpg" width="900" height="606" alt="Receiving a crest at an award ceremony" loading="lazy"></a>
+          <picture><source type="image/webp" srcset="img/award.webp"><img src="img/award.jpg" width="900" height="606" alt="Receiving a crest at an award ceremony" loading="lazy"></picture></a>
           <figcaption><b>Award ceremony</b></figcaption></figure>
       </div>
     </div>
@@ -1107,7 +1124,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
   const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
   if (!secs.length || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); map.get(e.target.id)?.classList.add("active"); }
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); const a = map.get(e.target.id); if (!a) return; a.classList.add("active");
+      const nav = a.closest("nav"); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" }); }
   }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach(s => io.observe(s));
 })();
