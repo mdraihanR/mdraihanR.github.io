@@ -336,14 +336,11 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pm-btn:hover { background:var(--accent); transform:translateY(-1px); }
 .pm-btn:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
 .pm-ic { font-size:10px; }
-.rlayout > .grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
-.rlayout > .grid > .proj { grid-column:span 2; }
-.rlayout > .grid > #p-swg, .rlayout > .grid > #p-thz { grid-row:span 2; }
-.rlayout > .grid > .proj:nth-child(5), .rlayout > .grid > .proj:nth-child(6) { grid-column:span 3; }
-@media (max-width: 1024px) { .rlayout > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .rlayout > .grid > .proj, .rlayout > .grid > .proj:nth-child(5), .rlayout > .grid > .proj:nth-child(6) { grid-column:span 1; }
-  .rlayout > .grid > #p-swg, .rlayout > .grid > #p-thz { grid-row:auto; } }
+.rlayout > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media (max-width: 720px) { .rlayout > .grid { grid-template-columns:1fr; } }
+.pubs .kr { font-size:14.5px; color:var(--ink); margin:4px 0 2px; padding-left:10px; border-left:3px solid var(--accent-soft); line-height:1.5; }
+.pubs .kr b { color:var(--accent); font-weight:600; }
+.pubs li:target { background:var(--accent-soft); border-radius:8px; transition:background 1.5s; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Raihan","url":"https://mdraihanr.github.io/",
@@ -445,7 +442,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <div class="tbody">
             <h3>Metamaterial absorbers</h3>
             <p>Thin nanostructured layers that absorb almost all sunlight, for solar harvesting and solar thermophotovoltaics (STPV).</p>
-            <a class="more" href="#p-wsio2">See the published work →</a>
+            <a class="more" href="#pub-wsio2">See the published work →</a>
           </div>
         </article>
         <article class="topic" data-scene="plasmon">
@@ -455,7 +452,7 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <div class="tbody">
             <h3>Plasmonics</h3>
             <p>How metal nanostructures trap light through localized surface plasmon resonance (LSPR) and cavity modes, read from near-field maps.</p>
-            <a class="more" href="#p-star">See the published work →</a>
+            <a class="more" href="#pub-star">See the published work →</a>
           </div>
         </article>
         <article class="topic" data-scene="swg">
@@ -487,8 +484,8 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
   <section id="research">
     <div class="wrap">
       <p class="kicker">Research</p>
-      <h2>Projects and key results</h2>
-      <p class="lead">Two projects in progress, and the four first-author papers behind them.</p>
+      <h2>Current research</h2>
+      <p class="lead">Two projects in progress. Finished work, with the key result of each paper, is under <a href="#publications">Publications</a>.</p>
       <div class="rlayout">
         <div class="grid">
           <article class="card proj" id="p-swg">
@@ -529,34 +526,6 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
             <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
             <div class="cfoot"><span class="status">Manuscript in preparation</span></div>
           </article>
-          <article class="card proj" id="p-wsio2" data-title="Wideband absorption with polarization and angular insensitive metamaterial for optical applications">
-            <span class="venue">J. Sci.: Adv. Mater. Devices · 2025</span>
-            <h3><a class="cardlink" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">W–SiO₂ "shield" wideband absorber</a></h3>
-            <p>Absorbs light equally for any polarization and over wide angles; modelled in CST Studio Suite.</p>
-            <div class="nums"><div><b>96.27%</b><span>avg. absorption</span></div><div><b>360–1200</b><span>nm</span></div><div><b>99.996%</b><span>peak</span></div></div>
-            <div class="cfoot"><a class="btn sm" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Read the paper</a></div>
-          </article>
-          <article class="card proj" data-title="Octagonal flower-shaped wideband polarization insensitive metamaterial absorber">
-            <span class="venue">Applied Physics A · 2024 · B.Sc. thesis</span>
-            <h3><a class="cardlink" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped solar absorber</a></h3>
-            <p>Wideband, polarization-insensitive absorber designed and simulated in CST.</p>
-            <div class="nums"><div><b>97.8%</b><span>avg. absorption</span></div><div><b>380–700</b><span>nm</span></div></div>
-            <div class="cfoot"><a class="btn sm" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Read the paper</a></div>
-          </article>
-          <article class="card proj" id="p-star" data-title="Nanostructured star symmetric metasurface absorber for solar and optical applications">
-            <span class="venue">Photonics and Nanostructures · 2025</span>
-            <h3><a class="cardlink" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Ni–SiO₂ star-symmetric metasurface</a></h3>
-            <p>UV to near-IR absorption, validated with interference theory and an ADS circuit model.</p>
-            <div class="nums"><div><b>97%</b><span>avg. absorption</span></div><div><b>360–3750</b><span>nm</span></div><div><b>1573 K</b><span>&gt;95% up to</span></div></div>
-            <div class="cfoot"><a class="btn sm" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Read the paper</a></div>
-          </article>
-          <article class="card proj" data-title="Concentric square and circular patch metamaterial absorber for solar absorber">
-            <span class="venue">Micro and Nanostructures · 2026</span>
-            <h3><a class="cardlink" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric-patch W absorber for STPV</a></h3>
-            <p>Three-layer absorber, tested inside a full solar thermophotovoltaic (STPV) system model.</p>
-            <div class="nums"><div><b>97.15%</b><span>avg. absorption</span></div><div><b>70°</b><span>angle-stable</span></div><div><b>573–2073</b><span>K modelled</span></div></div>
-            <div class="cfoot"><a class="btn sm" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Read the paper</a></div>
-          </article>
         </div>
       </div>
     </div>
@@ -583,21 +552,25 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
           <div class="m">Ahmed, H. S. E., Shikder, F. B., Uddin, M. J., <b>Raihan, M.</b></div>
           <div class="m"><i>Journal of Engineering and Applied Science</i>, 73(1), 214 (2026)</div>
           <div class="plinks"><a href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">DOI: 10.1186/s44147-026-01066-8</a><span class="oa">Open access · free to read (CC BY 4.0)</span></div></div></li>
-        <li data-doi="10.1016/j.micrna.2025.208476"><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
+        <li id="pub-concentric" data-doi="10.1016/j.micrna.2025.208476"><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
           <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Islam, M. T., Zim, S. I., Alawad, M. A., Alkhrijah, Y., Alenezi, A. M.</div>
           <div class="m"><i>Micro and Nanostructures</i>, 210, 208476 (2026)</div>
+          <div class="kr"><b>Key result:</b> 97.15% average absorption, stable up to 70° incidence; tested inside a full solar thermophotovoltaic (STPV) system model from 573 to 2073 K.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">DOI: 10.1016/j.micrna.2025.208476</a></div></div></li>
-        <li data-doi="10.1016/j.photonics.2025.101454"><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
+        <li id="pub-star" data-doi="10.1016/j.photonics.2025.101454"><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
           <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
           <div class="m"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
+          <div class="kr"><b>Key result:</b> 97% average absorption from 360 to 3750 nm, staying above 95% up to 1573 K; checked with interference theory and an ADS circuit model.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
-        <li data-doi="10.1016/j.jsamd.2025.100878"><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
+        <li id="pub-wsio2" data-doi="10.1016/j.jsamd.2025.100878"><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
           <div class="m"><b>Raihan, M.</b>, Hannan, S., Haque, M. I., Ouda, M., Alenezi, A. M., Soliman, M. S., Islam, M. T.</div>
           <div class="m"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
+          <div class="kr"><b>Key result:</b> 96.27% average absorption from 360 to 1200 nm (99.996% peak), for any polarization and over wide angles; modelled in CST Studio Suite.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">DOI: 10.1016/j.jsamd.2025.100878</a><span class="oa">Open access · free to read (CC BY-NC-ND 4.0)</span></div></div></li>
-        <li data-doi="10.1007/s00339-024-07513-8"><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
+        <li id="pub-octagonal" data-doi="10.1007/s00339-024-07513-8"><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
           <div class="m"><b>Raihan, M.</b>, Islam, S. S., Shuvo, A. R.</div>
           <div class="m"><i>Applied Physics A</i>, 130, 351 (2024)</div>
+          <div class="kr"><b>Key result:</b> 97.8% average absorption from 380 to 700 nm, independent of polarization (B.Sc. thesis).</div>
           <div class="plinks"><a href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">DOI: 10.1007/s00339-024-07513-8</a></div></div></li>
       </ol>
 
