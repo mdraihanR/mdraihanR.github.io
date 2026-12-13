@@ -321,6 +321,29 @@ main section .wrap:hover > .kicker { letter-spacing:.12em; }
 main section h3 { transition:color .2s ease, transform .2s ease; }
 main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pubsum { color:var(--muted); font-size:15.5px; margin:0 0 4px; }
+/* ---------- Ongoing-project pictures + short animations ---------- */
+.pm { margin:10px 0 0; border:1px solid var(--line); border-radius:10px; background:#f6f8fc; overflow:hidden; }
+.pm-stage { position:relative; aspect-ratio:16/10; }
+.pm-stage svg, .pm-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.pm svg { font-family:inherit; }
+.pm canvas { visibility:hidden; }
+.pm.playing canvas { visibility:visible; }
+.pm.playing svg { visibility:hidden; }
+.pm-bar { display:flex; align-items:center; gap:10px; padding:7px 10px; border-top:1px solid var(--line); background:#fff; }
+.pm-note { font-size:12px; color:var(--muted); }
+.pm-btn { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:5px 12px;
+  background:var(--ink); color:#fff; font:600 12.5px/1.2 inherit; font-family:inherit; cursor:pointer; transition:background .2s, transform .2s; }
+.pm-btn:hover { background:var(--accent); transform:translateY(-1px); }
+.pm-btn:focus-visible { outline:3px solid #7cc4ff; outline-offset:2px; }
+.pm-ic { font-size:10px; }
+.rlayout > .grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.rlayout > .grid > .proj { grid-column:span 2; }
+.rlayout > .grid > #p-swg, .rlayout > .grid > #p-thz { grid-row:span 2; }
+.rlayout > .grid > .proj:nth-child(5), .rlayout > .grid > .proj:nth-child(6) { grid-column:span 3; }
+@media (max-width: 1024px) { .rlayout > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rlayout > .grid > .proj, .rlayout > .grid > .proj:nth-child(5), .rlayout > .grid > .proj:nth-child(6) { grid-column:span 1; }
+  .rlayout > .grid > #p-swg, .rlayout > .grid > #p-thz { grid-row:auto; } }
+@media (max-width: 720px) { .rlayout > .grid { grid-template-columns:1fr; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Raihan","url":"https://mdraihanr.github.io/",
@@ -473,6 +496,18 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
             <h3>Multi-band SWG higher-order-mode pass filter</h3>
             <p class="authors">Collaborative project · Role: device design and Lumerical FDTD simulation</p>
             <p>Blocks the fundamental mode (TE₀) and passes the first higher-order mode (TE₁) on a silicon chip, using contra-directional Bloch coupling.</p>
+          <figure class="pm" data-anim="swg">
+            <div class="pm-stage"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the filter works across the E, S, C, L and U telecom bands, 1360 to 1675 nm; the O band below 1360 nm is outside its range.">
+              <defs><linearGradient id="swgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6fd0"/><stop offset="1" stop-color="#3a52bd"/></linearGradient></defs>
+              <path d="M111.9 54v-8H370.0v8" fill="none" stroke="#3a52bd" stroke-width="1.6"/>
+              <text x="241.0" y="34" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">1360 to 1675 nm · TE₁ passes</text>
+              <rect x="31.5" y="72" width="78.9" height="78" rx="6" fill="#e3e7ef"/><text x="71.0" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#4b5871">O</text><rect x="113.4" y="72" width="78.9" height="78" rx="6" fill="url(#swgBlue)"/><text x="152.9" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">E</text><rect x="195.4" y="72" width="54.3" height="78" rx="6" fill="url(#swgBlue)"/><text x="222.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">S</text><rect x="252.7" y="72" width="25.7" height="78" rx="6" fill="url(#swgBlue)"/><text x="265.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">C</text><rect x="281.4" y="72" width="46.2" height="78" rx="6" fill="url(#swgBlue)"/><text x="304.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">L</text><rect x="330.5" y="72" width="38.0" height="78" rx="6" fill="url(#swgBlue)"/><text x="349.5" y="116" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">U</text>
+              <line x1="22" y1="168" x2="378" y2="168" stroke="#8a94a8"/><line x1="30.0" y1="168" x2="30.0" y2="175" stroke="#8a94a8"/><text x="30.0" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1260</text><line x1="111.9" y1="168" x2="111.9" y2="175" stroke="#8a94a8"/><text x="111.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1360</text><line x1="193.9" y1="168" x2="193.9" y2="175" stroke="#8a94a8"/><text x="193.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1460</text><line x1="279.9" y1="168" x2="279.9" y2="175" stroke="#8a94a8"/><text x="279.9" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1565</text><line x1="370.0" y1="168" x2="370.0" y2="175" stroke="#8a94a8"/><text x="370.0" y="193" text-anchor="middle" font-size="13" fill="#4b5871">1675</text>
+              <text x="200" y="230" text-anchor="middle" font-size="13.5" fill="#4b5871">Wavelength (nm) · telecom bands</text>
+            </svg>
+            <canvas role="img" aria-label="Animation: a TE0 light pulse enters the silicon waveguide, reaches the subwavelength grating and is reflected back; then a TE1 pulse passes straight through the grating."></canvas></div>
+            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">▶</span><span class="pm-tx">Watch (9 s)</span></button><span class="pm-note">Schematic animation</span></div>
+          </figure>
             <div class="nums"><div><b>&gt;10 dB</b><span>TE₀ extinction</span></div><div><b>&lt;0.5 dB</b><span>TE₁ loss</span></div><div><b>1360–1675</b><span>nm</span></div></div>
             <div class="cfoot"><span class="status">Preliminary · not yet published</span></div>
           </article>
@@ -481,6 +516,16 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
             <h3>THz cancer-cell biosensor with KNN surrogate</h3>
             <p class="authors">Research collaboration with Universiti Kebangsaan Malaysia (UKM)</p>
             <p>A K-nearest-neighbours (KNN) model predicts the sensor response, so the geometry can be optimized without running every simulation.</p>
+          <figure class="pm" data-anim="thz">
+            <div class="pm-stage"><svg class="pm-pic" viewBox="0 0 400 250" role="img" aria-label="Diagram: the sensor geometry goes into a KNN model, which predicts absorption (99.99%), Q-factor (312) and the resonance shift for six cancer cell types.">
+              <line x1="98" y1="125" x2="136" y2="125" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 46 258 46" fill="none" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 126 258 126" fill="none" stroke="#3a52bd" stroke-width="1.6"/><path d="M224 125C244 125 238 206 258 206" fill="none" stroke="#3a52bd" stroke-width="1.6"/>
+              <rect x="6" y="98" width="92" height="54" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="52.0" y="121" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Sensor</text><text x="52.0" y="139" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">geometry</text>
+              <rect x="136" y="98" width="88" height="54" rx="8" fill="#374151" stroke="#374151"/><text x="180.0" y="121" text-anchor="middle" font-size="14.5" font-weight="600" fill="#fff">KNN</text><text x="180.0" y="139" text-anchor="middle" font-size="14.5" font-weight="600" fill="#fff">model</text>
+              <rect x="258" y="20" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="43" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Absorption</text><text x="326.0" y="61" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">99.99%</text><rect x="258" y="100" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="123" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Q-factor</text><text x="326.0" y="141" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">312</text><rect x="258" y="180" width="136" height="52" rx="8" fill="#fff" stroke="#d5dbe6"/><text x="326.0" y="203" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f1b2d">Resonance shift</text><text x="326.0" y="221" text-anchor="middle" font-size="13" font-weight="400" fill="#4b5871">6 cell types</text>
+            </svg>
+            <canvas role="img" aria-label="Animation: a cell lands on the terahertz sensor and the absorption peak shifts to a lower frequency; then the KNN model predicts the spectrum at once while the full simulation is still running."></canvas></div>
+            <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">▶</span><span class="pm-tx">Watch (10 s)</span></button><span class="pm-note">Schematic animation</span></div>
+          </figure>
             <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
             <div class="cfoot"><span class="status">Manuscript in preparation</span></div>
           </article>
@@ -1062,6 +1107,145 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); map.get(e.target.id)?.classList.add("active"); }
   }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach(s => io.observe(s));
+})();
+</script>
+<script>
+/* Ongoing projects: picture by default, short schematic animation on request */
+(function () {
+  const F = getComputedStyle(document.body).fontFamily;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function label(g, txt, x, y, size, color, align, weight) {
+    g.font = (weight || 600) + " " + size + "px " + F; g.fillStyle = color; g.textAlign = align || "left"; g.fillText(txt, x, y);
+  }
+
+  /* --- SWG mode filter: TE0 reflected, TE1 transmitted --- */
+  function swg(g, t) {
+    const T = 9, k = t % T;
+    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 250);
+    const yc = 140, hw = 26, gx0 = 160, gx1 = 270;
+    // waveguide + grating
+    g.fillStyle = "#dfe5f2"; g.fillRect(0, yc - hw, gx0, 2 * hw); g.fillRect(gx1, yc - hw, 400 - gx1, 2 * hw);
+    g.fillStyle = "#c9d2e6"; for (let x = gx0; x < gx1; x += 8) g.fillRect(x, yc - hw - 6, 5, 2 * hw + 12);
+    label(g, "subwavelength grating", (gx0 + gx1) / 2, yc - hw - 14, 13, "#4b5871", "center", 500);
+    label(g, "in", 10, yc + hw + 20, 13, "#4b5871", "left", 500);
+    label(g, "out", 390, yc + hw + 20, 13, "#4b5871", "right", 500);
+    const te1 = k >= 4.5, tt = te1 ? k - 4.5 : k, ph = t * 9;
+    function packet(xc, amp, dir, mode) {
+      if (amp < 0.01) return;
+      for (let x = Math.max(0, xc - 64); x < Math.min(400, xc + 64); x += 2) {
+        const inG = x >= gx0 && x < gx1;
+        if (inG && ((x - gx0) % 8) >= 5) continue;
+        const env = Math.exp(-(((x - xc) / 30) ** 2)) * amp, car = Math.cos(0.32 * x * dir - ph * dir);
+        for (let y = -hw + 1; y < hw; y += 2) {
+          const prof = mode ? Math.sin(Math.PI * y / hw) : Math.cos(Math.PI * y / (2 * hw));
+          const v = env * car * prof;
+          if (Math.abs(v) < 0.04) continue;
+          g.fillStyle = v > 0 ? "rgba(220,38,38," + Math.min(1, Math.abs(v)) + ")" : "rgba(37,99,235," + Math.min(1, Math.abs(v)) + ")";
+          g.fillRect(x, yc + y, 2, 2);
+        }
+      }
+    }
+    const v = 130; // px per second
+    if (!te1) {
+      const turn = (gx0 + 40 + 50) / v; // time to reach reflection point
+      if (tt < turn) packet(-50 + tt * v, 1, 1, 0);
+      else { const d = (tt - turn) * v; packet(gx0 + 40 - d, 0.9, -1, 0); packet(gx0 + 40 + d, 0.1, 1, 0); }
+      label(g, "TE₀ (fundamental mode)", 12, 30, 15.5, "#0f1b2d");
+      label(g, tt > turn ? "reflected by the grating → blocked" : "travels toward the grating", 12, 52, 14, tt > turn ? "#b45309" : "#4b5871", "left", 500);
+    } else {
+      packet(-50 + tt * v, 1, 1, 1);
+      label(g, "TE₁ (first higher-order mode)", 12, 30, 15.5, "#0f1b2d");
+      label(g, tt * v > gx1 + 50 ? "passes through → transmitted" : "travels toward the grating", 12, 52, 14, tt * v > gx1 + 50 ? "#15803d" : "#4b5871", "left", 500);
+    }
+  }
+
+  /* --- THz sensor: resonance shift, then KNN vs full simulation --- */
+  function thz(g, t) {
+    const T = 10, k = t % T;
+    g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 250);
+    // spectrum axes (right)
+    const ax = 196, ay = 196, aw = 190, ah = 120;
+    g.strokeStyle = "#8a94a8"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(ax, ay - ah - 6); g.lineTo(ax, ay); g.lineTo(ax + aw, ay); g.stroke();
+    label(g, "Frequency →", ax + aw, ay + 17, 12.5, "#4b5871", "right", 500);
+    label(g, "Absorption", ax + 4, ay - ah - 10, 12.5, "#4b5871", "left", 500);
+    function curve(f0, color, dash, upto) {
+      g.strokeStyle = color; g.lineWidth = 2; g.setLineDash(dash || []);
+      g.beginPath();
+      const end = upto == null ? 1 : upto;
+      for (let i = 0; i <= aw * end; i += 1) {
+        const f = ax + i, a = 1 / (1 + ((f - f0) / 7) ** 2);
+        const y = ay - 2 - a * (ah - 6);
+        i ? g.lineTo(f, y) : g.moveTo(f, y);
+      }
+      g.stroke(); g.setLineDash([]);
+    }
+    const f0 = ax + 128, f1 = ax + 92;
+    if (k < 5) {
+      label(g, "1 · A cell on the sensor shifts the resonance", 12, 30, 15, "#0f1b2d");
+      // unit cell
+      const cx = 92, cy = 136, s = 104;
+      g.fillStyle = "#e3e8f2"; g.fillRect(cx - s / 2, cy - s / 2, s, s);
+      g.strokeStyle = "#c59b27"; g.lineWidth = 9; g.strokeRect(cx - 32, cy - 32, 64, 64);
+      label(g, "sensor unit cell", cx, cy + s / 2 + 18, 12.5, "#4b5871", "center", 500);
+      const land = ease((k - 0.5) / 1.0), cyc = 66 + land * (cy - 66);
+      if (k > 0.4) { g.fillStyle = "rgba(219,39,119,.55)"; g.beginPath(); g.arc(cx, cyc, 17, 0, 7); g.fill(); g.fillStyle = "rgba(157,23,77,.8)"; g.beginPath(); g.arc(cx + 3, cyc - 2, 6, 0, 7); g.fill(); }
+      const sh = ease((k - 1.6) / 1.0), fc = f0 + (f1 - f0) * sh;
+      if (sh > 0) curve(f0, "#aab3c5", [4, 4]);
+      curve(fc, "#3a52bd");
+      if (sh > 0.6) {
+        g.strokeStyle = "#b45309"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(f0, ay - ah - 2); g.lineTo(f1 + 4, ay - ah - 2); g.stroke();
+        g.beginPath(); g.moveTo(f1 + 4, ay - ah - 6); g.lineTo(f1, ay - ah - 2); g.lineTo(f1 + 4, ay - ah + 2); g.fill();
+        label(g, "shift", (f0 + f1) / 2, ay - ah - 8, 12.5, "#b45309", "center");
+      }
+      if (k > 3) { g.globalAlpha = ease((k - 3) / 0.6); label(g, "Each of the 6 cell types shifts it differently", 12, 50, 13.5, "#4b5871", "left", 500); g.globalAlpha = 1; }
+    } else {
+      const q = k - 5;
+      label(g, "2 · KNN predicts the response without a full run", 12, 30, 15, "#0f1b2d");
+      const sim = clamp(q / 4.2, 0, 1), knn = ease(q / 0.35);
+      function bar(y, name, frac, color, note) {
+        label(g, name, 12, y - 7, 13.5, "#0f1b2d");
+        g.fillStyle = "#e3e8f2"; g.fillRect(12, y, 160, 9);
+        g.fillStyle = color; g.fillRect(12, y, 160 * frac, 9);
+        label(g, note, 12, y + 26, 12.5, "#4b5871", "left", 500);
+      }
+      bar(92, "Full simulation", sim, "#8a94a8", sim < 1 ? "running…" : "done");
+      bar(160, "KNN model", knn, "#3a52bd", knn >= 1 ? "predicted" : "");
+      if (knn > 0.5) curve(f0, "#3a52bd", [5, 4]);
+      if (sim > 0) curve(f0, "#0f1b2d", null, sim);
+      g.fillStyle = "#3a52bd"; g.fillRect(12, 214, 14, 2); label(g, "KNN (dashed)", 30, 218, 12, "#4b5871", "left", 500);
+      g.fillStyle = "#0f1b2d"; g.fillRect(112, 214, 14, 2); label(g, "simulation", 130, 218, 12, "#4b5871", "left", 500);
+    }
+  }
+
+  const draw = { swg, thz };
+  document.querySelectorAll(".pm[data-anim]").forEach(fig => {
+    const cv = fig.querySelector("canvas"), btn = fig.querySelector(".pm-btn"), g = cv.getContext("2d");
+    const fn = draw[fig.dataset.anim], secs = btn.querySelector(".pm-tx").textContent;
+    let playing = false, raf = 0, t0 = 0, visible = true;
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      g.setTransform(cv.width / 400, 0, 0, cv.height / 250, 0, 0);
+    }
+    function frame(now) {
+      if (!playing || !visible) { raf = 0; return; }
+      fn(g, (now - t0) / 1000); raf = requestAnimationFrame(frame);
+    }
+    function set(p) {
+      playing = p; fig.classList.toggle("playing", p); btn.setAttribute("aria-pressed", p);
+      btn.querySelector(".pm-ic").textContent = p ? "■" : "▶";
+      btn.querySelector(".pm-tx").textContent = p ? "Stop" : secs;
+      if (p) { size(); t0 = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }
+    }
+    btn.addEventListener("click", () => set(!playing));
+    addEventListener("resize", () => { if (playing) size(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => {
+      visible = e.isIntersecting; if (visible && playing && !raf) raf = requestAnimationFrame(frame);
+    })).observe(fig);
+  });
 })();
 </script>
 </body>
