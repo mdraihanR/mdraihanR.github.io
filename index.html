@@ -11,38 +11,45 @@
 <meta property="og:title" content="Md Raihan | Computational Nanophotonics & Metamaterials">
 <meta property="og:description" content="Metamaterial absorbers, plasmonics and silicon photonics. 5 journal articles.">
 <meta property="og:image" content="https://mdraihanr.github.io/img/portrait-600.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* ---------- Tokens: Photonics Light (see DESIGN.md) ---------- */
 :root {
-  --bg:#ffffff; --tint:#f5f7fb; --surface:#ffffff; --ink:#0f1b2d; --muted:#4b5871; --line:#e1e6ef;
-  --accent:#1e40af; --accent-ink:#ffffff; --accent-soft:#eaf0ff;
-  --stripe: linear-gradient(90deg,#1e40af,#2f6bff,#14b8d4);
+  --bg:#f8fafc; --tint:#f1f5f9; --surface:#ffffff; --ink:#1e293b; --head:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --gold:#a16207; --link:#1e408c;
+  --sans:"Inter", "Segoe UI", Arial, sans-serif; --serif:"EB Garamond", Georgia, "Times New Roman", serif;
+  --accent:#1e3a5f; --accent-ink:#ffffff; --accent-soft:#e8eef6;
+  --stripe: linear-gradient(90deg,#1e3a5f,#2563eb,#a16207);
   --radius:10px;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--sans); letter-spacing:-.025em; -webkit-font-smoothing:antialiased; }
+h1,h2 { font-family:var(--serif); color:var(--head); letter-spacing:-.01em; }
+h1 { font-weight:600; } h2 { font-weight:700; }
 h1,h2,h3 { line-height:1.2; margin:0; }
-h2 { font-size:clamp(24px,3vw,30px); margin-bottom:8px; }
+h2 { font-size:clamp(30px,3.2vw,36px); line-height:1.12; letter-spacing:-.05em; margin-bottom:8px; }
 p { margin:0; }
-a { color:var(--accent); }
+a { color:var(--link); }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
 .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
-section { padding:72px 0; }
+section { padding:56px 0; }
 section.alt { background:var(--tint); }
-.lead { color:var(--muted); font-size:17px; max-width:66ch; margin-bottom:28px; }
+.lead { color:var(--muted); font-size:clamp(18px,1.6vw,20px); line-height:1.4; max-width:66ch; margin-bottom:28px; }
 .skip { position:absolute; left:-999px; top:8px; background:var(--accent); color:#fff; padding:8px 12px; z-index:100; }
 .skip:focus { left:8px; }
-.kicker { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.kicker { font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
 
 /* ---------- Buttons & icon links ---------- */
 .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:var(--radius); font-weight:600; font-size:15px;
   text-decoration:none; border:1.5px solid var(--accent); color:var(--accent); background:#fff; transition:background .15s; }
 .btn:hover { background:var(--accent-soft); }
 .btn.primary { background:var(--accent); color:#fff; }
-.btn.primary:hover { background:#1a3796; }
+.btn.primary:hover { background:#162c48; }
 .btn svg { width:18px; height:18px; flex:none; }
 .btn.sm { padding:7px 14px; font-size:14px; }
 .icons { display:flex; gap:10px; flex-wrap:wrap; list-style:none; margin:0; padding:0; }
@@ -58,33 +65,35 @@ section.alt { background:var(--tint); }
 header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
 header .stripe { height:3px; background:var(--stripe); }
 .bar { display:flex; align-items:center; gap:24px; height:64px; }
-.brand { font-weight:700; font-size:19px; color:var(--ink); text-decoration:none; margin-right:auto; }
+.brand { font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:0; color:var(--ink); text-decoration:none; margin-right:auto; }
 nav ul { display:flex; gap:20px; list-style:none; margin:0; padding:0; }
-nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:nowrap; }
+nav a { color:var(--ink); text-decoration:none; font-size:15px; font-weight:500; letter-spacing:.01em; white-space:nowrap; }
 
 
 /* ---------- Hero ---------- */
 .hero { padding:64px 0; }
 .hero .wrap { display:grid; grid-template-columns:1.55fr 1fr; gap:56px; align-items:center; }
-.badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--ink); border:1px solid #d3defa;
+.badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--ink); border:1px solid #cfdae8;
   padding:6px 14px; border-radius:999px; font-size:14px; font-weight:600; margin-bottom:18px; }
 .badge .dot { width:8px; height:8px; border-radius:50%; background:#16a34a; }
-.hero h1 { font-size:clamp(38px,5.5vw,58px); letter-spacing:-.015em; }
-.hero .role { font-size:clamp(16px,2vw,19px); color:var(--muted); margin:10px 0 18px; }
-.hero .pitch { font-size:18px; max-width:58ch; margin-bottom:26px; }
+.hero h1 { font-size:clamp(48px,5vw,60px); line-height:1.05; letter-spacing:-.025em; }
+.hero .deg { font-size:18px; font-weight:600; color:var(--ink); margin:10px 0 0; }
+.hero .deg + .role { margin-top:4px; }
+.hero .role { font-size:18px; line-height:1.55; color:var(--muted); margin:10px 0 18px; }
+.hero .pitch { font-size:18px; line-height:1.625; max-width:62ch; margin-bottom:26px; }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:22px; }
 .photo { position:relative; isolation:isolate; justify-self:center; width:min(100%,340px); }
 .photo::before { content:""; position:absolute; inset:-6px; border-radius:50%; background:var(--stripe); z-index:-1; }
 .photo img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; display:block; border:6px solid #fff; background:var(--tint); }
 
 /* ---------- Facts ---------- */
-.facts { padding:0 0 64px; }
-.facts ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:var(--radius); }
-.facts li { padding:20px 22px; }
-.facts li + li { border-left:1px solid var(--line); }
-.facts b { display:block; font-size:24px; color:var(--accent); font-variant-numeric:tabular-nums; }
-.facts span { color:var(--muted); font-size:15px; }
-.facts b span, .facts span span { color:inherit; font-size:inherit; }
+.facts { padding:0 0 48px; }
+.facts ul.nums4 { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); text-align:center; }
+.facts ul.nums4 li { padding:16px; }
+.facts ul.nums4 li + li { border-left:1px solid var(--line); }
+.facts .n { display:block; font-family:var(--serif); font-weight:700; font-size:clamp(30px,3vw,40px); line-height:1; letter-spacing:-.01em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.facts .lab { display:block; margin-top:6px; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:.1em; color:#1f2937; }
+.facts .sub { display:block; margin-top:4px; font-size:13.5px; color:var(--muted); letter-spacing:0; }
 
 /* ---------- Cards ---------- */
 .grid { display:grid; gap:20px; }
@@ -92,7 +101,7 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 .g3 { grid-template-columns:repeat(3,1fr); }
 .g2 { grid-template-columns:repeat(2,1fr); }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
-.card h3 { font-size:18px; margin:12px 0 6px; }
+.card h3 { font-size:20px; font-weight:700; margin:12px 0 6px; }
 .card p { color:var(--muted); font-size:16px; }
 .icon { width:40px; height:40px; color:var(--accent); }
 .proj { display:flex; flex-direction:column; }
@@ -101,7 +110,7 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 .venue.ongoing { color:#b45309; }
 .proj h3 { margin-top:8px; }
 .nums { display:flex; gap:22px; margin:14px 0 18px; flex-wrap:wrap; }
-.nums b { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.nums b { display:block; font-family:var(--serif); font-weight:700; font-size:26px; color:var(--ink); font-variant-numeric:tabular-nums; }
 .nums span { font-size:13px; color:var(--muted); }
 .proj .btn { margin-top:auto; align-self:flex-start; }
 
@@ -123,7 +132,7 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 .media .cover:focus-visible { outline:3px solid #7cc4ff; outline-offset:-3px; }
 .media .cover { display:block; cursor:pointer; }
 .peek { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.96); background:rgba(255,255,255,.92); color:#0f1b2d;
-  font:600 14px "Segoe UI", Arial, sans-serif; padding:7px 14px; border-radius:999px; opacity:0; transition:opacity .15s, transform .15s; pointer-events:none; }
+  font:600 14px var(--sans); padding:7px 14px; border-radius:999px; opacity:0; transition:opacity .15s, transform .15s; pointer-events:none; }
 .media .cover:hover .peek, .media .cover:focus-visible .peek { opacity:1; transform:translate(-50%,-50%) scale(1); }
 @media (hover: none) { .peek { opacity:.9; top:auto; bottom:44px; left:auto; right:10px; transform:none; font-size:13px; padding:5px 11px; } }
 
@@ -150,12 +159,12 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 .impact { position:sticky; top:90px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; overflow:hidden; }
 .impact::before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--stripe); }
 .impact .big { display:block; text-decoration:none; color:var(--ink); margin:2px 0 14px; }
-.impact .big b { display:block; font-size:48px; line-height:1.05; color:var(--accent); font-variant-numeric:tabular-nums; }
+.impact .big b { display:block; font-family:var(--serif); font-weight:700; font-size:56px; line-height:1.05; color:var(--accent); font-variant-numeric:tabular-nums; }
 .impact .big span { font-size:13px; color:var(--muted); }
 .impact .big:hover span { text-decoration:underline; }
 .impact .mini { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:18px; }
 .impact .mini div { background:var(--tint); border-radius:8px; padding:8px; text-align:center; }
-.impact .mini b { display:block; font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.impact .mini b { display:block; font-family:var(--serif); font-weight:700; font-size:26px; color:var(--ink); font-variant-numeric:tabular-nums; }
 .impact .mini span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
 .impact .sub { font-size:13px; font-weight:700; margin-bottom:8px; }
 .impact .sub span { font-weight:400; color:var(--muted); }
@@ -167,7 +176,7 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 .bars .lab b { flex:none; }
 .bars .lab b { color:var(--accent); font-variant-numeric:tabular-nums; }
 .bars .track { height:7px; background:var(--tint); border-radius:4px; overflow:hidden; }
-.bars .fill { height:100%; width:0; background:linear-gradient(90deg,#2f6bff,#14b8d4); border-radius:4px; transition:width 1s cubic-bezier(.2,.7,.2,1); }
+.bars .fill { height:100%; width:0; background:linear-gradient(90deg,#1e3a5f,#2563eb); border-radius:4px; transition:width 1s cubic-bezier(.2,.7,.2,1); }
 .impact .upd { font-size:12.5px; color:var(--muted); margin-top:10px; }
 @media (max-width: 960px) {
   .rlayout { grid-template-columns:1fr; }
@@ -175,16 +184,14 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 }
 @media (max-width: 720px) { .rlayout > .grid { grid-template-columns:1fr; } }
 
-/* ---------- Hero light background ---------- */
+/* ---------- Hero background: static light-matter interaction drawing ---------- */
 .hero { position:relative; overflow:hidden; }
+main { overflow-x:clip; }
+.herobg { clip-path:inset(0 0 var(--hb-cut, 0px) 0); }
 .hero .wrap { position:relative; z-index:1; }
 .herobg { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 55%, #000 100%);
           mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 30%, #000 55%, #000 100%); }
-.herotip { position:absolute; z-index:3; max-width:240px; background:var(--ink); color:#fff; font-size:12.5px; line-height:1.45; padding:8px 10px;
-  border-radius:8px; pointer-events:none; opacity:0; transition:opacity .15s; }
-.herotip.on { opacity:1; }
-.herotip strong { display:block; color:#ffd27a; margin-bottom:2px; }
 @media (max-width: 720px) { .herobg { -webkit-mask-image:linear-gradient(180deg,#000 0%, rgba(0,0,0,.2) 45%, transparent 70%); mask-image:linear-gradient(180deg,#000 0%, rgba(0,0,0,.2) 45%, transparent 70%); } }
 
 /* ---------- Supervisors in timeline ---------- */
@@ -204,8 +211,8 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 /* ---------- Timeline ---------- */
 .tl { list-style:none; margin:0; padding:0; }
 .tl li { display:grid; grid-template-columns:170px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
-.tl .when { color:var(--muted); font-size:14px; font-weight:600; }
-.tl h3 { font-size:18px; }
+.tl .when { color:var(--accent); font-size:14px; font-weight:600; letter-spacing:.025em; font-variant-numeric:tabular-nums; }
+.tl h3 { font-size:20px; color:var(--head); }
 .tl .where { color:var(--muted); font-size:16px; margin:2px 0 8px; }
 .tl ul { margin:0; padding-left:18px; color:var(--ink); font-size:16px; }
 .tl ul li { display:list-item; padding:2px 0; border:0; }
@@ -215,25 +222,28 @@ nav a { color:var(--muted); text-decoration:none; font-size:15px; white-space:no
 /* ---------- Publications ---------- */
 .stats { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:24px; }
 .stat { border:1px solid var(--line); background:#fff; border-radius:var(--radius); padding:12px 18px; min-width:130px; }
-.stat b { display:block; font-size:26px; color:var(--accent); font-variant-numeric:tabular-nums; }
+.stat b { display:block; font-family:var(--serif); font-weight:700; font-size:30px; line-height:1.1; color:var(--accent); font-variant-numeric:tabular-nums; }
 .stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-.pubgroup { font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:28px 0 4px; }
+.pubgroup { font-family:var(--sans); display:block !important; font-size:15px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:28px 0 4px; }
 .pubs { list-style:none; margin:0; padding:0; }
-.pubs li { display:flex; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+.pubs li { display:flex; gap:24px; padding:20px 0; }
+.pubs li + li { border-top:1px solid var(--line); }
 .pubs .main { flex:1; min-width:0; }
-.pubs .t { font-weight:600; color:var(--ink); text-decoration:none; font-size:16.5px; }
-.pubs a.t:hover { color:var(--accent); text-decoration:underline; }
-.pubs .m { font-size:15px; color:var(--muted); margin-top:3px; }
-.pubs .m b { color:var(--ink); }
-.pubs .m i { color:var(--ink); }
-.cites { flex:none; text-align:center; min-width:70px; align-self:flex-start; border:1px solid var(--line); border-radius:var(--radius); padding:5px; font-size:12px; color:var(--muted); background:#fff; }
-.cites b { display:block; font-size:20px; color:var(--accent); }
+.pubs .t { display:block; font-family:var(--serif); font-weight:400; font-size:20px; line-height:1.375; color:var(--head); text-decoration:none; }
+.pubs a.t:hover { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+.pubs .m { font-size:14px; line-height:1.43; color:var(--muted); margin-top:4px; }
+.pubs .m b { color:var(--head); font-weight:600; }
+.pubs .m.v { font-style:italic; color:var(--ink); margin-top:2px; }
+.pubs .m.v i { font-style:italic; }
+.cites { flex:none; text-align:center; min-width:64px; align-self:flex-start; border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:12px; line-height:16px; color:var(--muted); background:transparent; }
+.cites b { display:block; font-size:18px; line-height:28px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
 .src { font-size:13px; color:var(--muted); margin-top:14px; }
-.plinks { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font-size:14.5px; }
+.plinks { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; margin-top:8px; font-size:14px; }
+.plinks a { color:var(--link); }
 .plinks a { font-weight:600; text-decoration:none; }
 .plinks a:hover { text-decoration:underline; }
 .plinks .pending { color:var(--muted); font-style:italic; }
-.plinks .oa { color:#15803d; font-weight:600; }
+.plinks .oa { color:#047857; font-weight:500; }
 a.cites { text-decoration:none; transition:border-color .15s; }
 a.cites:hover { border-color:var(--accent); }
 a.stat { text-decoration:none; }
@@ -272,9 +282,9 @@ footer .icons svg { width:20px; height:20px; }
 @media (max-width: 960px) {
   .g4 { grid-template-columns:repeat(2,1fr); }
   .g3 { grid-template-columns:1fr 1fr; }
-  .facts ul { grid-template-columns:1fr 1fr; }
-  .facts li:nth-child(3) { border-left:0; }
-  .facts li:nth-child(n+3) { border-top:1px solid var(--line); }
+  .facts ul.nums4 { grid-template-columns:1fr 1fr; }
+  .facts ul.nums4 li:nth-child(3) { border-left:0; }
+  .facts ul.nums4 li:nth-child(n+3) { border-top:1px solid var(--line); }
   .gallery { grid-template-columns:repeat(2,1fr); }
 }
 @media (max-width: 720px) {
@@ -290,23 +300,24 @@ footer .icons svg { width:20px; height:20px; }
   .hero { padding:36px 0 48px; }
   .hero .wrap { grid-template-columns:1fr; gap:28px; }
   .photo { order:-1; width:170px; justify-self:start; }
-  .facts ul { grid-template-columns:1fr; }
+  .facts ul.nums4 li { padding:14px 8px; }
   .facts li + li { border-left:0; border-top:1px solid var(--line); }
   .g4, .g3, .g2 { grid-template-columns:1fr; }
-  section { padding:52px 0; }
+  section { padding:44px 0; }
   .tl li { grid-template-columns:1fr; gap:4px; }
   .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:140px; }
   .contact .wrap { grid-template-columns:1fr; }
   .pubs li { gap:12px; }
 }
-.tools { display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; margin:0 0 18px; }
-.tools .tlabel { flex-basis:100%; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+.tools { display:flex; align-items:center; justify-content:center; gap:8px 16px; flex-wrap:wrap; margin:36px 0 0; }
+.tools ul { justify-content:center; }
+.tools .tlabel { flex-basis:100%; text-align:center; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
 .tools ul { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; border:0; border-radius:0; grid-template-columns:none; }
 .tools li { position:relative; display:flex; align-items:center; gap:8px; padding:6px 12px 6px 6px !important; border:1px solid var(--line) !important; border-radius:999px; background:#fff;
   font-size:14px; font-weight:600; color:var(--ink); cursor:default; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .tools li + li { border-left:1px solid var(--line); }
 .tools .tmark { display:grid; place-items:center; min-width:26px; height:26px; padding:0 5px; border-radius:7px; font-size:12px; font-weight:800; letter-spacing:.02em; }
-.tools li:hover, .tools li:focus-visible { transform:translateY(-2px); border-color:var(--accent) !important; box-shadow:0 6px 16px rgba(30,64,175,.15); outline:none; }
+.tools li:hover, .tools li:focus-visible { transform:translateY(-2px); border-color:var(--accent) !important; box-shadow:0 6px 16px rgba(30,58,95,.15); outline:none; }
 .tools li::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); white-space:nowrap; z-index:5;
   background:var(--ink); color:#fff; font-size:12px; font-weight:500; padding:5px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
 .tools li:hover::after, .tools li:focus-visible::after { opacity:1; }
@@ -326,7 +337,13 @@ main section .kicker { transition:letter-spacing .25s ease; }
 main section .wrap:hover > .kicker { letter-spacing:.12em; }
 main section h3 { transition:color .2s ease, transform .2s ease; }
 main section h3:hover { color:var(--accent); transform:translateX(3px); }
-.pubsum { color:var(--muted); font-size:15.5px; margin:0 0 4px; }
+.pubsum { color:var(--muted); font-size:clamp(18px,1.6vw,20px); line-height:1.4; margin:0 0 4px; }
+.pubmore { margin-top:32px; }
+.btn.ghost { border:1px solid #94a3b8; border-radius:999px; background:transparent; color:var(--ink); font-weight:500; font-size:16px; padding:13px 24px; }
+.btn.ghost:hover { background:#fff; border-color:var(--ink); }
+.btn.ghost svg { width:20px; height:20px; }
+.pubpage h1 { font-size:clamp(40px,4.4vw,52px); line-height:1.08; letter-spacing:-.03em; margin:4px 0 10px; }
+.pubpage .back { display:inline-block; margin-top:28px; font-weight:600; text-decoration:none; }
 /* ---------- Ongoing-project pictures + short animations ---------- */
 .pm { margin:10px 0 0; border:1px solid var(--line); border-radius:10px; background:#f6f8fc; overflow:hidden; }
 .pm-stage { position:relative; aspect-ratio:400/220; }
@@ -347,26 +364,32 @@ main section h3:hover { color:var(--accent); transform:translateX(3px); }
 .pm-ic { font-size:12px; line-height:1; }
 .rlayout > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media (max-width: 720px) { .rlayout > .grid { grid-template-columns:1fr; } }
-.pubs .kr { font-size:14.5px; color:var(--ink); margin:4px 0 2px; padding-left:10px; border-left:3px solid var(--accent-soft); line-height:1.5; }
-.pubs .kr b { color:var(--accent); font-weight:600; }
+.pubs .kr { font-size:15px; color:var(--ink); margin:8px 0 0; padding-left:12px; border-left:2px solid rgba(161,98,7,.6); line-height:1.6; }
+.pubs .kr b { color:var(--gold); font-weight:600; }
 .pubs li:target { background:var(--accent-soft); border-radius:8px; transition:background 1.5s; }
 .tools .tlogo { height:22px; width:auto; max-width:40px; object-fit:contain; display:block; }
 .tools li { padding-left:9px !important; }
 /* ---------- Beyond simulation: full-view rows ---------- */
 .gsub { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:26px 0 12px; }
 .cbadge { background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:12px; letter-spacing:.05em; }
-.jrow { display:flex; gap:14px; align-items:stretch; }
+.jrow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:start; }
 .jrow figure { flex:var(--r) 1 0; min-width:0; margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
   transition:box-shadow .2s, transform .2s; }
 .jrow figure:hover { box-shadow:0 10px 26px rgba(15,27,45,.12); transform:translateY(-2px); }
 .jrow a { display:block; background:#fff; }
-.jrow img { display:block; width:100%; height:auto; }
-.jrow figcaption { padding:10px 12px 12px; font-size:13.5px; color:var(--muted); line-height:1.45; border-top:1px solid var(--line); }
-.jrow figcaption b { display:block; font-size:14.5px; color:var(--ink); }
+.jrow img { display:block; width:100%; aspect-ratio:1.41; height:auto; object-fit:cover; }
+.jrow figcaption { padding:7px 9px 9px; font-size:12px; color:var(--muted); line-height:1.45; border-top:1px solid var(--line); }
+.jrow figcaption b { display:block; font-size:12.5px; line-height:1.35; color:var(--ink); }
 .jrow.certs figure { border-top:3px solid var(--accent); }
-@media (max-width: 720px) { .jrow { flex-direction:column; } .jrow figure { flex:none; width:100%; } }
-.pubs .py { flex:none; width:48px; padding-top:2px; font-size:15px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }
-@media (max-width: 720px) { .pubs .py { width:40px; font-size:14px; } }
+@media (max-width: 960px) { .jrow { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width: 560px) { .jrow { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.pubs .py { flex:none; width:48px; padding-top:2px; font-size:16px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
+@media (max-width: 720px) { .pubs li { gap:14px; } .pubs .py { width:40px; font-size:15px; } .pubs .t { font-size:18.5px; } }
+.tools .tmore { flex-basis:100%; text-align:center; margin:6px 0 0; font-size:14px; color:var(--muted); }
+.courses { list-style:none; margin:0; padding:0; display:grid; gap:10px; max-width:860px; }
+.courses li { position:relative; padding:12px 16px 12px 18px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; font-size:15px; line-height:1.5; color:var(--ink); }
+.courses li b { font-weight:600; color:var(--head); }
+.courses li span { color:var(--muted); }
 .tools .tlogo-wide { height:16px; max-width:44px; }
 .pm-pair { display:flex; align-items:center; gap:10px; margin:10px 0 0; }
 .pm-pair .pm-fig { flex:1 1 0; width:auto; margin:0; min-width:0; }
@@ -401,7 +424,7 @@ picture { display:contents; }
 <!-- Reusable icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-mail" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e40af"/><path d="M7 10h18v12H7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M7.5 10.5 16 17l8.5-6.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1e3a5f"/><path d="M7 10h18v12H7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M7.5 10.5 16 17l8.5-6.5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
     <symbol id="i-scholar" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4285f4"/><path d="M16 6 4 14h24z" fill="#fff"/><circle cx="16" cy="20" r="6" fill="#fff"/><circle cx="16" cy="20" r="3.3" fill="#4285f4"/></symbol>
     <symbol id="i-orcid" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#a6ce39"/><circle cx="16" cy="16" r="11" fill="#fff"/><rect x="10.2" y="12.5" width="2" height="9" fill="#a6ce39"/><circle cx="11.2" cy="10.3" r="1.3" fill="#a6ce39"/><path d="M14.5 12.5h3.3c2.8 0 4.5 1.9 4.5 4.5s-1.7 4.5-4.5 4.5h-3.3zm2 1.8v5.4h1.2c1.6 0 2.6-1.1 2.6-2.7s-1-2.7-2.6-2.7z" fill="#a6ce39"/></symbol>
     <symbol id="i-rg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#00a99d"/><text x="6" y="23" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff">R</text><text x="17" y="15" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#fff">G</text></symbol>
@@ -416,6 +439,7 @@ picture { display:contents; }
     <a class="brand" href="#top">Md Raihan</a>
     <nav aria-label="Main">
       <ul>
+        <li><a href="#top">Home</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -430,9 +454,38 @@ picture { display:contents; }
 <main id="main">
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
+    <svg class="herobg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="hb-cell" width="56" height="56" patternUnits="userSpaceOnUse" x="613" y="62">
+          <rect x="9" y="9" width="38" height="38" rx="3" fill="none" stroke="#1e3a5f" stroke-opacity=".16" stroke-width="1.1"/>
+          <circle cx="28" cy="28" r="11" fill="none" stroke="#1e3a5f" stroke-opacity=".16" stroke-width="1.1"/>
+        </pattern>
+        <radialGradient id="hb-fade" cx="757" cy="266" r="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="hb-mask"><rect width="1200" height="600" fill="url(#hb-fade)"/></mask>
+        <linearGradient id="spec" x1="0" y1="0" x2="500" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7c3aed"/><stop offset=".3" stop-color="#2563eb"/><stop offset=".55" stop-color="#0d9488"/><stop offset=".8" stop-color="#d97706"/><stop offset="1" stop-color="#dc2626"/>
+        </linearGradient>
+        <radialGradient id="hot"><stop offset="0" stop-color="#f59e0b" stop-opacity=".34"/><stop offset=".45" stop-color="#f59e0b" stop-opacity=".1"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="np" cx=".38" cy=".35"><stop offset="0" stop-color="#fde68a"/><stop offset=".6" stop-color="#d4a017"/><stop offset="1" stop-color="#a16207"/></radialGradient>
+      </defs>
+      <!-- metasurface: patch-and-ring unit cells -->
+      <rect x="557" y="62" width="643" height="538" fill="url(#hb-cell)" mask="url(#hb-mask)"/>
+      <!-- broadband light arrives -->
+      <g transform="translate(1193,70) rotate(171.3)"><path d="M0,0.0 L4,6.1 L8,11.1 L12,14.3 L16,14.9 L20,13.0 L24,8.8 L28,3.1 L32,-3.1 L36,-8.8 L40,-13.0 L44,-14.9 L48,-14.3 L52,-11.1 L56,-6.1 L60,-0.0 L64,6.1 L68,11.1 L72,14.3 L76,14.9 L80,13.0 L84,8.8 L88,3.1 L92,-3.1 L96,-8.8 L100,-13.0 L104,-14.9 L108,-14.3 L112,-11.1 L116,-6.1 L120,-0.0 L124,6.1 L128,11.1 L132,14.3 L136,14.9 L140,13.0 L144,8.8 L148,3.1 L152,-3.1 L156,-8.8 L160,-13.0 L164,-14.9 L168,-14.3 L172,-11.1 L176,-6.1 L180,-0.0 L184,6.1 L188,11.1 L192,14.3 L196,14.9 L200,13.0 L204,8.8 L208,3.1 L212,-3.1 L216,-8.8 L220,-13.0 L224,-14.9 L228,-14.3 L232,-11.1 L236,-6.1 L240,-0.0 L244,6.1 L248,11.1 L252,14.3 L256,14.9 L260,13.0 L264,8.8 L268,3.1 L272,-3.1 L276,-8.8 L280,-13.0 L284,-14.9 L288,-14.3 L292,-11.1 L296,-6.1 L300,-0.0 L304,6.1 L308,11.1 L312,14.3 L316,14.9 L320,13.0 L324,8.8 L328,3.1 L332,-3.1 L336,-8.8 L340,-13.0 L344,-14.9 L348,-14.3 L352,-11.1 L356,-6.1 L360,-0.0 L364,6.1 L368,11.1 L372,14.3 L376,14.9 L380,13.0 L384,8.8 L388,3.1 L392,-3.1 L396,-8.8 L400,-13.0 L404,-14.9 L408,-14.3 L412,-11.1 L416,-6.1 L420,-0.0 L424,6.1 L428,11.1 L432,14.3 L436,14.9 L440,13.0 L444,8.8 L448,3.1 L452,-3.1 L456,-8.8 L460,-13.0 L464,-14.9 L468,-14.3 L472,-11.1 L476,-6.1 L480,-0.0 L484,6.1 L488,11.1 L492,14.3 L496,14.9 L500,13.0" stroke="url(#spec)" stroke-width="2.2" stroke-opacity="0.55" fill="none" stroke-linecap="round" transform="translate(0,0)"/><path d="M0,10.3 L4,11.0 L8,9.8 L12,7.0 L16,2.9 L20,-1.7 L24,-6.0 L28,-9.2 L32,-10.9 L36,-10.6 L40,-8.6 L44,-5.0 L48,-0.6 L52,3.9 L56,7.7 L60,10.3 L64,11.0 L68,9.8 L72,7.0 L76,2.9 L80,-1.7 L84,-6.0 L88,-9.2 L92,-10.9 L96,-10.6 L100,-8.6 L104,-5.0 L108,-0.6 L112,3.9 L116,7.7 L120,10.3 L124,11.0 L128,9.8 L132,7.0 L136,2.9 L140,-1.7 L144,-6.0 L148,-9.2 L152,-10.9 L156,-10.6 L160,-8.6 L164,-5.0 L168,-0.6 L172,3.9 L176,7.7 L180,10.3 L184,11.0 L188,9.8 L192,7.0 L196,2.9 L200,-1.7 L204,-6.0 L208,-9.2 L212,-10.9 L216,-10.6 L220,-8.6 L224,-5.0 L228,-0.6 L232,3.9 L236,7.7 L240,10.3 L244,11.0 L248,9.8 L252,7.0 L256,2.9 L260,-1.7 L264,-6.0 L268,-9.2 L272,-10.9 L276,-10.6 L280,-8.6 L284,-5.0 L288,-0.6 L292,3.9 L296,7.7 L300,10.3 L304,11.0 L308,9.8 L312,7.0 L316,2.9 L320,-1.7 L324,-6.0 L328,-9.2 L332,-10.9 L336,-10.6 L340,-8.6 L344,-5.0 L348,-0.6 L352,3.9 L356,7.7 L360,10.3 L364,11.0 L368,9.8 L372,7.0 L376,2.9 L380,-1.7 L384,-6.0 L388,-9.2 L392,-10.9 L396,-10.6 L400,-8.6 L404,-5.0 L408,-0.6 L412,3.9 L416,7.7 L420,10.3 L424,11.0 L428,9.8 L432,7.0 L436,2.9 L440,-1.7 L444,-6.0 L448,-9.2 L452,-10.9 L456,-10.6 L460,-8.6 L464,-5.0 L468,-0.6 L472,3.9 L476,7.7 L480,10.3 L484,11.0 L488,9.8 L492,7.0 L496,2.9 L500,-1.7" stroke="url(#spec)" stroke-width="1.6" stroke-opacity="0.38" fill="none" stroke-linecap="round" transform="translate(0,-26)"/><path d="M0,7.4 L4,3.5 L8,-1.1 L12,-5.4 L16,-8.8 L20,-10.7 L24,-10.8 L28,-9.0 L32,-5.6 L36,-1.2 L40,3.3 L44,7.3 L48,10.0 L52,11.0 L56,10.1 L60,7.4 L64,3.5 L68,-1.1 L72,-5.4 L76,-8.8 L80,-10.7 L84,-10.8 L88,-9.0 L92,-5.6 L96,-1.2 L100,3.3 L104,7.3 L108,10.0 L112,11.0 L116,10.1 L120,7.4 L124,3.5 L128,-1.1 L132,-5.4 L136,-8.8 L140,-10.7 L144,-10.8 L148,-9.0 L152,-5.6 L156,-1.2 L160,3.3 L164,7.3 L168,10.0 L172,11.0 L176,10.1 L180,7.4 L184,3.5 L188,-1.1 L192,-5.4 L196,-8.8 L200,-10.7 L204,-10.8 L208,-9.0 L212,-5.6 L216,-1.2 L220,3.3 L224,7.3 L228,10.0 L232,11.0 L236,10.1 L240,7.4 L244,3.5 L248,-1.1 L252,-5.4 L256,-8.8 L260,-10.7 L264,-10.8 L268,-9.0 L272,-5.6 L276,-1.2 L280,3.3 L284,7.3 L288,10.0 L292,11.0 L296,10.1 L300,7.4 L304,3.5 L308,-1.1 L312,-5.4 L316,-8.8 L320,-10.7 L324,-10.8 L328,-9.0 L332,-5.6 L336,-1.2 L340,3.3 L344,7.3 L348,10.0 L352,11.0 L356,10.1 L360,7.4 L364,3.5 L368,-1.1 L372,-5.4 L376,-8.8 L380,-10.7 L384,-10.8 L388,-9.0 L392,-5.6 L396,-1.2 L400,3.3 L404,7.3 L408,10.0 L412,11.0 L416,10.1 L420,7.4 L424,3.5 L428,-1.1 L432,-5.4 L436,-8.8 L440,-10.7 L444,-10.8 L448,-9.0 L452,-5.6 L456,-1.2 L460,3.3 L464,7.3 L468,10.0 L472,11.0 L476,10.1 L480,7.4 L484,3.5 L488,-1.1 L492,-5.4 L496,-8.8 L500,-10.7" stroke="url(#spec)" stroke-width="1.6" stroke-opacity="0.38" fill="none" stroke-linecap="round" transform="translate(0,26)"/><path d="M488,0 l-14,-7 v14 z" fill="#dc2626" fill-opacity=".5"/></g>
+      <!-- near-field hotspots where light is absorbed -->
+      <circle cx="697" cy="146" r="50" fill="url(#hot)"/><circle cx="753" cy="146" r="34" fill="url(#hot)"/><circle cx="641" cy="146" r="30" fill="url(#hot)"/><circle cx="697" cy="202" r="34" fill="url(#hot)"/><circle cx="697" cy="90" r="26" fill="url(#hot)"/><circle cx="753" cy="202" r="22" fill="url(#hot)"/><circle cx="641" cy="202" r="20" fill="url(#hot)"/>
+      <!-- localized plasmon: dipole field around a gold nanoparticle -->
+      <path d="M681,146 C681,124 713,124 713,146 C713,168 681,168 681,146" fill="none" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.1"/><path d="M671,146 C671,110 723,110 723,146 C723,182 671,182 671,146" fill="none" stroke="#d97706" stroke-opacity="0.32" stroke-width="1.1"/><path d="M659,146 C659,94 735,94 735,146 C735,198 659,198 659,146" fill="none" stroke="#d97706" stroke-opacity="0.2" stroke-width="1.1"/>
+      <circle cx="697" cy="146" r="9" fill="url(#np)" fill-opacity=".9"/>
+      <!-- almost nothing is reflected -->
+      <g transform="translate(714,137) rotate(-24)"><path d="M0,0.0 L4,2.0 L8,3.7 L12,4.8 L16,5.0 L20,4.3 L24,2.9 L28,1.0 L32,-1.0 L36,-2.9 L40,-4.3 L44,-5.0 L48,-4.8 L52,-3.7 L56,-2.0 L60,-0.0 L64,2.0 L68,3.7 L72,4.8 L76,5.0 L80,4.3 L84,2.9 L88,1.0 L92,-1.0 L96,-2.9 L100,-4.3 L104,-5.0 L108,-4.8 L112,-3.7 L116,-2.0 L120,-0.0 L124,2.0 L128,3.7 L132,4.8 L136,5.0 L140,4.3 L144,2.9 L148,1.0 L152,-1.0 L156,-2.9 L160,-4.3 L164,-5.0 L168,-4.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity=".22" stroke-dasharray="5 6" fill="none"/></g>
+    </svg>
     <div class="wrap">
       <div>
         <h1>Md Raihan</h1>
+        <p class="deg">B.Sc. Electrical and Electronic Engineering</p>
         <p class="role">Computational nanophotonics, metamaterials and integrated photonics</p>
         <p class="pitch">I design and simulate nanophotonic devices, from broadband metamaterial absorbers for solar and thermophotovoltaic energy to silicon-photonic filters, using full-wave electromagnetic tools (CST, Lumerical FDTD, COMSOL).</p>
         <div class="actions">
@@ -459,15 +512,11 @@ picture { display:contents; }
   <!-- ============ FACTS ============ -->
   <section class="facts" aria-label="Quick facts">
     <div class="wrap">
-      <div class="tools" aria-label="Skilled in">
-        <span class="tlabel">Skilled in</span>
-        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><img class="tlogo" src="img/logos/cst.png" alt="" width="22" height="22" loading="lazy">CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><img class="tlogo" src="img/logos/ansys.png" alt="" width="22" height="22" loading="lazy">Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><img class="tlogo" src="img/logos/comsol.png" alt="" width="22" height="22" loading="lazy">COMSOL Multiphysics</li><li tabindex="0" data-tip="Advanced Design System: equivalent-circuit models"><img class="tlogo" src="img/logos/keysight.png" alt="" width="22" height="22" loading="lazy">Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><img class="tlogo" src="img/logos/kicad.png" alt="" width="22" height="22" loading="lazy">KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><img class="tlogo" src="img/logos/origin.png" alt="" width="22" height="22" loading="lazy">Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><img class="tlogo" src="img/logos/matlab.png" alt="" width="22" height="22" loading="lazy">MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><img class="tlogo" src="img/logos/python.png" alt="" width="22" height="22" loading="lazy">Python</li><li tabindex="0" data-tip="Writing papers, reports and the CV"><img class="tlogo tlogo-wide" src="img/logos/latex.png" alt="" width="40" height="17" loading="lazy">LaTeX</li></ul>
-      </div>
-      <ul>
-        <li><b>5 journal articles</b><span>4 as first author</span></li>
-        <li><b>3.76 / 4.00</b><span>B.Sc. EEE CGPA, top 11% · IIUC</span></li>
-        <li><b>4+ years</b><span>of research: NSTU, UKM (Malaysia)</span></li>
-        <li><b><span data-fact="citations">45</span> citations</b><span>h-index <span data-fact="h_index">4</span> · Google Scholar, as of <span data-asof>Dec 2026</span></span></li>
+      <ul class="nums4">
+        <li><span class="n">5</span><span class="lab">Journal articles</span><span class="sub">4 as first author</span></li>
+        <li><span class="n">4</span><span class="lab">Years of research</span><span class="sub">NSTU, UKM (Malaysia)</span></li>
+        <li><span class="n">3.76</span><span class="lab">CGPA of 4.00</span><span class="sub">B.Sc. EEE, top 11% · IIUC</span></li>
+        <li><span class="n" data-fact="citations">45</span><span class="lab">Citations</span><span class="sub">h-index <span data-fact="h_index">4</span> · as of <span data-asof>Dec 2026</span></span></li>
       </ul>
     </div>
   </section>
@@ -477,7 +526,7 @@ picture { display:contents; }
     <div class="wrap">
       <p class="kicker">Research interests</p>
       <h2>What I work on</h2>
-      <p class="lead wide">My research covers computational electromagnetics, plasmonics and metamaterials. My current project is in integrated photonics: subwavelength grating (SWG) meta-waveguides that control how light is confined and guided on a silicon chip. What interests me most is how the shape of a nanostructure decides whether light is absorbed, confined or guided, and how to design structures that confine light in deep-subwavelength volumes and couple it efficiently to guided modes on a chip.</p>
+      <p class="lead wide">I am interested in doing research on computational electromagnetics, plasmonics, metamaterials and photonics. My current project is in integrated photonics: subwavelength grating (SWG) meta-waveguides that control how light is confined and guided on a silicon chip. What interests me most is how the shape of a nanostructure decides whether light is absorbed, confined or guided, and how to design structures that confine light in deep-subwavelength volumes and couple it efficiently to guided modes on a chip.</p>
             <div class="grid g4 topics">
         <article class="topic" data-scene="absorber">
           <div class="media"><canvas aria-hidden="true"></canvas>
@@ -521,6 +570,11 @@ picture { display:contents; }
         </article>
       </div>
 
+      <div class="tools" aria-label="Methods and tools">
+        <span class="tlabel">Methods &amp; tools</span>
+        <ul><li tabindex="0" data-tip="Full-wave electromagnetic simulation"><img class="tlogo" src="img/logos/cst.png" alt="" width="22" height="22" loading="lazy">CST Studio Suite</li><li tabindex="0" data-tip="Nanophotonic and silicon-photonic simulation"><img class="tlogo" src="img/logos/ansys.png" alt="" width="22" height="22" loading="lazy">Lumerical FDTD</li><li tabindex="0" data-tip="Multiphysics and optical-force modelling"><img class="tlogo" src="img/logos/comsol.png" alt="" width="22" height="22" loading="lazy">COMSOL Multiphysics</li><li tabindex="0" data-tip="Advanced Design System: equivalent-circuit models"><img class="tlogo" src="img/logos/keysight.png" alt="" width="22" height="22" loading="lazy">Keysight ADS</li><li tabindex="0" data-tip="Schematic and PCB design"><img class="tlogo" src="img/logos/kicad.png" alt="" width="22" height="22" loading="lazy">KiCad</li><li tabindex="0" data-tip="Data analysis and plotting"><img class="tlogo" src="img/logos/origin.png" alt="" width="22" height="22" loading="lazy">Origin</li><li tabindex="0" data-tip="Numerical analysis and scripting"><img class="tlogo" src="img/logos/matlab.png" alt="" width="22" height="22" loading="lazy">MATLAB</li><li tabindex="0" data-tip="Scripting, data analysis and machine learning"><img class="tlogo" src="img/logos/python.png" alt="" width="22" height="22" loading="lazy">Python</li><li tabindex="0" data-tip="Writing papers, reports and the CV"><img class="tlogo tlogo-wide" src="img/logos/latex.png" alt="" width="40" height="17" loading="lazy">LaTeX</li></ul>
+        <p class="tmore">Equivalent-circuit modelling · Field and surface-current analysis · Bloch-mode analysis · AM1.5G analysis · STPV efficiency · Mode profile analysis · Design optimization with machine learning</p>
+      </div>
     </div>
   </section>
 
@@ -529,7 +583,6 @@ picture { display:contents; }
     <div class="wrap">
       <p class="kicker">Research</p>
       <h2>Current research</h2>
-      <p class="lead">Two projects in progress. Finished work, with the key result of each paper, is under <a href="#publications">Publications</a>.</p>
       <div class="rlayout">
         <div class="grid">
           <article class="card proj" id="p-swg">
@@ -546,7 +599,7 @@ picture { display:contents; }
               <text x="200" y="210" text-anchor="middle" font-size="17" fill="#4b5871">wavelength (nm)</text>
             </svg></div>
           <figure class="pm" data-anim="swg">
-            <div class="pm-stage"><canvas role="img" aria-label="Animation: a TE0 light pulse enters the silicon waveguide, reaches the subwavelength grating and is reflected back; then a TE1 pulse passes straight through the grating."></canvas></div>
+            <div class="pm-stage"><canvas role="img" aria-label="Schematic animation: the single-lobed TE0 mode enters the subwavelength grating and is Bragg-reflected backward, then the two-lobed TE1 mode passes through. A marker sweeps 1360 to 1675 nm on a transmission plot: TE0 below minus 10 dB, TE1 above minus 0.5 dB."></canvas></div>
             <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">❚❚</span><span class="pm-tx">Pause</span></button><span class="pm-note">Schematic animation</span></div>
           </figure></div>
             <div class="nums"><div><b>&gt;10 dB</b><span>TE₀ extinction</span></div><div><b>&lt;0.5 dB</b><span>TE₁ loss</span></div><div><b>1360–1675</b><span>nm</span></div></div>
@@ -564,7 +617,7 @@ picture { display:contents; }
               <rect x="252" y="6" width="144" height="58" rx="9" fill="#fff" stroke="#d5dbe6" stroke-width="1.4"/><text x="324.0" y="31.0" text-anchor="middle" font-size="17" font-weight="700" fill="#0f1b2d">Absorption</text><text x="324.0" y="52.0" text-anchor="middle" font-size="16" font-weight="500" fill="#4b5871">99.99%</text><rect x="252" y="81" width="144" height="58" rx="9" fill="#fff" stroke="#d5dbe6" stroke-width="1.4"/><text x="324.0" y="106.0" text-anchor="middle" font-size="17" font-weight="700" fill="#0f1b2d">Q-factor</text><text x="324.0" y="127.0" text-anchor="middle" font-size="16" font-weight="500" fill="#4b5871">312</text><rect x="252" y="156" width="144" height="58" rx="9" fill="#fff" stroke="#d5dbe6" stroke-width="1.4"/><text x="324.0" y="181.0" text-anchor="middle" font-size="17" font-weight="700" fill="#0f1b2d">Resonance shift</text><text x="324.0" y="202.0" text-anchor="middle" font-size="16" font-weight="500" fill="#4b5871">6 cell types</text>
             </svg></div>
           <figure class="pm" data-anim="thz">
-            <div class="pm-stage"><canvas role="img" aria-label="Animation: a cell lands on the terahertz sensor and the absorption peak shifts to a lower frequency; then the KNN model predicts the spectrum at once while the full simulation is still running."></canvas></div>
+            <div class="pm-stage"><canvas role="img" aria-label="Schematic animation: electric-field hotspots glow in the resonator gaps, cells land on the sensor and the sharp absorption peak (Q 312) shifts to a lower frequency; then the ring size is swept and the KNN model updates the predicted peak at each step without a full-wave simulation."></canvas></div>
             <div class="pm-bar"><button type="button" class="pm-btn" aria-pressed="false"><span class="pm-ic" aria-hidden="true">❚❚</span><span class="pm-tx">Pause</span></button><span class="pm-note">Schematic animation</span></div>
           </figure></div>
             <div class="nums"><div><b>99.99%</b><span>absorption</span></div><div><b>312</b><span>Q-factor</span></div><div><b>6</b><span>cancer cell types</span></div></div>
@@ -579,57 +632,36 @@ picture { display:contents; }
   <section class="alt" id="publications">
     <div class="wrap">
       <p class="kicker">Publications</p>
-      <h2>Publications</h2>
-      <p class="pubsum">5 journal articles (1 in a Q1 journal) · 2 conference papers · 1 under review. Newest first.</p>
+      <h2>Selected publications</h2>
 
       <h3 class="pubgroup">Under review</h3>
       <ol class="pubs">
         <li><span class="py">2026</span><div class="main"><span class="t">Ultra-broadband thermal radiation management using a plasmonic metamaterial absorber for thermophotovoltaic applications and solar sails</span>
           <div class="m">Ahmed, H. S. E., Shikder, F. B., <b>Raihan, M.</b>, Uddin, M. I., Akib, A. A., Haque, M. I.</div>
-          <div class="m">Revised manuscript submitted, 2026</div>
+          <div class="m v">Revised manuscript submitted, 2026</div>
           <div class="plinks"><span class="pending">Link available once published</span></div></div></li>
       </ol>
 
-      <h3 class="pubgroup">Journal articles</h3>
+      <h3 class="pubgroup">Most cited</h3>
       <ol class="pubs">
-        <li data-doi="10.1186/s44147-026-01066-8"><span class="py">2026</span><div class="main"><a class="t" href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">Nano-structured efficient meta-absorber for optical applications: solar thermophotovoltaic and solar sail</a>
-          <div class="m">Ahmed, H. S. E., Shikder, F. B., Uddin, M. J., <b>Raihan, M.</b></div>
-          <div class="m"><i>Journal of Engineering and Applied Science</i>, 73(1), 214 (2026)</div>
-          <div class="plinks"><a href="https://doi.org/10.1186/s44147-026-01066-8" target="_blank" rel="noopener">DOI: 10.1186/s44147-026-01066-8</a><span class="oa">Open access (CC BY 4.0)</span></div></div></li>
-        <li id="pub-concentric" data-doi="10.1016/j.micrna.2025.208476"><span class="py">2026</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">Concentric square and circular patch metamaterial absorber for solar absorber and optical wavelength applications</a>
-          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Islam, M. T., Zim, S. I., Alawad, M. A., Alkhrijah, Y., Alenezi, A. M.</div>
-          <div class="m"><i>Micro and Nanostructures</i>, 210, 208476 (2026)</div>
-          <div class="kr"><b>Key result:</b> 97.15% average absorption, stable up to 70° incidence; tested inside a full solar thermophotovoltaic (STPV) system model from 573 to 2073 K.</div>
-          <div class="plinks"><a href="https://doi.org/10.1016/j.micrna.2025.208476" target="_blank" rel="noopener">DOI: 10.1016/j.micrna.2025.208476</a></div></div></li>
-        <li id="pub-star" data-doi="10.1016/j.photonics.2025.101454"><span class="py">2025</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
-          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
-          <div class="m"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
-          <div class="kr"><b>Key result:</b> 97% average absorption from 360 to 3750 nm, staying above 95% up to 1573 K; checked with interference theory and an ADS circuit model.</div>
-          <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
         <li id="pub-wsio2" data-doi="10.1016/j.jsamd.2025.100878"><span class="py">2025</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">Wideband absorption with polarization and angular insensitive metamaterial for optical applications based on tungsten–SiO₂ composites</a>
           <div class="m"><b>Raihan, M.</b>, Hannan, S., Haque, M. I., Ouda, M., Alenezi, A. M., Soliman, M. S., Islam, M. T.</div>
-          <div class="m"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
+          <div class="m v"><i>Journal of Science: Advanced Materials and Devices</i>, 10, 100878 (2025) · Q1</div>
           <div class="kr"><b>Key result:</b> 96.27% average absorption from 360 to 1200 nm (99.996% peak), for any polarization and over wide angles; modelled in CST Studio Suite.</div>
           <div class="plinks"><a href="https://doi.org/10.1016/j.jsamd.2025.100878" target="_blank" rel="noopener">DOI: 10.1016/j.jsamd.2025.100878</a><span class="oa">Open access (CC BY-NC-ND 4.0)</span></div></div></li>
         <li id="pub-octagonal" data-doi="10.1007/s00339-024-07513-8"><span class="py">2024</span><div class="main"><a class="t" href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">Octagonal flower-shaped wideband polarization insensitive metamaterial absorber for solar harvesting application</a>
           <div class="m"><b>Raihan, M.</b>, Islam, S. S., Shuvo, A. R.</div>
-          <div class="m"><i>Applied Physics A</i>, 130, 351 (2024)</div>
+          <div class="m v"><i>Applied Physics A</i>, 130, 351 (2024)</div>
           <div class="kr"><b>Key result:</b> 97.8% average absorption from 380 to 700 nm, independent of polarization (B.Sc. thesis).</div>
           <div class="plinks"><a href="https://doi.org/10.1007/s00339-024-07513-8" target="_blank" rel="noopener">DOI: 10.1007/s00339-024-07513-8</a></div></div></li>
+        <li id="pub-star" data-doi="10.1016/j.photonics.2025.101454"><span class="py">2025</span><div class="main"><a class="t" href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">Nanostructured star symmetric metasurface absorber for solar and optical applications: attaining close-complete absorption from ultraviolet to near-infrared</a>
+          <div class="m"><b>Raihan, M.</b>, Soliman, M. M., Rahman, M., Zilani, A. K., Alenezi, A. M., Alawad, M. A., Islam, M. T.</div>
+          <div class="m v"><i>Photonics and Nanostructures – Fundamentals and Applications</i>, 66, 101454 (2025)</div>
+          <div class="kr"><b>Key result:</b> 97% average absorption from 360 to 3750 nm, staying above 95% up to 1573 K; checked with interference theory and an ADS circuit model.</div>
+          <div class="plinks"><a href="https://doi.org/10.1016/j.photonics.2025.101454" target="_blank" rel="noopener">DOI: 10.1016/j.photonics.2025.101454</a></div></div></li>
       </ol>
 
-      <h3 class="pubgroup">Conference papers</h3>
-      <ol class="pubs">
-        <li data-doi="10.1007/978-981-97-0142-1_17"><span class="py">2024</span><div class="main"><a class="t" href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">Octagonal enclosed octagonal-shaped metamaterial absorber based on SiO₂ for the infrared region</a>
-          <div class="m"><b>Raihan, M.</b>, Himu, S. E. A., Raihan, A. C., Hannan, S., Islam, S. S., Baharuddin, M. H., Misran, N., Islam, M. T.</div>
-          <div class="m">In <i>Proc. ICONSPACE</i>, Springer Nature Singapore, pp. 165–174 (2024)</div>
-          <div class="plinks"><a href="https://doi.org/10.1007/978-981-97-0142-1_17" target="_blank" rel="noopener">DOI: 10.1007/978-981-97-0142-1_17</a></div></div></li>
-        <li data-doi="10.1109/INCET54531.2022.9825066"><span class="py">2022</span><div class="main"><a class="t" href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">A novel dynamic logic circuit with low leakage power and propagation delay</a>
-          <div class="m">Abrar, F., Kabir, M. M., Asad, A., Ahmed Himu, S. E., Ahamed Nayim, T., <b>Raihan, M.</b>, Hossain, S., Rahman, Z.</div>
-          <div class="m">In <i>Proc. IEEE INCET</i>, pp. 1–5 (2022)</div>
-          <div class="plinks"><a href="https://doi.org/10.1109/INCET54531.2022.9825066" target="_blank" rel="noopener">DOI: 10.1109/INCET54531.2022.9825066</a></div></div></li>
-      </ol>
-
+      <div class="pubmore"><a class="btn ghost" href="publications.html">All publications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6 6 6-6m-6-6 6 6"/></svg></a></div>
     </div>
   </section>
 
@@ -674,25 +706,6 @@ picture { display:contents; }
           <p class="where">International Islamic University Chittagong (IIUC), Bangladesh · CGPA 3.76 / 4.00 (top 11%)</p>
           <ul><li>Thesis: Octagonal flower-shaped wideband polarization-insensitive metamaterial absorber (published in Applied Physics A)</li></ul></div></li>
       </ul>
-      <div class="grid g2" style="margin-top:32px">
-        <div class="card">
-          <h3 style="margin-top:0">Methods &amp; tools</h3>
-          <ul class="chips" style="margin-top:12px">
-            <li>CST Studio Suite</li><li>Ansys Lumerical FDTD</li><li>COMSOL Multiphysics</li><li>Keysight ADS</li>
-            <li>Python</li><li>MATLAB</li><li>OriginPro</li><li>LaTeX</li>
-            <li>Equivalent-circuit modelling</li><li>Field &amp; surface-current analysis</li><li>Bloch-mode analysis</li><li>AM1.5G / STPV efficiency</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0">Training &amp; certifications</h3>
-          <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px">
-            <li>Advanced research course in nanophotonics, Mahdy Research Academy (Dr. Mahdy Rahman Chowdhury, NSU), 2024–2025</li>
-            <li>Aspire Leaders Program 2024, Aspire Institute</li>
-            <li>COMSOL Multiphysics for Engineers workshop, IEEE PES &amp; ComSoc IIUC, 2024</li>
-            <li>Writing Research Articles for Journals, ETE Research Society, IIUC, 2024</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -701,7 +714,6 @@ picture { display:contents; }
     <div class="wrap">
       <p class="kicker">Training &amp; activities</p>
       <h2>Certificates, training and awards</h2>
-      <p class="lead">Research certificates, hands-on training and a research award. Select any image to see it full size.</p>
       <h3 class="gsub"><span class="cbadge">Research</span>Certificates</h3>
       <div class="jrow certs">
         <figure style="--r:1.411"><a href="img/conference-certificate-full.jpg" target="_blank" rel="noopener">
@@ -726,6 +738,12 @@ picture { display:contents; }
           <picture><source type="image/webp" srcset="img/award.webp"><img src="img/award.jpg" width="900" height="606" alt="Receiving a crest at an award ceremony" loading="lazy"></picture></a>
           <figcaption><b>Award ceremony</b></figcaption></figure>
       </div>
+      <h3 class="gsub">Courses and programmes</h3>
+      <ul class="courses">
+        <li><b>Advanced research course in nanophotonics</b>, Mahdy Research Academy <span>(Dr. Mahdy Rahman Chowdhury, Galileo Galilei Award recipient, NSU)</span>, 2024–2025</li>
+        <li><b>Writing Research Articles for Journals</b>, ETE Research Society, IIUC, 2024</li>
+        <li><b>Aspire Leaders Program 2024</b>, Aspire Institute <span>(founded by Harvard faculty)</span>: explored physics and astrophysics with scholars and fellow participants</li>
+      </ul>
     </div>
   </section>
 
@@ -750,7 +768,7 @@ picture { display:contents; }
       <div>
         <p class="kicker">Contact</p>
         <h2>Get in touch</h2>
-        <p class="lead" style="margin-bottom:20px">If you work on metamaterials, plasmonics or integrated photonics, or have a question about one of my papers, please email me. I am open to research collaborations.</p>
+        <p class="lead" style="margin-bottom:20px">If you work on metamaterials, plasmonics or integrated photonics, or have a question about my research, please email me. I am open to research collaborations.</p>
         <div class="actions" style="margin-bottom:0">
           <a class="btn primary" href="mailto:mohammedraihan133@gmail.com">Email me</a>
           <a class="btn" href="Md-Raihan-CV.pdf" target="_blank" rel="noopener">Download CV <small>(Dec 2026)</small></a>
@@ -790,11 +808,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
       const t = norm(li.querySelector(".t")?.textContent);
       const p = (g.papers || []).find(x => { const n = norm(x.title); return n && (n.startsWith(t.slice(0, 60)) || t.startsWith(n.slice(0, 60))); });
       if (!p) return;
-      if (p.cited_by_url) li.insertAdjacentHTML("beforeend",
-        `<a class="cites" href="${esc(p.cited_by_url)}" target="_blank" rel="noopener" aria-label="Cited by ${esc(p.citations)}, opens Google Scholar"><b>${esc(p.citations)}</b>cited</a>`);
-      else li.insertAdjacentHTML("beforeend", `<div class="cites"><b>${esc(p.citations || 0)}</b>cited</div>`);
-      const row = li.querySelector(".plinks");
-      if (row && p.url) row.insertAdjacentHTML("beforeend", `<a href="${esc(p.url)}" target="_blank" rel="noopener">Google Scholar</a>`);
+      li.insertAdjacentHTML("beforeend", `<div class="cites"><b>${esc(p.citations || 0)}</b>cited</div>`);
     });
   } catch (e) { /* the list still shows, without counts */ }
 })();
@@ -812,7 +826,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     const i = Math.min(steps.length - 1, Math.floor(t * steps.length));
     const fade = Math.min(smooth((t * steps.length) % 1, 0, 0.12), 1 - smooth((t * steps.length) % 1, 0.9, 1));
     const fs = Math.max(11, Math.round(w / 24));
-    c.font = `600 ${fs}px "Segoe UI", Arial, sans-serif`;
+    c.font = `600 ${fs}px Inter, "Segoe UI", Arial, sans-serif`;
     c.fillStyle = "rgba(5,10,24,.72)"; c.fillRect(0, h - fs * 2.4, w, fs * 2.4);
     c.globalAlpha = fade; c.fillStyle = "#fff"; c.textBaseline = "middle";
     c.fillText(steps[i], fs * 0.8, h - fs * 1.2, w - fs * 1.6); c.globalAlpha = 1;
@@ -824,7 +838,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     c.fillStyle = "#7cc4ff"; c.fillRect(0, h - 3, w * t, 3);
   }
   function label(c, text, x, y, size, color = "rgba(255,255,255,.8)", align = "left") {
-    c.font = `600 ${size}px "Segoe UI", Arial, sans-serif`; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle";
+    c.font = `600 ${size}px Inter, "Segoe UI", Arial, sans-serif`; c.fillStyle = color; c.textAlign = align; c.textBaseline = "middle";
     c.fillText(text, x, y); c.textAlign = "left";
   }
 
@@ -991,129 +1005,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
 
 })();
 
-/* ---------- Hero background: light pulses excite plasmons in gold nanostructures (hover or tap one for a short explanation) ---------- */
-(function () {
-  const hero = document.querySelector(".hero"), photo = document.querySelector(".photo");
-  const cv = document.createElement("canvas"); cv.className = "herobg"; cv.setAttribute("aria-hidden", "true"); hero.prepend(cv);
-  const tip = document.createElement("div"); tip.className = "herotip"; tip.setAttribute("role", "status"); hero.appendChild(tip);
-  const c = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const TAU = Math.PI * 2, DIR = [-0.33, 0.944], PERP = [-0.944, -0.33], COLS = ["#2f7bff", "#22b04a", "#ff4d3a"];
-  let W = 0, H = 0, d = 1, run = true, mx = -1, my = -1, hov = null, tapTimer = 0, P = [];
-  const S = [
-    { type: "sphere", r: 13, off: 0, t: "Gold nanoparticle · LSPR", d: "Light's electric field pushes the free electrons. They slosh back and forth together (a localized surface plasmon) and squeeze light into hot spots at the poles." },
-    { type: "rod", r: 7, L: 22, off: 2, t: "Gold nanorod", d: "Electrons oscillate along the rod. Its length-to-width ratio sets which colour resonates, so rods can be tuned from visible to infrared." },
-    { type: "dimer", r: 10, off: 4, t: "Nanogap hot spot", d: "Two particles a few nanometres apart couple their plasmons. The field in the gap can be 100× stronger, which is used for SERS sensing." },
-    { type: "film", off: 5.5, t: "Surface plasmon polariton", d: "The grating gives light the extra momentum to couple into an electron wave that travels along the metal surface. Its field fades within ~100 nm of the surface." }];
-  S.forEach(s => { s.e = 0; s.hit = -99; s.cyc = -1; s.spp = -99; s.x = 0; s.y = 0; s.on = true; });
-  const resize = () => { const r = hero.getBoundingClientRect(); d = Math.min(2, devicePixelRatio || 1);
-    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
-  function place() {                                                                     // structures sit around the photo
-    const hr = hero.getBoundingClientRect(), pr = photo.getBoundingClientRect();
-    const L = pr.left - hr.left, T = pr.top - hr.top, R = L + pr.width, B = T + pr.height, [sp, rd, dm, fm] = S;
-    if (W > 720) {
-      sp.x = L - 62; sp.y = T + pr.height * 0.12;
-      rd.x = L - 58; rd.y = B - pr.height * 0.12;
-      dm.x = Math.min(W - 34, R + 26); dm.y = Math.max(30, T - 4);
-      const fx = document.querySelector(".facts"), ft = fx ? fx.getBoundingClientRect().top - hr.top : H;
-      fm.on = true; fm.y = Math.min(H - 30, Math.max(B + 20, ft - 26)); fm.x = L - 120; fm.x0 = L - 230;
-    } else {
-      sp.x = W * 0.66; sp.y = T + 22; rd.x = W * 0.84; rd.y = T + 88; dm.x = W * 0.62; dm.y = T + 132; fm.on = false;
-    }
-  }
-  function launch(s, t) { const dist = (s.y + 40) / DIR[1]; P.push({ s, t0: t, dur: 1.6, sx: s.x - DIR[0] * dist, sy: s.y - DIR[1] * dist, dist, col: COLS[Math.floor(Math.random() * 3)] }); }
-  function glow(x, y, r, a, rgb) { if (a < 0.01) return; const g = c.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
-  function gold(x, y, r) { const g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, 1, x, y, r);
-    g.addColorStop(0, "#fff1c2"); g.addColorStop(1, "#c08a1c"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
-  function sign(x, y, s, a) { c.fillStyle = `rgba(15,27,45,${a})`; c.font = "600 12px 'Segoe UI', Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, x, y); }
-  function rings(x, y, r0, e, t) { for (let j = 0; j < 4; j++) { const rr = r0 + ((t * 40 + j * 18) % 72), a = e * 0.35 * (1 - (rr - r0) / 72);
-    if (a < 0.01) continue; c.strokeStyle = `rgba(232,150,30,${a})`; c.lineWidth = 1.3; c.beginPath(); c.arc(x, y, rr, 0, TAU); c.stroke(); } }
-  function sphere(x, y, r, e, osc, t, ring = true) {                                    // electron cloud sloshes; hot spots at the poles
-    const sh = e * r * 0.38 * osc, sg = Math.sign(osc) || 1;
-    if (ring) rings(x, y, r, e, t);
-    [-1, 1].forEach(sd => glow(x + sd * (r + 2), y, r * 1.7, e * Math.abs(osc) * 0.75, "255,170,40"));
-    gold(x, y, r);
-    c.fillStyle = `rgba(70,130,255,${0.14 + e * 0.26})`; c.beginPath(); c.arc(x + sh, y, r * 0.92, 0, TAU); c.fill();
-    if (e > 0.06) { sign(x + sg * (r + 9), y, "−", e); sign(x - sg * (r + 9), y, "+", e); }
-  }
-  function rod(x, y, r, L, e, osc, t) {
-    rings(x, y, L * 0.7, e, t);
-    [-1, 1].forEach(sd => glow(x + sd * (L + r * 0.6), y, r * 2.6, e * Math.abs(osc) * 0.8, "255,170,40"));
-    const g = c.createLinearGradient(x, y - r, x, y + r); g.addColorStop(0, "#fff1c2"); g.addColorStop(1, "#c08a1c"); c.fillStyle = g;
-    c.beginPath(); c.roundRect(x - L - r, y - r, 2 * (L + r), 2 * r, r); c.fill();
-    const sh = e * L * 0.25 * osc; c.fillStyle = `rgba(70,130,255,${0.14 + e * 0.26})`;
-    c.beginPath(); c.roundRect(x - L - r * 0.8 + sh, y - r * 0.8, 2 * (L + r * 0.8), 1.6 * r, r * 0.8); c.fill();
-    const sg = Math.sign(osc) || 1; if (e > 0.06) { sign(x + sg * (L + r + 9), y, "−", e); sign(x - sg * (L + r + 9), y, "+", e); }
-  }
-  function dimer(x, y, r, e, osc, t) {
-    const g = r + 2.5; rings(x, y, r * 2, e, t);
-    sphere(x - g, y, r, e * 0.6, osc, t, false); sphere(x + g, y, r, e * 0.6, osc, t, false);
-    glow(x, y, r * 1.6, e * Math.abs(osc), "255,220,120"); glow(x, y, r * 0.7, e * Math.abs(osc), "255,255,235");
-  }
-  function film(s, t) {                                                                  // gold film + grating launching a surface plasmon
-    const fy = s.y, x0 = s.x0, gx = s.x, lam = 36, v = 55;
-    c.fillStyle = "#e6b24a"; c.fillRect(x0, fy, W - x0, 8); c.fillStyle = "#f6d58a"; c.fillRect(x0, fy, W - x0, 2);
-    for (let i = -2; i <= 2; i++) { const rx = gx + i * 14 - 3; c.fillStyle = "#d49a2c"; c.fillRect(rx, fy - 6, 6, 6); c.fillStyle = "#f6d58a"; c.fillRect(rx, fy - 6, 6, 1.5); }
-    glow(gx, fy - 4, 30, s.e * 0.6, "255,170,40");
-    const age = t - s.spp; if (age < 0 || age > 9) return;
-    const front = Math.min(gx + age * v, W), A = Math.exp(-age / 3.6), off = (v * t) % lam;
-    for (let m = -2; m < 200; m++) {
-      const xn = gx + off + m * lam / 2; if (xn > front) break; if (xn < gx) continue;
-      const I = A * Math.exp(-(xn - gx) / 320); if (I < 0.02) continue;
-      sign(xn, fy + 15, m % 2 === 0 ? "+" : "−", Math.min(1, I * 1.2));
-      const xm = xn + lam / 4; if (xm >= front) continue;
-      c.strokeStyle = `rgba(70,130,255,${I * 0.75})`; c.lineWidth = 1.4; c.beginPath(); c.arc(xm, fy, lam / 4, Math.PI, TAU); c.stroke();
-      c.strokeStyle = `rgba(70,130,255,${I * 0.35})`; c.beginPath(); c.arc(xm, fy, lam / 4 * 1.7, Math.PI, TAU); c.stroke();
-      const gr = c.createLinearGradient(0, fy, 0, fy - 30); gr.addColorStop(0, `rgba(255,170,40,${I * 0.28})`); gr.addColorStop(1, "rgba(255,170,40,0)");
-      c.fillStyle = gr; c.fillRect(xn, fy - 30, lam / 2, 30);
-    }
-  }
-  function packet(p, t) { const q = (t - p.t0) / p.dur, px = p.sx + DIR[0] * p.dist * q, py = p.sy + DIR[1] * p.dist * q;
-    c.strokeStyle = p.col; c.globalAlpha = 0.85; c.lineWidth = 2; c.beginPath();
-    for (let u = -34; u <= 34; u += 2) { const env = Math.exp(-((u / 18) ** 2)), o = 6 * env * Math.sin(0.55 * u - t * 14);
-      const x = px + DIR[0] * u + PERP[0] * o, y = py + DIR[1] * u + PERP[1] * o; u === -34 ? c.moveTo(x, y) : c.lineTo(x, y); }
-    c.stroke(); c.globalAlpha = 1; }
-  function hit(s) { if (!s.on) return false;
-    if (s.type === "sphere") return Math.hypot(mx - s.x, my - s.y) < s.r + 12;
-    if (s.type === "rod") return Math.abs(mx - s.x) < s.L + s.r + 10 && Math.abs(my - s.y) < s.r + 12;
-    if (s.type === "dimer") return Math.hypot(mx - s.x, my - s.y) < 32;
-    return mx > s.x0 && Math.abs(my - s.y) < 22; }
-  function draw(t) {
-    c.clearRect(0, 0, W, H); place();
-    if (!reduce) {
-      S.forEach(s => { if (!s.on) return; const cy = Math.floor((t - s.off) / 8); if (cy > s.cyc) { s.cyc = cy; launch(s, t); } });
-      P = P.filter(p => { if (t - p.t0 >= p.dur) { p.s.hit = t; if (p.s.type === "film") p.s.spp = t; return false; } return true; });
-      S.forEach(s => { s.e = Math.exp(-(t - s.hit) / 1.7); });
-    }
-    const osc = reduce ? 0.8 : Math.sin(t * TAU * 1.6);
-    S.forEach(s => { if (!s.on) return;
-      if (s.type === "film") film(s, t); else if (s.type === "sphere") sphere(s.x, s.y, s.r, s.e, osc, t);
-      else if (s.type === "rod") rod(s.x, s.y, s.r, s.L, s.e, osc, t); else dimer(s.x, s.y, s.r, s.e, osc, t);
-      if (s === hov && s.type !== "film") { c.strokeStyle = "rgba(30,64,175,.55)"; c.setLineDash([4, 4]); c.lineWidth = 1.2; c.beginPath();
-        c.arc(s.x, s.y, s.type === "rod" ? s.L + 16 : s.type === "dimer" ? 30 : s.r + 12, 0, TAU); c.stroke(); c.setLineDash([]); } });
-    P.forEach(p => packet(p, t));
-  }
-  function show(h) {
-    if (h && h !== hov && !reduce && performance.now() / 1000 - h.hit > 1.2 && !P.some(p => p.s === h)) launch(h, performance.now() / 1000);
-    hov = h;
-    if (!h) { tip.classList.remove("on"); hero.style.cursor = ""; return; }
-    tip.innerHTML = "<strong>" + h.t + "</strong>" + h.d; tip.classList.add("on"); hero.style.cursor = "help";
-    const tw = tip.offsetWidth, th = tip.offsetHeight;
-    tip.style.left = Math.max(8, Math.min(W - tw - 8, mx + 14)) + "px";
-    tip.style.top = Math.max(8, Math.min(H - th - 8, my - th - 12)) + "px";
-    if (reduce) draw(4);
-  }
-  const at = e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
-  hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; at(e); show(S.find(hit) || null); });
-  hero.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") show(null); });   // touch fires pointerleave right after a tap; the 4 s timer hides tap tooltips
-  hero.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; at(e); const h = S.find(hit) || null;
-    show(h); clearTimeout(tapTimer); if (h) tapTimer = setTimeout(() => show(null), 4000); });
-  function loop(now) { if (!run) return; draw(now / 1000); requestAnimationFrame(loop); }
-  new ResizeObserver(() => { resize(); draw(performance.now() / 1000); }).observe(hero);
-  if (reduce) { resize(); S.forEach(s => { s.e = 0.8; }); draw(4); return; }
-  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(loop); } else if (!v) run = false; }).observe(hero);
-  requestAnimationFrame(loop);
-})();
 
 </script>
 <script>
@@ -1141,98 +1032,132 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     g.font = (weight || 600) + " " + size + "px " + F; g.fillStyle = color; g.textAlign = align || "left"; g.fillText(txt, x, y);
   }
 
-  /* --- SWG mode filter: TE0 reflected, TE1 transmitted --- */
+  const WARM = "234,88,12", COOL = "13,148,136";       // warm = field intensity / reflected power; cool = transmitted / spectra
+
+  /* --- SWG mode filter: TE0 Bragg-reflected, TE1 transmitted; marker sweeps the 1360–1675 nm band --- */
   function swg(g, t) {
-    const T = 9, k = t % T;
+    const C = 7.2, k = t % C, te1 = k >= C / 2, q = te1 ? k - C / 2 : k, P = 2.6, qq = Math.min(q, P), hold = q > P;
     g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 220);
-    const yc = 130, hw = 28, gx0 = 160, gx1 = 270;
-    // waveguide + grating
+    const yc = 74, hw = 24, gx0 = 140, gx1 = 270, L = 10, a = 6, v = 150, kx = 0.36, w = 10, ph = t * w;
+    // waveguide and subwavelength grating (segments with pitch Λ and width a)
     g.fillStyle = "#dfe5f2"; g.fillRect(0, yc - hw, gx0, 2 * hw); g.fillRect(gx1, yc - hw, 400 - gx1, 2 * hw);
-    g.fillStyle = "#c9d2e6"; for (let x = gx0; x < gx1; x += 8) g.fillRect(x, yc - hw - 6, 5, 2 * hw + 12);
-    label(g, "grating", (gx0 + gx1) / 2, yc - hw - 13, 16, "#4b5871", "center", 600);
-    label(g, "in", 10, yc + hw + 24, 16, "#4b5871", "left", 600);
-    label(g, "out", 390, yc + hw + 24, 16, "#4b5871", "right", 600);
-    const te1 = k >= 4.5, tt = te1 ? k - 4.5 : k, ph = t * 9;
-    function packet(xc, amp, dir, mode) {
-      if (amp < 0.01) return;
-      for (let x = Math.max(0, xc - 64); x < Math.min(400, xc + 64); x += 2) {
-        const inG = x >= gx0 && x < gx1;
-        if (inG && ((x - gx0) % 8) >= 5) continue;
-        const env = Math.exp(-(((x - xc) / 30) ** 2)) * amp, car = Math.cos(0.32 * x * dir - ph * dir);
+    g.fillStyle = "#c9d2e6"; for (let x = gx0; x < gx1; x += L) g.fillRect(x, yc - hw, a, 2 * hw);
+    const prof = y => te1 ? Math.sin(Math.PI * y / hw) : Math.cos(Math.PI * y / (2 * hw));
+    const xf = v * qq, q0 = gx0 / v, xr = qq > q0 ? gx0 - v * (qq - q0) : gx0 + 1;
+    function layer(ampAt, dir, rgb) {
+      for (let x = 0; x < 400; x += 2) {
+        if (x >= gx0 && x < gx1 && ((x - gx0) % L) >= a) continue;
+        const A = ampAt(x); if (A < 0.02) continue;
+        const car = Math.cos(kx * x * dir - ph);
         for (let y = -hw + 1; y < hw; y += 2) {
-          const prof = mode ? Math.sin(Math.PI * y / hw) : Math.cos(Math.PI * y / (2 * hw));
-          const v = env * car * prof;
-          if (Math.abs(v) < 0.04) continue;
-          g.fillStyle = v > 0 ? "rgba(220,38,38," + Math.min(1, Math.abs(v)) + ")" : "rgba(37,99,235," + Math.min(1, Math.abs(v)) + ")";
-          g.fillRect(x, yc + y, 2, 2);
+          const I = (A * prof(y) * car) ** 2; if (I < 0.03) continue;
+          g.fillStyle = "rgba(" + rgb + "," + Math.min(1, I).toFixed(2) + ")"; g.fillRect(x, yc + y, 2, 2);
         }
       }
     }
-    const v = 130; // px per second
+    const front = x => clamp((xf - x) / 18, 0, 1);
     if (!te1) {
-      const turn = (gx0 + 40 + 50) / v;
-      if (tt < turn) packet(-50 + tt * v, 1, 1, 0);
-      else { const d = (tt - turn) * v; packet(gx0 + 40 - d, 0.9, -1, 0); packet(gx0 + 40 + d, 0.1, 1, 0); }
-      label(g, "TE₀ mode", 12, 30, 19, "#0f1b2d", "left", 700);
-      label(g, tt > turn ? "reflected → blocked" : "enters the filter", 12, 56, 17, tt > turn ? "#b45309" : "#4b5871", "left", 600);
+      layer(x => front(x) * (x < gx0 ? 1 : x < gx1 ? 0.3 + 0.7 * Math.exp(-(x - gx0) / 22) : 0.3), 1, COOL);   // incident; ~0.3 amplitude leaks (≈ −10 dB)
+      layer(x => (x >= xr && x <= gx0 + 20) ? 0.95 * clamp((x - xr) / 18, 0, 1) * (x > gx0 ? Math.exp(-(x - gx0) / 10) : 1) : 0, -1, WARM);  // Bragg reflection
     } else {
-      packet(-50 + tt * v, 1, 1, 1);
-      label(g, "TE₁ mode", 12, 30, 19, "#0f1b2d", "left", 700);
-      label(g, tt * v > gx1 + 50 ? "passes → transmitted" : "enters the filter", 12, 56, 17, tt * v > gx1 + 50 ? "#15803d" : "#4b5871", "left", 600);
+      layer(x => front(x) * (x < gx0 ? 1 : 0.95), 1, COOL);
     }
+    // structural labels: pitch Λ, segment a, width w
+    g.strokeStyle = "#4b5871"; g.lineWidth = 1.3; g.beginPath();
+    g.moveTo(gx0 + 2 * L, yc + hw + 3); g.lineTo(gx0 + 2 * L, yc + hw + 9); g.lineTo(gx0 + 3 * L, yc + hw + 9); g.lineTo(gx0 + 3 * L, yc + hw + 3);
+    g.moveTo(394, yc - hw); g.lineTo(398, yc - hw); g.lineTo(398, yc + hw); g.lineTo(394, yc + hw); g.stroke();
+    label(g, "Λ", gx0 + 2.5 * L, yc + hw + 26, 18, "#4b5871", "center", 700);
+    label(g, "w", 390, yc + 6, 18, "#4b5871", "right", 700);
+    label(g, "SWG, duty cycle a/Λ", gx0 + 3 * L + 10, yc + hw + 24, 17, "#4b5871", "left", 600);
+    // header and live readout
+    label(g, te1 ? "TE₁ (two lobes) passes" : "TE₀ (one lobe) is Bragg-reflected", 10, 22, 19, "#0f1b2d", "left", 700);
+    const lam = Math.round(1360 + 315 * clamp(qq / P, 0, 1));
+    if (hold) label(g, te1 ? "< 0.5 dB loss" : "> 10 dB extinction", 10, 42, 18, te1 ? "rgb(" + COOL + ")" : "rgb(" + WARM + ")", "left", 700);
+    else label(g, "λ = " + lam + " nm", 10, 42, 18, "#4b5871", "left", 600);
+    // mini transmission plot (schematic levels, not measured curves)
+    const x0 = 52, x1 = 388, yT = 132, yB = 192, yd = db => yT + (yB - yT) * db / 20;
+    g.fillStyle = "rgba(" + WARM + "," + (te1 ? 0.07 : 0.16) + ")"; g.fillRect(x0, yd(10), x1 - x0, yB - yd(10));
+    g.strokeStyle = "#8a94a8"; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, yT - 4); g.lineTo(x0, yB); g.lineTo(x1, yB); g.stroke();
+    g.setLineDash([4, 4]); g.beginPath(); g.moveTo(x0, yd(10)); g.lineTo(x1, yd(10)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = "rgba(" + COOL + "," + (te1 ? 1 : 0.45) + ")"; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, yd(0.3)); g.lineTo(x1, yd(0.3)); g.stroke();
+    label(g, "0", x0 - 6, yT + 5, 16, "#4b5871", "right", 600);
+    label(g, "−10", x0 - 6, yd(10) + 5, 16, "#4b5871", "right", 600);
+    label(g, "dB", x0 - 6, yB + 5, 16, "#4b5871", "right", 600);
+    label(g, "TE₁ > −0.5 dB", x1 - 4, yT + 20, 17, "rgba(" + COOL + "," + (te1 ? 1 : 0.5) + ")", "right", 700);
+    label(g, "TE₀ < −10 dB", x1 - 4, yB - 8, 17, "rgba(" + WARM + "," + (te1 ? 0.5 : 1) + ")", "right", 700);
+    label(g, "1360", x0, 212, 16, "#4b5871", "left", 600);
+    label(g, "1675 nm", x1, 212, 16, "#4b5871", "right", 600);
+    const mx = x0 + (x1 - x0) * clamp(qq / P, 0, 1);
+    g.strokeStyle = "#0f1b2d"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(mx, yT - 6); g.lineTo(mx, yB); g.stroke();
+    g.fillStyle = "#0f1b2d"; g.beginPath(); g.moveTo(mx - 5, yT - 10); g.lineTo(mx + 5, yT - 10); g.lineTo(mx, yT - 3); g.fill();
   }
 
-  /* --- THz sensor: resonance shift, then KNN vs full simulation --- */
+  /* --- THz sensor: near-field hotspots, red-shift as cells land, then a fast KNN geometry sweep --- */
   function thz(g, t) {
-    const T = 10, k = t % T;
+    const C = 7.6, k = t % C, p2 = k >= 3.6, q = p2 ? k - 3.6 : k;
     g.fillStyle = "#f6f8fc"; g.fillRect(0, 0, 400, 220);
-    // spectrum axes (right)
-    const ax = 196, ay = 184, aw = 192, ah = 112;
-    g.strokeStyle = "#8a94a8"; g.lineWidth = 1.2;
-    g.beginPath(); g.moveTo(ax, ay - ah - 6); g.lineTo(ax, ay); g.lineTo(ax + aw, ay); g.stroke();
-    label(g, "frequency →", ax + aw, ay + 22, 15, "#4b5871", "right", 600);
-    function curve(f0, color, dash, upto) {
-      g.strokeStyle = color; g.lineWidth = 2.6; g.setLineDash(dash || []);
+    const cx = 80, cy = 120, S = 104;
+    // unit cell: substrate + split square ring with two gaps (field hotspots)
+    function cell(half) {
+      g.fillStyle = "#e3e8f2"; g.fillRect(cx - S / 2, cy - S / 2, S, S);
+      g.strokeStyle = "#c59b27"; g.lineWidth = 8; g.lineCap = "butt"; const gp = 6;
       g.beginPath();
-      const end = upto == null ? 1 : upto;
-      for (let i = 0; i <= aw * end; i += 1) {
-        const f = ax + i, a = 1 / (1 + ((f - f0) / 7) ** 2);
-        const y = ay - 2 - a * (ah - 6);
-        i ? g.lineTo(f, y) : g.moveTo(f, y);
-      }
+      g.moveTo(cx - gp, cy - half); g.lineTo(cx - half, cy - half); g.lineTo(cx - half, cy + half); g.lineTo(cx - gp, cy + half);
+      g.moveTo(cx + gp, cy - half); g.lineTo(cx + half, cy - half); g.lineTo(cx + half, cy + half); g.lineTo(cx + gp, cy + half);
+      g.stroke();
+    }
+    function hot(half, e) {
+      [-1, 1].forEach(s => { const y = cy + s * half, r = 18 * e + 6, gr = g.createRadialGradient(cx, y, 0, cx, y, r);
+        gr.addColorStop(0, "rgba(" + WARM + "," + (0.95 * e).toFixed(2) + ")"); gr.addColorStop(1, "rgba(" + WARM + ",0)");
+        g.fillStyle = gr; g.beginPath(); g.arc(cx, y, r, 0, 7); g.fill(); });
+    }
+    const ax = 196, ay = 196, aw = 192, ah = 112;
+    function axes() {
+      g.strokeStyle = "#8a94a8"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ax, ay - ah - 6); g.lineTo(ax, ay); g.lineTo(ax + aw, ay); g.stroke();
+      label(g, "frequency →", ax + aw, ay + 20, 16, "#4b5871", "right", 600);
+      label(g, "absorption", ax + 6, ay - ah - 10, 16, "#4b5871", "left", 600);
+    }
+    function peak(f0, color, dash) {
+      g.strokeStyle = color; g.lineWidth = 2.6; g.setLineDash(dash || []); g.beginPath();
+      for (let i = 0; i <= aw; i++) { const f = ax + i, A = 1 / (1 + ((f - f0) / 6) ** 2), y = ay - 2 - A * (ah - 6); i ? g.lineTo(f, y) : g.moveTo(f, y); }
       g.stroke(); g.setLineDash([]);
     }
-    const f0 = ax + 130, f1 = ax + 88;
-    if (k < 5) {
-      label(g, "1 · A cell shifts the peak", 12, 30, 19, "#0f1b2d", "left", 700);
-      const cx = 90, cy = 132, s = 92;
-      g.fillStyle = "#e3e8f2"; g.fillRect(cx - s / 2, cy - s / 2, s, s);
-      g.strokeStyle = "#c59b27"; g.lineWidth = 9; g.strokeRect(cx - 28, cy - 28, 56, 56);
-      const land = ease((k - 0.5) / 1.0), cyc = 62 + land * (cy - 62);
-      if (k > 0.4) { g.fillStyle = "rgba(219,39,119,.55)"; g.beginPath(); g.arc(cx, cyc, 16, 0, 7); g.fill(); g.fillStyle = "rgba(157,23,77,.8)"; g.beginPath(); g.arc(cx + 3, cyc - 2, 6, 0, 7); g.fill(); }
-      label(g, "sensor + cell", cx, cy + s / 2 + 20, 15, "#4b5871", "center", 600);
-      const sh = ease((k - 1.6) / 1.0), fc = f0 + (f1 - f0) * sh;
-      if (sh > 0) curve(f0, "#aab3c5", [4, 4]);
-      curve(fc, "#3a52bd");
+    axes();
+    if (!p2) {
+      label(g, "1 · Cells shift the resonance", 10, 22, 19, "#0f1b2d", "left", 700);
+      const half = 30, e = 0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 1.5);
+      cell(half); hot(half, e);
+      label(g, "|E| hotspots", cx, cy + S / 2 + 20, 16, "rgb(" + WARM + ")", "center", 700);
+      const spots = [[-22, -14], [14, -24], [-6, 18], [24, 10], [2, -30], [-26, 22]];
+      spots.forEach(([dx, dy], i) => { const land = ease((q - 0.2 - i * 0.18) / 0.5); if (land <= 0) return;
+        const y = cy + dy - (1 - land) * 60; g.fillStyle = "rgba(219,39,119," + (0.55 * land).toFixed(2) + ")"; g.beginPath(); g.arc(cx + dx, y, 7, 0, 7); g.fill(); });
+      const f0 = ax + 140, f1 = ax + 96, sh = ease((q - 1.3) / 1.1), fc = f0 + (f1 - f0) * sh;
+      peak(f0, "rgba(" + COOL + ",.9)", sh > 0 ? [5, 4] : null);
+      if (sh > 0) peak(fc, "#0f1b2d");
+      label(g, "Q = 312", ax + 8, ay - ah + 22, 16, "rgb(" + COOL + ")", "left", 700);
       if (sh > 0.6) {
-        g.strokeStyle = "#b45309"; g.fillStyle = "#b45309"; g.lineWidth = 2; g.beginPath(); g.moveTo(f0, ay - ah - 2); g.lineTo(f1 + 5, ay - ah - 2); g.stroke();
-        g.beginPath(); g.moveTo(f1 + 6, ay - ah - 7); g.lineTo(f1, ay - ah - 2); g.lineTo(f1 + 6, ay - ah + 3); g.fill();
-        label(g, "shift", (f0 + f1) / 2, ay - ah - 9, 15, "#b45309", "center", 700);
+        const yA = ay - ah + 30;
+        g.strokeStyle = "rgb(" + WARM + ")"; g.fillStyle = "rgb(" + WARM + ")"; g.lineWidth = 2; g.beginPath(); g.moveTo(f0, yA); g.lineTo(f1 + 6, yA); g.stroke();
+        g.beginPath(); g.moveTo(f1 + 7, yA - 5); g.lineTo(f1, yA); g.lineTo(f1 + 7, yA + 5); g.fill();
+        label(g, "Δf", f1 - 10, yA + 5, 17, "rgb(" + WARM + ")", "right", 700);
       }
+      if (q > 2.6) label(g, "red-shift: each cell type gives its own Δf", 10, 42, 17, "rgb(" + WARM + ")", "left", 600);
     } else {
-      const q = k - 5;
-      label(g, "2 · KNN predicts it instantly", 12, 30, 19, "#0f1b2d", "left", 700);
-      const sim = clamp(q / 4.2, 0, 1), knn = ease(q / 0.35);
-      function bar(y, name, frac, color) {
-        label(g, name, 12, y - 8, 16, "#0f1b2d", "left", 600);
-        g.fillStyle = "#e3e8f2"; g.fillRect(12, y, 160, 12);
-        g.fillStyle = color; g.fillRect(12, y, 160 * frac, 12);
-      }
-      bar(92, "Full simulation", sim, "#8a94a8");
-      bar(150, "KNN model", knn, "#3a52bd");
-      label(g, sim < 1 ? "simulation still running…" : "same curve, far faster", 12, 196, 15, sim < 1 ? "#4b5871" : "#15803d", "left", 600);
-      if (knn > 0.5) curve(f0, "#3a52bd", [6, 4]);
-      if (sim > 0) curve(f0, "#0f1b2d", null, sim);
+      label(g, "2 · KNN sweeps the geometry", 10, 22, 19, "#0f1b2d", "left", 700);
+      const s = q < 3 ? 0.5 - 0.5 * Math.cos(q / 3 * 2 * Math.PI) : 0, half = 24 + 12 * s;
+      cell(half); hot(half, 0.5);
+      // slider for ring size r
+      const sx0 = 30, sx1 = 130, sy = 190;
+      g.fillStyle = "#d5dbe6"; g.fillRect(sx0, sy - 2, sx1 - sx0, 4);
+      g.fillStyle = "#0f1b2d"; g.beginPath(); g.arc(sx0 + (sx1 - sx0) * s, sy, 6, 0, 7); g.fill();
+      label(g, "ring size r", (sx0 + sx1) / 2, sy + 22, 16, "#4b5871", "center", 600);
+      const fp = ax + 160 - 90 * s;                 // larger ring → lower resonance frequency
+      peak(fp, "rgb(" + COOL + ")");
+      const right = fp + 120 < ax + aw;
+      label(g, "KNN prediction", right ? fp + 12 : fp - 12, ay - 50, 16, "rgb(" + COOL + ")", right ? "left" : "right", 700);
+      const on = q > 3;
+      g.fillStyle = on ? "rgb(" + COOL + ")" : "rgba(" + COOL + ",.14)"; g.beginPath(); g.roundRect ? g.roundRect(196, 30, 192, 26, 13) : g.rect(196, 30, 192, 26); g.fill();
+      label(g, "no full-wave run per step", 292, 48, 16, on ? "#fff" : "rgb(" + COOL + ")", "center", 700);
     }
   }
 
@@ -1241,7 +1166,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
   document.querySelectorAll(".pm[data-anim]").forEach(fig => {
     const cv = fig.querySelector("canvas"), btn = fig.querySelector(".pm-btn"), g = cv.getContext("2d");
     const fn = draw[fig.dataset.anim];
-    let userPaused = reduceMotion, visible = false, raf = 0, last = 0, t = 0;
+    let userPaused = reduceMotion, visible = false, raf = 0, last = 0, t = reduceMotion ? 3.1 : 0;   // reduced motion: still frame at the result
     function size() {
       const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
@@ -1265,6 +1190,19 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
     if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; run(); }), { threshold: 0.2 }).observe(fig);
     else { visible = true; run(); }
   });
+})();
+</script>
+<script>
+/* Hero drawing: stop it a little below the profile photo */
+(function () {
+  const hero = document.querySelector(".hero"), ph = document.querySelector(".hero .photo"), svg = document.querySelector(".hero .herobg");
+  if (!hero || !ph || !svg) return;
+  const fit = () => {
+    const h = hero.getBoundingClientRect(), p = ph.getBoundingClientRect();
+    svg.style.setProperty("--hb-cut", Math.max(0, h.bottom - p.bottom - 40) + "px");
+  };
+  fit(); addEventListener("load", fit); addEventListener("resize", fit);
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(hero);
 })();
 </script>
 </body>
